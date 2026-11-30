@@ -20,9 +20,10 @@ import (
 )
 
 var (
-	mode      = flag.String("mode", defaultMode(), "fixture mode")
-	directory = flag.String("directory", os.Getenv("PROCESS_LIFECYCLE_DIRECTORY"), "identity and heartbeat directory")
-	behavior  = flag.String("behavior", "normal", "LSP response behavior")
+	mode       = flag.String("mode", defaultMode(), "fixture mode")
+	directory  = flag.String("directory", os.Getenv("PROCESS_LIFECYCLE_DIRECTORY"), "identity and heartbeat directory")
+	behavior   = flag.String("behavior", "normal", "LSP response behavior")
+	outputPath = flag.String("output", "", "SCIP output file")
 )
 
 // defaultMode permits argument-free command liveness checks to reuse the fixture.
@@ -35,7 +36,9 @@ func defaultMode() string {
 
 // main selects one deterministic fixture behavior.
 func main() {
-	flag.Parse()
+	if !strings.HasPrefix(*mode, "picker") {
+		flag.Parse()
+	}
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -50,6 +53,19 @@ func run() error {
 		}
 	}
 	switch *mode {
+	case "picker":
+		fmt.Print(os.Getenv("PROCESS_LIFECYCLE_PICKER_RESULT"))
+		return nil
+	case "picker-fail":
+		return fmt.Errorf("fixture picker failure")
+	case "wait", "picker-wait":
+		for {
+			time.Sleep(time.Second)
+		}
+	case "scip":
+		return os.WriteFile(*outputPath, []byte("fixture index"), 0600)
+	case "scip-empty":
+		return os.WriteFile(*outputPath, []byte(`{"documents":[{"relative_path":"empty.go"}]}`), 0600)
 	case "echo":
 		_, err := io.Copy(os.Stdout, os.Stdin)
 		return err
