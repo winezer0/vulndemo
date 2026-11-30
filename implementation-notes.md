@@ -17,3 +17,8 @@
 - Added delayed-shutdown (1.5 seconds) to verify that protocol cleanup has its own deadline after health initialization.
 - others/processkit-consumer is an independent module pinned to v0.2.1, without replace. GOWORK=off race tests and vet PASS against the downloaded release; Origin hash matches d7947a495ef4899e9a9022f47a9d7cd42e78c4a4. Windows pipe reads use a bounded owner-stop path because anonymous pipes do not support read deadlines.
 - Real Go/C#/Python tests in Semantic use existing easy projects through explicit paths and temporary copies. No duplicated lifecycle executable fixture was added to consumer modules.
+
+## 2026-11-30 processkit v0.2.2 switch
+
+- The standalone consumer now requires the published v0.2.2 with GOWORK=off and no replace. Downloaded Origin afd24f9cde7765a91c2994701bf5bd0a35ab4ed0 matches the remote tag and includes the Darwin group-exit repair.
+- go test -mod=readonly -race -count=1 -timeout=240s . and go vet -mod=readonly . PASS against the published module. Updated the consumer README and regenerated checksums using the fixed shared caches.
