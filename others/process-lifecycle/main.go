@@ -163,6 +163,9 @@ func serveLSP(input io.Reader, output io.Writer) error {
 			if *behavior == "ignore-shutdown" {
 				continue
 			}
+			if *behavior == "delayed-shutdown" {
+				time.Sleep(1500 * time.Millisecond)
+			}
 			err = writeMessage(output, map[string]any{"jsonrpc": "2.0", "id": message["id"], "result": nil})
 		case "exit":
 			if *behavior != "ignore-shutdown" {
