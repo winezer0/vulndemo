@@ -7,3 +7,6 @@ target/
 __pycache__/
 *.py[cod]
 .codegraph
+
+# .NET intermediate build artifacts
+obj/
