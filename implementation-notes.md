@@ -1,5 +1,10 @@
 # Implementation notes
 
+## 2026-12-01 JavaScript LSP project context
+
+- easy/js/jsconfig.json declares the existing CommonJS fixture as one JavaScript project for cross-file LSP checks. It includes source JavaScript and excludes node_modules without adding runtime dependencies.
+
+
 ## 2026-11-30 Managed process lifecycle fixtures
 
 - others/process-lifecycle/main.go is the reusable executable fixture for Semantic and processkit. It provides interactive LSP, TCP attachment, process trees, launcher-first exit, heartbeat identity and nested owner modes. Tests build the source through explicit paths; processkit CI can override its path with PROCESSKIT_LIFECYCLE_FIXTURE.
