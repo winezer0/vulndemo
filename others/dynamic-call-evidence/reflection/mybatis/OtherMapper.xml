@@ -1,0 +1,4 @@
+<mapper namespace="other.Mapper">
+    <sql id="columns">external_id, external_name</sql>
+    <resultMap id="record" type="OtherRecord"/>
+</mapper>

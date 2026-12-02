@@ -1,0 +1,42 @@
+[
+  {"language":"go","file":"go/source.go","ordinary":["MethodByName","Call"],"dynamic":[]},
+  {"language":"java","file":"java/Fake.java","ordinary":["getMethod","invoke"],"dynamic":[]},
+  {"language":"csharp","file":"csharp/Fake.cs","ordinary":["GetMethod","Invoke"],"dynamic":[]},
+  {"language":"kotlin","file":"kotlin/source.kt","ordinary":["getMethod","invoke"],"dynamic":[]},
+  {"language":"rust","file":"rust/source.rs","ordinary":["get","call"],"dynamic":[]},
+  {"language":"php","file":"php/source.php","ordinary":["call_user_func"],"dynamic":[]},
+  {"language":"python","file":"python/source.py","ordinary":["factory"],"opaque_lines":[5,8],"dynamic":[
+    {"line":11,"mechanism":"reflection","key":"run","key_kind":"literal"},
+    {"line":14,"mechanism":"reflection","key":"key","key_kind":"constant"},
+    {"line":17,"mechanism":"dynamic_property","key":"run","key_kind":"literal"},
+    {"line":20,"mechanism":"dynamic_property","key":"'ru' + 'n'","key_kind":"unknown"},
+    {"line":21,"mechanism":"dynamic_property","key":"'run' if flag else 'stop'","key_kind":"unknown"},
+    {"line":22,"mechanism":"dynamic_property","key":"f'run'","key_kind":"unknown"},
+    {"line":23,"mechanism":"dynamic_property","key":"'''run'''","key_kind":"unknown"}
+  ]},
+  {"language":"c","file":"c/source.c","ordinary":["dlsym","consume","GetProcAddress"],"dynamic":[
+    {"line":13,"mechanism":"symbol_lookup","key":"run","key_kind":"literal"}
+  ]},
+  {"language":"cpp","file":"cpp/source.cpp","ordinary":["dlsym","consume","GetProcAddress"],"dynamic":[
+    {"line":13,"mechanism":"symbol_lookup","key":"run","key_kind":"literal"}
+  ]},
+  {"language":"javascript","file":"javascript/source.js","ordinary":[],"dynamic":[
+    {"line":4,"mechanism":"dynamic_property","key":"run","key_kind":"literal"},
+    {"line":5,"mechanism":"dynamic_property","key":"key","key_kind":"unknown"},
+    {"line":6,"mechanism":"dynamic_property","key":"'ru' + 'n'","key_kind":"unknown"},
+    {"line":7,"mechanism":"dynamic_property","key":" run ","key_kind":"literal"},
+    {"line":8,"mechanism":"dynamic_property","key":"'r\\u0075n'","key_kind":"unknown"},
+    {"line":12,"mechanism":"dynamic_property","key":"run","key_kind":"literal"},
+    {"line":16,"mechanism":"dynamic_property","key":"run","key_kind":"literal"}
+  ]},
+  {"language":"typescript","file":"typescript/source.ts","ordinary":[],"dynamic":[
+    {"line":4,"mechanism":"dynamic_property","key":"run","key_kind":"literal"},
+    {"line":5,"mechanism":"dynamic_property","key":"key","key_kind":"unknown"},
+    {"line":6,"mechanism":"dynamic_property","key":"'ru' + 'n'","key_kind":"unknown"},
+    {"line":7,"mechanism":"dynamic_property","key":" run ","key_kind":"literal"},
+    {"line":8,"mechanism":"dynamic_property","key":"'r\\u0075n'","key_kind":"unknown"},
+    {"line":12,"mechanism":"dynamic_property","key":"run","key_kind":"literal"},
+    {"line":16,"mechanism":"dynamic_property","key":"run","key_kind":"literal"}
+  ]},
+  {"language":"mybatis","file":"mybatis/Mapper.xml","ordinary":[],"dynamic":[]}
+]

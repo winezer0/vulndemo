@@ -1,0 +1,12 @@
+<mapper namespace="evidence.Mapper">
+    <sql id="columns">id, name</sql>
+    <select id="find">
+        SELECT <include refid="columns"/> FROM users
+    </select>
+    <select id="external">
+        SELECT <include refid="other.Mapper.columns"/> FROM users
+    </select>
+    <resultMap id="record" type="Record"/>
+    <select id="mapped" resultMap="record">SELECT id FROM users</select>
+    <select id="externalMapped" resultMap="other.Mapper.record">SELECT id FROM users</select>
+</mapper>
