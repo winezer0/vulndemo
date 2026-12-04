@@ -27,3 +27,8 @@
 
 - The standalone consumer now requires the published v0.2.2 with GOWORK=off and no replace. Downloaded Origin afd24f9cde7765a91c2994701bf5bd0a35ab4ed0 matches the remote tag and includes the Darwin group-exit repair.
 - go test -mod=readonly -race -count=1 -timeout=240s . and go vet -mod=readonly . PASS against the published module. Updated the consumer README and regenerated checksums using the fixed shared caches.
+
+## 2026-12-04 SCIP 子进程集成夹具
+
+- `others/process-lifecycle` 增加 `scip-input` 测试模式：从测试提供的 JSON 文件读取 SCIP 内容，再写入命令行传入的 `--output` 路径。该模式复用原有可编译子进程夹具，不依赖安装真实 SCIP 工具。
+- CodeIndex 的端到端回归通过此模式验证 SCIP 富化在 Memory 与 SQLite 的位置投影和失败行为；Semantic `go test ./scip -count=1` 通过，原有 lifecycle 模式保持可用。

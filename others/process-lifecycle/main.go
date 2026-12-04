@@ -24,6 +24,7 @@ var (
 	directory  = flag.String("directory", os.Getenv("PROCESS_LIFECYCLE_DIRECTORY"), "identity and heartbeat directory")
 	behavior   = flag.String("behavior", "normal", "LSP response behavior")
 	outputPath = flag.String("output", "", "SCIP output file")
+	indexInput = flag.String("index-input", "", "SCIP fixture input file")
 )
 
 // defaultMode permits argument-free command liveness checks to reuse the fixture.
@@ -66,6 +67,15 @@ func run() error {
 		return os.WriteFile(*outputPath, []byte("fixture index"), 0600)
 	case "scip-empty":
 		return os.WriteFile(*outputPath, []byte(`{"documents":[{"relative_path":"empty.go"}]}`), 0600)
+	case "scip-input":
+		if *indexInput == "" {
+			return fmt.Errorf("SCIP fixture input is required")
+		}
+		data, err := os.ReadFile(*indexInput)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(*outputPath, data, 0600)
 	case "echo":
 		_, err := io.Copy(os.Stdout, os.Stdin)
 		return err
