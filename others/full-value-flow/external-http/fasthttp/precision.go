@@ -110,3 +110,58 @@ func UnknownClientPair(pairFirstInput, pairSecondInput string, first, second *fa
 	consume(pairFirstOut)
 	consume(pairSecondOut)
 }
+
+// BoundAliasGet preserves the default state of an unmodified local allocation.
+func BoundAliasGet(url string) {
+	client := &fasthttp.Client{}
+	alias := client
+	_, boundAliasBody, _ := alias.Get(nil, url)
+	consume(boundAliasBody)
+}
+
+// BoundAliasWriteGet must retain configuration written through another reference.
+func BoundAliasWriteGet(url, name string) {
+	client := &fasthttp.Client{}
+	alias := client
+	alias.Name = name
+	_, boundWriteBody, _ := client.Get(nil, url)
+	consume(boundWriteBody)
+}
+
+// BoundAliasCallGet requires receiver mutation history to follow the allocation.
+func BoundAliasCallGet(url string) {
+	client := &fasthttp.Client{}
+	alias := client
+	alias.CloseIdleConnections()
+	_, boundCallBody, _ := client.Get(nil, url)
+	consume(boundCallBody)
+}
+
+// BoundReassignedGet separates the new default allocation from a configured one.
+func BoundReassignedGet(url, name string) {
+	client := &fasthttp.Client{Name: name}
+	client = &fasthttp.Client{}
+	_, boundReassignedBody, _ := client.Get(nil, url)
+	consume(boundReassignedBody)
+}
+
+// BoundConditionalGet cannot prove default state on every reaching branch.
+func BoundConditionalGet(url string, unknown *fasthttp.Client, choose bool) {
+	client := &fasthttp.Client{}
+	if choose {
+		client = unknown
+	}
+	_, boundConditionalBody, _ := client.Get(nil, url)
+	consume(boundConditionalBody)
+}
+
+// BoundLoopGet retains the unknown receiver selected on a possible loop iteration.
+func BoundLoopGet(url string, unknown *fasthttp.Client, choose bool) {
+	client := &fasthttp.Client{}
+	for choose {
+		client = unknown
+		break
+	}
+	_, boundLoopBody, _ := client.Get(nil, url)
+	consume(boundLoopBody)
+}
