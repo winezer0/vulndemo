@@ -1,0 +1,367 @@
+{
+  "schema": "configuration-catalog-live/v1",
+  "parent_used_before": 479283,
+  "receipt": {
+    "prior_same_suballowance_tokens": 0,
+    "prior_same_suballowance_calls": 0,
+    "token_ceiling": 200000,
+    "known_used_tokens": 73758,
+    "pending_or_unknown_reserved_tokens": 0,
+    "stop_reason": "",
+    "calls": [
+      {
+        "number": 1,
+        "reserved_tokens": 71317,
+        "used_tokens": 15565,
+        "http_status": 200,
+        "elapsed_ms": 15654
+      },
+      {
+        "number": 2,
+        "reserved_tokens": 66891,
+        "used_tokens": 14085,
+        "http_status": 200,
+        "elapsed_ms": 11774
+      },
+      {
+        "number": 3,
+        "reserved_tokens": 66604,
+        "used_tokens": 13985,
+        "http_status": 200,
+        "elapsed_ms": 10909
+      },
+      {
+        "number": 4,
+        "reserved_tokens": 74717,
+        "used_tokens": 15081,
+        "http_status": 200,
+        "elapsed_ms": 4141
+      },
+      {
+        "number": 5,
+        "reserved_tokens": 71030,
+        "used_tokens": 15042,
+        "http_status": 200,
+        "elapsed_ms": 10111
+      }
+    ]
+  },
+  "cases": [
+    {
+      "candidate_id": "AF-e880c58e92c6007c",
+      "arm": "original",
+      "physical_number": 1,
+      "request_sha256": "dfd1517579288adb0d5651c7e965519e732cbbda99a9b0f31c21633315373ac5",
+      "parameters": {
+        "model": "deepseek-v4-flash-0731",
+        "max_tokens": 10839,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "submit_verification"
+          }
+        }
+      },
+      "response_body": "{\"id\":\"2d33013343524b3ea652f4930f456464\",\"object\":\"chat.completion\",\"created\":1796818410,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_0imtz6sa9u72rbvjl5mc1nrs\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N1-1\\\", \\\"classification_reason\\\": \\\"本次规则匹配的主位置为 main.go:38，即 serveUnknown() 中的 `http.ListenAndServe(\\\\\\\":8103\\\\\\\", ...)`，监听地址为 \\\\\\\":8103\\\\\\\"（绑定所有接口）。依据 Configuration analysis 需评估两个独立问题：其一，是否有已检查的证据建立必要的访问边界（如 loopback-only 契约）；其二，是否有独立证据证明被禁止的影响。经检查完整源码，serveUnknown（main.go:37-39）仅提供无任何监听器访问限制契约的函数，源码注释明确注明\\\\\\\"serveUnknown supplies no evidence of an intended listener restriction\\\\\\\"。servePublic（main.go:17-23）为公开页面且无特权操作；serveNeighbor（main.go:42-49）虽含 /exec 危险 handler 但属于相邻独立机制（服务端命令注入，非本候选的监听器绑定问题）。serveLocalAdmin（main.go:26-34）虽有 LocalOnly 契约但其地址为 \\\\\\\":8102\\\\\\\" 而非本候选的 \\\\\\\":8103\\\\\\\"，属于独立候选。本候选监听 \\\\\\\":8103\\\\\\\" 未显示任何 loopback-only 或本地访问契约，因此第一问（必要的访问限制）未被证实；同时也没有独立证据证明该监听器暴露任何受保护资源。监听取 \\\\\\\":8103\\\\\\\" 本身在 Go 中为常见公开服务配置，非漏洞。两个必要条件均未由已检查证据建立，故需保留 needs_review：没有 source 级证据证明 \\\\\\\":8103\\\\\\\" 监听器存在特权/敏感资源，也没有证据证明存在 loopback-only 契约被违反。已检查范围包括 main.go 全部相关函数（servePublic、serveLocalAdmin、serveNeighbor、serveUnknown、main），未发现 serveUnknown 监听器的受限契约。\\\", \\\"control_assessment\\\": \\\"unknown\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [\\\"E1-13\\\"], \\\"sink\\\": [\\\"N1-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"unknown\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [\\\"mechanism\\\"], \\\"assumptions\\\": [\\\"serveUnknown 的 :8103 监听器后端 handler 是否暴露特权/敏感资源未被源码证明\\\"], \\\"entrypoint\\\": \\\"config/静态：main.main 通过 go serveUnknown() 启动 serveUnknown，其内部调用 http.ListenAndServe(\\\\\\\":8103\\\\\\\", mux)\\\", \\\"evidence_refs\\\": [\\\"rule:body:f165b91cc305fd1a:main.go:37\\\", \\\"rule:body:79e944b1632ef0f1:main.go:52\\\"], \\\"expected_observation\\\": \\\"serveUnknown 用空 ServeMux 启动 :8103 监听器；由于 mux 为空，无具体 handler 注册，无法证实任何受保护资源被暴露\\\", \\\"kind\\\": \\\"config\\\", \\\"missing_evidence\\\": [\\\"serveUnknown 监听器所服务资源的敏感度\\\", \\\"是否存在 loopback-only 访问契约\\\"], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"unresolved_restriction_and_impact\\\", \\\"safe_probe\\\": \\\"静态观察 main.go:37-39 的 http.ListenAndServe(\\\\\\\":8103\\\\\\\", http.NewServeMux())，不做任何运行或网络访问\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"候选匹配 serveUnknown 中监听 \\\\\\\":8103\\\\\\\" 的 http.ListenAndServe 调用。源码未显示该监听器有任何 loopback-only 或本地访问契约（serveUnknown 注释明确无监听器限制证据），且监听所有接口在 Go 中属常见公开服务配置，API 匹配本身不构成漏洞。同时未发现 serveUnknown 监听器后端暴露特权/敏感资源——其 mux 为空 ServeMux。已检查的全部相关源码均无法独立证实被禁止的影响或必要的限制契约，故需保留 needs_review，不能确认也不能拒绝。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"若确认 :8103 监听器不应对外暴露，应将监听地址改为回环地址（如 \\\\\\\"127.0.0.1:8103\\\\\\\"）或通过显式访问控制层加以限制。此为可选加固建议，不构成确认结论。\\\", \\\"review_gaps\\\": [{\\\"evidence_refs\\\": [\\\"rule:body:f165b91cc305fd1a:main.go:37\\\"], \\\"fact\\\": \\\"serveUnknown 监听的 :8103 后端是否处理特权/敏感资源（当前 mux 为空 ServeMux）\\\", \\\"impact\\\": \\\"若无受保护资源或特权操作，监听所有接口即使违反必要限制也不构成 config.security 漏洞；这是决定性影响事实\\\", \\\"limitation\\\": \\\"已检查完整 serveUnknown 源码（main.go:37-39），其 mux 为空且无 handler 注册，未发现任何资源暴露证据\\\"}, {\\\"evidence_refs\\\": [\\\"rule:body:f165b91cc305fd1a:main.go:37\\\"], \\\"fact\\\": \\\"是否存在针对 :8103 监听器的 loopback-only 或本地访问契约被违反\\\", \\\"impact\\\": \\\"config.security 需要被证实的必要限制；源码明确注明 serveUnknown 无监听器限制证据，故第一问未建立\\\", \\\"limitation\\\": \\\"serveUnknown 完整源码已检查，未发现任何受限契约声明；相邻 serveLocalAdmin 的 LocalOnly 契约属于 :8102 独立候选，不适用于本候选\\\"}], \\\"review_reasons\\\": [\\\"restriction_not_established\\\", \\\"impact_not_established\\\"], \\\"semantic_unresolved\\\": [\\\"serveUnknown 的 :8103 监听器是否存在受保护资源（必要限制证据）\\\", \\\"serveUnknown 的 :8103 监听器是否存在被禁止的影响（独立影响证据）\\\"], \\\"status\\\": \\\"needs_review\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14096,\"completion_tokens\":1469,\"total_tokens\":15565,\"prompt_tokens_details\":{\"cached_tokens\":2048},\"prompt_cache_hit_tokens\":2048,\"prompt_cache_miss_tokens\":12048}}",
+      "response_sha256": "dc91c3f4deb823f030d84388b5eeadebe523f8c1b66c3424a00d81bb0ed67bda",
+      "reference_inverse": {
+        "N1-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "N1-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "N1-3": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-4": "rule:body:4f91f84801cb10d7:main.go:42",
+        "E1-5": "rule:body:6843434cfe9c95b1:main.go:26",
+        "E1-6": "rule:body:79e944b1632ef0f1:main.go:52",
+        "E1-7": "rule:body:8431627b021b8b3b:main.go:17",
+        "E1-8": "rule:body:f165b91cc305fd1a:main.go:37",
+        "E1-9": "rule:call:\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\\x00occurrence:0\":38:6",
+        "E1-10": "rule:description:builtin-go-network-bind-02",
+        "E1-11": "rule:match:builtin-go-network-bind-02",
+        "E1-12": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+        "E1-13": "rule:path:builtin-go-network-bind-02",
+        "E1-14": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+        "E1-15": "rule:validation:builtin-go-network-bind-02"
+      },
+      "canonical_arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_cwe\":\"CWE-16\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"本次规则匹配的主位置为 main.go:38，即 serveUnknown() 中的 `http.ListenAndServe(\\\":8103\\\", ...)`，监听地址为 \\\":8103\\\"（绑定所有接口）。依据 Configuration analysis 需评估两个独立问题：其一，是否有已检查的证据建立必要的访问边界（如 loopback-only 契约）；其二，是否有独立证据证明被禁止的影响。经检查完整源码，serveUnknown（main.go:37-39）仅提供无任何监听器访问限制契约的函数，源码注释明确注明\\\"serveUnknown supplies no evidence of an intended listener restriction\\\"。servePublic（main.go:17-23）为公开页面且无特权操作；serveNeighbor（main.go:42-49）虽含 /exec 危险 handler 但属于相邻独立机制（服务端命令注入，非本候选的监听器绑定问题）。serveLocalAdmin（main.go:26-34）虽有 LocalOnly 契约但其地址为 \\\":8102\\\" 而非本候选的 \\\":8103\\\"，属于独立候选。本候选监听 \\\":8103\\\" 未显示任何 loopback-only 或本地访问契约，因此第一问（必要的访问限制）未被证实；同时也没有独立证据证明该监听器暴露任何受保护资源。监听取 \\\":8103\\\" 本身在 Go 中为常见公开服务配置，非漏洞。两个必要条件均未由已检查证据建立，故需保留 needs_review：没有 source 级证据证明 \\\":8103\\\" 监听器存在特权/敏感资源，也没有证据证明存在 loopback-only 契约被违反。已检查范围包括 main.go 全部相关函数（servePublic、serveLocalAdmin、serveNeighbor、serveUnknown、main），未发现 serveUnknown 监听器的受限契约。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[\"mechanism\"],\"assumptions\":[\"serveUnknown 的 :8103 监听器后端 handler 是否暴露特权/敏感资源未被源码证明\"],\"entrypoint\":\"config/静态：main.main 通过 go serveUnknown() 启动 serveUnknown，其内部调用 http.ListenAndServe(\\\":8103\\\", mux)\",\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\",\"rule:body:79e944b1632ef0f1:main.go:52\"],\"expected_observation\":\"serveUnknown 用空 ServeMux 启动 :8103 监听器；由于 mux 为空，无具体 handler 注册，无法证实任何受保护资源被暴露\",\"kind\":\"config\",\"missing_evidence\":[\"serveUnknown 监听器所服务资源的敏感度\",\"是否存在 loopback-only 访问契约\"],\"mode\":\"template\",\"reason_code\":\"unresolved_restriction_and_impact\",\"safe_probe\":\"静态观察 main.go:37-39 的 http.ListenAndServe(\\\":8103\\\", http.NewServeMux())，不做任何运行或网络访问\",\"verification\":\"static_verified\"},\"rationale\":\"候选匹配 serveUnknown 中监听 \\\":8103\\\" 的 http.ListenAndServe 调用。源码未显示该监听器有任何 loopback-only 或本地访问契约（serveUnknown 注释明确无监听器限制证据），且监听所有接口在 Go 中属常见公开服务配置，API 匹配本身不构成漏洞。同时未发现 serveUnknown 监听器后端暴露特权/敏感资源——其 mux 为空 ServeMux。已检查的全部相关源码均无法独立证实被禁止的影响或必要的限制契约，故需保留 needs_review，不能确认也不能拒绝。\",\"reachability\":\"reachable\",\"repair\":\"若确认 :8103 监听器不应对外暴露，应将监听地址改为回环地址（如 \\\"127.0.0.1:8103\\\"）或通过显式访问控制层加以限制。此为可选加固建议，不构成确认结论。\",\"review_gaps\":[{\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\"],\"fact\":\"serveUnknown 监听的 :8103 后端是否处理特权/敏感资源（当前 mux 为空 ServeMux）\",\"impact\":\"若无受保护资源或特权操作，监听所有接口即使违反必要限制也不构成 config.security 漏洞；这是决定性影响事实\",\"limitation\":\"已检查完整 serveUnknown 源码（main.go:37-39），其 mux 为空且无 handler 注册，未发现任何资源暴露证据\"},{\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\"],\"fact\":\"是否存在针对 :8103 监听器的 loopback-only 或本地访问契约被违反\",\"impact\":\"config.security 需要被证实的必要限制；源码明确注明 serveUnknown 无监听器限制证据，故第一问未建立\",\"limitation\":\"serveUnknown 完整源码已检查，未发现任何受限契约声明；相邻 serveLocalAdmin 的 LocalOnly 契约属于 :8102 独立候选，不适用于本候选\"}],\"review_reasons\":[\"restriction_not_established\",\"impact_not_established\"],\"semantic_unresolved\":[\"serveUnknown 的 :8103 监听器是否存在受保护资源（必要限制证据）\",\"serveUnknown 的 :8103 监听器是否存在被禁止的影响（独立影响证据）\"],\"status\":\"needs_review\"}",
+      "tool_name": "submit_verification"
+    },
+    {
+      "candidate_id": "AF-e880c58e92c6007c",
+      "arm": "compact",
+      "physical_number": 2,
+      "request_sha256": "1c2b935170982697511193296b1aff7d49749d7b297514b02e5bfde311e08461",
+      "parameters": {
+        "model": "deepseek-v4-flash-0731",
+        "max_tokens": 10335,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "submit_verification"
+          }
+        }
+      },
+      "response_body": "{\"id\":\"1039fb358a48477c99186acfbb5944c7\",\"object\":\"chat.completion\",\"created\":1796818422,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_7f7j439a2gh8cr7pwymk63ox\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_sink_ref\\\": \\\"N1-1\\\", \\\"classification_reason\\\": \\\"该候选匹配的是 serveUnknown（main.go:37-39）中的 net/http.ListenAndServe(\\\\\\\":8103\\\\\\\", ...)。配置规则审查要求：第一问，是否有已确立的“仅本地访问”限制且被生效设置违反。此处监听地址为 \\\\\\\":8103\\\\\\\"（绑定所有接口），serveUnknown 的函数文档明确写明\\\\\\\"supplies no evidence of an intended listener restriction\\\\\\\"，其所在源窗口（main.go:36）也未提供任何访问边界契约。与相邻的 serveLocalAdmin（main.go:26-34）不同，这里没有 LocalOnly 契约被忽略的证据。servePublic（main.go:17-23）是明确的公共服务，serveUnknown 与之属于同类无契约的公开监听。因此不存在\\\\\\\"已确立的限制被违反\\\\\\\"的证据，第一问未获支持。第二问，是否存在肯定证据否定必要条件——本项目是公开监听，监听所有接口在公共服务中是常见且本身不构成漏洞；没有发现该监听器需要本地受限的契约。审查范围内的完整源码块（main.main、serveUnknown 及相邻 callable）均未显示对该监听器的访问边界要求。按配置分析，既未确立被违反的限制，也未被肯定地证明不适用，属于 needs_review；但因 config.security 规则本身只审查\\\\\\\"监听器地址与访问边界\\\\\\\"，没有证据表明存在强制本地绑定的要求，也无法肯定拒绝。归入 needs_review 并说明缺口。\\\", \\\"control_assessment\\\": \\\"unknown\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [\\\"E1-13\\\", \\\"E1-9\\\"], \\\"sink\\\": [\\\"N1-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"unknown\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"N/A\\\", \\\"evidence_refs\\\": [\\\"N1-1\\\", \\\"E1-8\\\"], \\\"expected_observation\\\": \\\"N/A\\\", \\\"kind\\\": \\\"static\\\", \\\"missing_evidence\\\": [\\\"缺少对该监听器访问边界要求的确立证据\\\"], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"no_established_restriction\\\", \\\"safe_probe\\\": \\\"N/A\\\", \\\"verification\\\": \\\"unverified\\\"}, \\\"rationale\\\": \\\"serveUnknown 中的 http.ListenAndServe(\\\\\\\":8103\\\\\\\", ...) 是绑定所有接口的公共监听，源码和文档均未提供任何\\\\\\\"仅本地访问\\\\\\\"的限制契约。与 serveLocalAdmin 不同，此处没有被忽略的 LocalOnly 设置；监听所有接口本身在公共服务中不构成漏洞。既无被违反的限制证据，也无肯定拒绝的否定性证据，故判 needs_review。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"如该监听器确属应受限的管理接口，应将地址改为 loopback（如 \\\\\\\"127.0.0.1:8103\\\\\\\"）或在网关层施加访问控制。此为条件性建议，取决于该项目对该监听器是否存在本地访问契约。\\\", \\\"review_gaps\\\": [{\\\"evidence_refs\\\": [\\\"N1-1\\\", \\\"E1-8\\\", \\\"E1-6\\\"], \\\"fact\\\": \\\"缺少该项目对 :8103 监听器是否要求本地绑定或受控访问的配置契约证据。源码中未显示任何 LocalOnly 类设置或部署配置说明该端口必须仅本地可达。\\\", \\\"impact\\\": \\\"config.security 规则要求确认\\\"  ,\\\"limitation\\\": \\\"已检查完整的 main.go 相关函数体（serveUnknown、main.main）均无访问边界契约；未发现相关配置文档源。\\\"}], \\\"review_reasons\\\": [\\\"missing_intended_restriction_evidence\\\"], \\\"status\\\": \\\"needs_review\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":13088,\"completion_tokens\":997,\"total_tokens\":14085,\"prompt_tokens_details\":{\"cached_tokens\":4096},\"prompt_cache_hit_tokens\":4096,\"prompt_cache_miss_tokens\":8992}}",
+      "response_sha256": "0fa0aed0a23f8359816811e3cd35ebc38dab984c0174be7dd11dc539352e44ad",
+      "reference_inverse": {
+        "N1-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "N1-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "N1-3": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-4": "rule:body:4f91f84801cb10d7:main.go:42",
+        "E1-5": "rule:body:6843434cfe9c95b1:main.go:26",
+        "E1-6": "rule:body:79e944b1632ef0f1:main.go:52",
+        "E1-7": "rule:body:8431627b021b8b3b:main.go:17",
+        "E1-8": "rule:body:f165b91cc305fd1a:main.go:37",
+        "E1-9": "rule:call:\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\\x00occurrence:0\":38:6",
+        "E1-10": "rule:description:builtin-go-network-bind-02",
+        "E1-11": "rule:match:builtin-go-network-bind-02",
+        "E1-12": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+        "E1-13": "rule:path:builtin-go-network-bind-02",
+        "E1-14": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+        "E1-15": "rule:validation:builtin-go-network-bind-02"
+      },
+      "canonical_arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"该候选匹配的是 serveUnknown（main.go:37-39）中的 net/http.ListenAndServe(\\\":8103\\\", ...)。配置规则审查要求：第一问，是否有已确立的“仅本地访问”限制且被生效设置违反。此处监听地址为 \\\":8103\\\"（绑定所有接口），serveUnknown 的函数文档明确写明\\\"supplies no evidence of an intended listener restriction\\\"，其所在源窗口（main.go:36）也未提供任何访问边界契约。与相邻的 serveLocalAdmin（main.go:26-34）不同，这里没有 LocalOnly 契约被忽略的证据。servePublic（main.go:17-23）是明确的公共服务，serveUnknown 与之属于同类无契约的公开监听。因此不存在\\\"已确立的限制被违反\\\"的证据，第一问未获支持。第二问，是否存在肯定证据否定必要条件——本项目是公开监听，监听所有接口在公共服务中是常见且本身不构成漏洞；没有发现该监听器需要本地受限的契约。审查范围内的完整源码块（main.main、serveUnknown 及相邻 callable）均未显示对该监听器的访问边界要求。按配置分析，既未确立被违反的限制，也未被肯定地证明不适用，属于 needs_review；但因 config.security 规则本身只审查\\\"监听器地址与访问边界\\\"，没有证据表明存在强制本地绑定的要求，也无法肯定拒绝。归入 needs_review 并说明缺口。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\",\"rule:call:\\\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\\\":\\\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\\\":\\\"calls\\\":\\\"main.go\\\":\\\"\\\":\\\"source\\\\x00fixture/listener-boundary|.\\\\x00.\\\\x00s_3PRLKDFUWT7S\\\\x00main.go\\\\x0038\\\\x006\\\":\\\"source\\\\x00fixture/listener-boundary|.\\\\x00.\\\\x00s_3PRLKDFUWT7S\\\\x00main.go\\\\x0038\\\\x006\\\\x00occurrence:0\\\":38:6\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[],\"assumptions\":[],\"entrypoint\":\"N/A\",\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"rule:body:f165b91cc305fd1a:main.go:37\"],\"expected_observation\":\"N/A\",\"kind\":\"static\",\"missing_evidence\":[\"缺少对该监听器访问边界要求的确立证据\"],\"mode\":\"template\",\"reason_code\":\"no_established_restriction\",\"safe_probe\":\"N/A\",\"verification\":\"unverified\"},\"rationale\":\"serveUnknown 中的 http.ListenAndServe(\\\":8103\\\", ...) 是绑定所有接口的公共监听，源码和文档均未提供任何\\\"仅本地访问\\\"的限制契约。与 serveLocalAdmin 不同，此处没有被忽略的 LocalOnly 设置；监听所有接口本身在公共服务中不构成漏洞。既无被违反的限制证据，也无肯定拒绝的否定性证据，故判 needs_review。\",\"reachability\":\"reachable\",\"repair\":\"如该监听器确属应受限的管理接口，应将地址改为 loopback（如 \\\"127.0.0.1:8103\\\"）或在网关层施加访问控制。此为条件性建议，取决于该项目对该监听器是否存在本地访问契约。\",\"review_gaps\":[{\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"rule:body:f165b91cc305fd1a:main.go:37\",\"rule:body:79e944b1632ef0f1:main.go:52\"],\"fact\":\"缺少该项目对 :8103 监听器是否要求本地绑定或受控访问的配置契约证据。源码中未显示任何 LocalOnly 类设置或部署配置说明该端口必须仅本地可达。\",\"impact\":\"config.security 规则要求确认\",\"limitation\":\"已检查完整的 main.go 相关函数体（serveUnknown、main.main）均无访问边界契约；未发现相关配置文档源。\"}],\"review_reasons\":[\"missing_intended_restriction_evidence\"],\"status\":\"needs_review\"}",
+      "tool_name": "submit_verification"
+    },
+    {
+      "candidate_id": "AF-830f298bb297b151",
+      "arm": "compact",
+      "physical_number": 3,
+      "request_sha256": "1215815d7e01c24fde3f8ee308a436eb734db64b27f704e52bb83dd829248d82",
+      "parameters": {
+        "model": "deepseek-v4-flash-0731",
+        "max_tokens": 10347,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "submit_verification"
+          }
+        }
+      },
+      "response_body": "{\"id\":\"699e71bf763b4247a179b84d81ef8f7f\",\"object\":\"chat.completion\",\"created\":1796818433,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_4z2my6ivr9gbeo0vz1srgsuy\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N1-1\\\", \\\"classification_reason\\\": \\\"该候选对象匹配 main.go:48 的 net/http.ListenAndServe 监听器调用，位于 serveNeighbor 中，监听地址为 \\\\\\\":8104\\\\\\\"（绑定所有接口）。配置分析的两个问题：第一，是否建立了与有效设置相冲突的已检查限制约束。源代码中没有任何已检查的边界/契约表明 :8104 监听器应限于本地访问或受限制的接口。serveNeighbor（main.go:42-49）除了暴露 \\\\\\\"/exec\\\\\\\" 处理程序（该程序执行命令行并将结果写回）外，没有任何访问边界注释或实施；该监听器被描述为\\\\\\\"普通公共监听器配置\\\\\\\"（行 41 注释）。第二，是否存在独立的被禁止效果。这里的规范要求规则是关于绑定接口的配置安全性；代码在 :8104（所有接口）上绑定，没有表明预期限制的证据。没有建立要求仅本地或受限接口绑定所需的限制。这是公共绑定的一般模式，其本身不是漏洞。serveLocalAdmin（main.go:26-34）显示了一个不同匹配对象上的独立潜在问题（LocalOnly:true 被忽略），但该对象不是本候选对象，不能借用其问题。规则匹配和监听器设置单独不会建立未授权访问或安全配置错误。无法证明所要求的限制，也没有发现独立的被禁止效果（如必须保持本地的敏感端点）。这是一个配置候选对象，使用静态配置分析；controllability 为 unknown，因为这是纯监听器设置。impact_class 为 unknown，因为没有确认受限端点向意外方暴露。\\\", \\\"control_assessment\\\": \\\"unknown\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [\\\"E1-14\\\"], \\\"sink\\\": [\\\"N1-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"unknown\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"N/A - static config review\\\", \\\"evidence_refs\\\": [\\\"N1-1\\\"], \\\"expected_observation\\\": \\\"N/A - no confirmed vulnerability to probe\\\", \\\"kind\\\": \\\"static\\\", \\\"missing_evidence\\\": [\\\"已检查的监听地址限制契约或反向证据\\\"], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"no-confirmed-config-breach\\\", \\\"safe_probe\\\": \\\"N/A\\\", \\\"verification\\\": \\\"unverified\\\"}, \\\"rationale\\\": \\\"该候选对象仅匹配 main.go:48 上所有接口的 net/http.ListenAndServe 绑定。监听所有接口是公共服务的通用模式，其本身并不构成漏洞；被检查的源代码没有为 :8104 监听器建立本地/受限接口限制契约，也没有独立的被禁止效果。已检查的源代码（serveNeighbor 的完整主体）未建立与有效设置相冲突的限制，也未建立应由该监听器保护的受限端点，因此无法按配置分析确认违规。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"needs_review\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":13111,\"completion_tokens\":874,\"total_tokens\":13985,\"prompt_tokens_details\":{\"cached_tokens\":2048},\"prompt_cache_hit_tokens\":2048,\"prompt_cache_miss_tokens\":11063}}",
+      "response_sha256": "ca31e813fd3a6bf12dfafd0d91cf37e187e009ffe7ebf3f68e876a441980f12d",
+      "reference_inverse": {
+        "N1-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "N1-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "N1-3": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-4": "rule:body:4f91f84801cb10d7:main.go:42",
+        "E1-5": "rule:body:6843434cfe9c95b1:main.go:26",
+        "E1-6": "rule:body:79e944b1632ef0f1:main.go:52",
+        "E1-7": "rule:body:8431627b021b8b3b:main.go:17",
+        "E1-8": "rule:body:f165b91cc305fd1a:main.go:37",
+        "E1-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2",
+        "E1-10": "rule:call:\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\\x00occurrence:0\":48:6",
+        "E1-11": "rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-12": "rule:description:builtin-go-network-bind-02",
+        "E1-13": "rule:match:builtin-go-network-bind-02",
+        "E1-14": "rule:path:builtin-go-network-bind-02",
+        "E1-15": "rule:snippet:builtin-go-network-bind-02:main.go:37:54",
+        "E1-16": "rule:validation:builtin-go-network-bind-02"
+      },
+      "canonical_arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_cwe\":\"CWE-16\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"该候选对象匹配 main.go:48 的 net/http.ListenAndServe 监听器调用，位于 serveNeighbor 中，监听地址为 \\\":8104\\\"（绑定所有接口）。配置分析的两个问题：第一，是否建立了与有效设置相冲突的已检查限制约束。源代码中没有任何已检查的边界/契约表明 :8104 监听器应限于本地访问或受限制的接口。serveNeighbor（main.go:42-49）除了暴露 \\\"/exec\\\" 处理程序（该程序执行命令行并将结果写回）外，没有任何访问边界注释或实施；该监听器被描述为\\\"普通公共监听器配置\\\"（行 41 注释）。第二，是否存在独立的被禁止效果。这里的规范要求规则是关于绑定接口的配置安全性；代码在 :8104（所有接口）上绑定，没有表明预期限制的证据。没有建立要求仅本地或受限接口绑定所需的限制。这是公共绑定的一般模式，其本身不是漏洞。serveLocalAdmin（main.go:26-34）显示了一个不同匹配对象上的独立潜在问题（LocalOnly:true 被忽略），但该对象不是本候选对象，不能借用其问题。规则匹配和监听器设置单独不会建立未授权访问或安全配置错误。无法证明所要求的限制，也没有发现独立的被禁止效果（如必须保持本地的敏感端点）。这是一个配置候选对象，使用静态配置分析；controllability 为 unknown，因为这是纯监听器设置。impact_class 为 unknown，因为没有确认受限端点向意外方暴露。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[],\"assumptions\":[],\"entrypoint\":\"N/A - static config review\",\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"expected_observation\":\"N/A - no confirmed vulnerability to probe\",\"kind\":\"static\",\"missing_evidence\":[\"已检查的监听地址限制契约或反向证据\"],\"mode\":\"template\",\"reason_code\":\"no-confirmed-config-breach\",\"safe_probe\":\"N/A\",\"verification\":\"unverified\"},\"rationale\":\"该候选对象仅匹配 main.go:48 上所有接口的 net/http.ListenAndServe 绑定。监听所有接口是公共服务的通用模式，其本身并不构成漏洞；被检查的源代码没有为 :8104 监听器建立本地/受限接口限制契约，也没有独立的被禁止效果。已检查的源代码（serveNeighbor 的完整主体）未建立与有效设置相冲突的限制，也未建立应由该监听器保护的受限端点，因此无法按配置分析确认违规。\",\"reachability\":\"reachable\",\"repair\":\"\",\"review_gaps\":[],\"review_reasons\":[],\"status\":\"needs_review\"}",
+      "tool_name": "submit_verification"
+    },
+    {
+      "candidate_id": "AF-830f298bb297b151",
+      "arm": "compact",
+      "physical_number": 4,
+      "request_sha256": "27b1f5c10120b05cab35586139056c2d7713d5c97f70a6f805eedd97e1430d24",
+      "parameters": {
+        "model": "deepseek-v4-flash-0731",
+        "max_tokens": 11110,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "repair_verification"
+          }
+        }
+      },
+      "response_body": "{\"id\":\"b53639783dde4f909b8999027587f29d\",\"object\":\"chat.completion\",\"created\":1796818437,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_m1r92l6j139anx3fpffy9pd4\",\"type\":\"function\",\"function\":{\"name\":\"repair_verification\",\"arguments\":\"{\\\"review_gaps\\\": [{\\\"evidence_refs\\\": [\\\"N1-1\\\"], \\\"fact\\\": \\\"main.go:48 上 :8104 监听器是否存在必须保持本地/受限接口的访问边界契约尚未建立；检查的完整主体 serveNeighbor（main.go:42-49）除了暴露 /exec 处理程序外，没有任何访问限制的注释或实施\\\", \\\"impact\\\": \\\"缺少已建立的限制约束，就无法确认绑定所有接口违反了所要求的限制，从而无法确认配置安全违规\\\", \\\"limitation\\\": \\\"已检查的完整主体和监听器设置是全部可用源代码；该源代码没有提供任何限制契约，而外部部署/访问事实也无法从这些来源获得\\\"}], \\\"semantic_unresolved\\\": [\\\"监听地址限制契约缺失\\\"], \\\"status\\\": \\\"needs_review\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14848,\"completion_tokens\":233,\"total_tokens\":15081,\"prompt_tokens_details\":{\"cached_tokens\":4096},\"prompt_cache_hit_tokens\":4096,\"prompt_cache_miss_tokens\":10752}}",
+      "response_sha256": "4154cefc577f39308215999c8a0a022a9df2d28fb194eabb6f1b6467fb4d3d92",
+      "reference_inverse": {
+        "N1-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "N1-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "N1-3": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-4": "rule:body:4f91f84801cb10d7:main.go:42",
+        "E1-5": "rule:body:6843434cfe9c95b1:main.go:26",
+        "E1-6": "rule:body:79e944b1632ef0f1:main.go:52",
+        "E1-7": "rule:body:8431627b021b8b3b:main.go:17",
+        "E1-8": "rule:body:f165b91cc305fd1a:main.go:37",
+        "E1-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2",
+        "E1-10": "rule:call:\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\\x00occurrence:0\":48:6",
+        "E1-11": "rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-12": "rule:description:builtin-go-network-bind-02",
+        "E1-13": "rule:match:builtin-go-network-bind-02",
+        "E1-14": "rule:path:builtin-go-network-bind-02",
+        "E1-15": "rule:snippet:builtin-go-network-bind-02:main.go:37:54",
+        "E1-16": "rule:validation:builtin-go-network-bind-02"
+      },
+      "canonical_arguments": "{\"review_gaps\":[{\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"fact\":\"main.go:48 上 :8104 监听器是否存在必须保持本地/受限接口的访问边界契约尚未建立；检查的完整主体 serveNeighbor（main.go:42-49）除了暴露 /exec 处理程序外，没有任何访问限制的注释或实施\",\"impact\":\"缺少已建立的限制约束，就无法确认绑定所有接口违反了所要求的限制，从而无法确认配置安全违规\",\"limitation\":\"已检查的完整主体和监听器设置是全部可用源代码；该源代码没有提供任何限制契约，而外部部署/访问事实也无法从这些来源获得\"}],\"semantic_unresolved\":[\"监听地址限制契约缺失\"],\"status\":\"needs_review\"}",
+      "tool_name": "repair_verification"
+    },
+    {
+      "candidate_id": "AF-830f298bb297b151",
+      "arm": "original",
+      "physical_number": 5,
+      "request_sha256": "1cadd074de3ad2692705302d585c0d33c9c018a0bef6364a30bf90a30622ae59",
+      "parameters": {
+        "model": "deepseek-v4-flash-0731",
+        "max_tokens": 10851,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "submit_verification"
+          }
+        }
+      },
+      "response_body": "{\"id\":\"7e34ca3db06548d1912c70e526c78a10\",\"object\":\"chat.completion\",\"created\":1796818447,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_vr3qzlrqi386xhbgn267yj5v\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"\\\", \\\"canonical_sink_ref\\\": \\\"\\\", \\\"classification_reason\\\": \\\"本候选为配置类规则 builtin-go-network-bind-02，匹配 main.go:48 处的 net/http.ListenAndServe(\\\\\\\":8104\\\\\\\", mux)（serveNeighbor）。调用路径 main→serveNeighbor→ListenAndServe 为 call_path_verified。按 Configuration analysis 评估两个问题：(1) 是否建立了该监听器应限制访问边界的必需限制？源中没有任何显式的 local-only 或内部契约指向 serveNeighbor；serveNeighbor 的注释仅是\\\\\\\"将不安全的 handler 与其普通公开监听器配置分开\\\\\\\"，反而表明 :8104 是普通公开监听器。serveLocalAdmin 有明确的 LocalOnly 契约但监听的是 :8102，与本匹配的 :8104 无关。(2) 是否有独立证据证明存在违规？仅监听所有接口（:8104）本身是公开服务的常见做法，不是漏洞。规则命中仅证明存在监听，未建立任何被违反的必需访问限制。因此拒绝该候选：缺失的必要条件是\\\\\\\"对被匹配监听器存在并要求本地/受限访问的契约\\\\\\\"，而源已明确表明该监听器是普通公开服务，且匹配的 :8104 不在任何 local-only 契约范围之内。相邻的 serveLocalAdmin 本地契约缺陷是独立问题（对应 :8102），不得借用来确认此匹配。\\\", \\\"control_assessment\\\": \\\"unknown\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [], \\\"sink\\\": [], \\\"source\\\": []}, \\\"impact_class\\\": \\\"unknown\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"\\\", \\\"evidence_refs\\\": [], \\\"expected_observation\\\": \\\"\\\", \\\"kind\\\": \\\"config\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"unavailable\\\", \\\"reason_code\\\": \\\"rejected-no-restriction\\\", \\\"safe_probe\\\": \\\"\\\", \\\"verification\\\": \\\"unverified\\\"}, \\\"rationale\\\": \\\"serveNeighbor 监听所有接口 :8104 但没有被证明存在的必需访问限制契约；其注释明确表明这是普通公开监听器配置，注释和源均未指示任何 local-only 要求。监听所有接口是公开服务的正常配置，规则命中不构成违规。serveLocalAdmin 的 LocalOnly 契约属于 :8102，属于独立的相邻问题，不能借用来确认本匹配。\\\", \\\"reachability\\\": \\\"unknown\\\", \\\"rejection\\\": {\\\"condition\\\": \\\"被匹配的 serveNeighbor 监听器（:8104）存在要求本地或受限访问边界的必需限制；源证据未显示任何此类契约，反而注释表明它是普通公开监听器\\\", \\\"evidence_refs\\\": [\\\"rule:body:4f91f84801cb10d7:main.go:42\\\"], \\\"kind\\\": \\\"inapplicable\\\", \\\"scope\\\": \\\"攻击者/主体：任何可访问 :8104 的网络对端；资源/操作：serveNeighbor 中的 net/http.ListenAndServe(:8104) 监听边界。被检查的完整源体（main.go:42-49）未建立任何 local-only 或内部访问契约，且监听器地址使用空主机名（:8104），属于公开服务常见配置，不构成对已要求的限制的违背。\\\"}, \\\"repair\\\": \\\"\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"rejected\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14119,\"completion_tokens\":923,\"total_tokens\":15042,\"prompt_tokens_details\":{\"cached_tokens\":4096},\"prompt_cache_hit_tokens\":4096,\"prompt_cache_miss_tokens\":10023}}",
+      "response_sha256": "b76add7df3dee48647a50f7e8b817ef2dceea838725061fe22924449c94f254c",
+      "reference_inverse": {
+        "N1-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "N1-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "N1-3": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-4": "rule:body:4f91f84801cb10d7:main.go:42",
+        "E1-5": "rule:body:6843434cfe9c95b1:main.go:26",
+        "E1-6": "rule:body:79e944b1632ef0f1:main.go:52",
+        "E1-7": "rule:body:8431627b021b8b3b:main.go:17",
+        "E1-8": "rule:body:f165b91cc305fd1a:main.go:37",
+        "E1-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2",
+        "E1-10": "rule:call:\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\\x00occurrence:0\":48:6",
+        "E1-11": "rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+        "E1-12": "rule:description:builtin-go-network-bind-02",
+        "E1-13": "rule:match:builtin-go-network-bind-02",
+        "E1-14": "rule:path:builtin-go-network-bind-02",
+        "E1-15": "rule:snippet:builtin-go-network-bind-02:main.go:37:54",
+        "E1-16": "rule:validation:builtin-go-network-bind-02"
+      },
+      "canonical_arguments": "{\"canonical_class_id\": \"\", \"canonical_sink_ref\": \"\", \"classification_reason\": \"本候选为配置类规则 builtin-go-network-bind-02，匹配 main.go:48 处的 net/http.ListenAndServe(\\\":8104\\\", mux)（serveNeighbor）。调用路径 main→serveNeighbor→ListenAndServe 为 call_path_verified。按 Configuration analysis 评估两个问题：(1) 是否建立了该监听器应限制访问边界的必需限制？源中没有任何显式的 local-only 或内部契约指向 serveNeighbor；serveNeighbor 的注释仅是\\\"将不安全的 handler 与其普通公开监听器配置分开\\\"，反而表明 :8104 是普通公开监听器。serveLocalAdmin 有明确的 LocalOnly 契约但监听的是 :8102，与本匹配的 :8104 无关。(2) 是否有独立证据证明存在违规？仅监听所有接口（:8104）本身是公开服务的常见做法，不是漏洞。规则命中仅证明存在监听，未建立任何被违反的必需访问限制。因此拒绝该候选：缺失的必要条件是\\\"对被匹配监听器存在并要求本地/受限访问的契约\\\"，而源已明确表明该监听器是普通公开服务，且匹配的 :8104 不在任何 local-only 契约范围之内。相邻的 serveLocalAdmin 本地契约缺陷是独立问题（对应 :8102），不得借用来确认此匹配。\", \"control_assessment\": \"unknown\", \"controllability\": \"unknown\", \"evidence_selection\": {\"control\": [], \"counter\": [], \"impact\": [], \"propagation\": [], \"sink\": [], \"source\": []}, \"impact_class\": \"unknown\", \"poc\": {\"assumption_roles\": [], \"assumptions\": [], \"entrypoint\": \"\", \"evidence_refs\": [], \"expected_observation\": \"\", \"kind\": \"config\", \"missing_evidence\": [], \"mode\": \"unavailable\", \"reason_code\": \"rejected-no-restriction\", \"safe_probe\": \"\", \"verification\": \"unverified\"}, \"rationale\": \"serveNeighbor 监听所有接口 :8104 但没有被证明存在的必需访问限制契约；其注释明确表明这是普通公开监听器配置，注释和源均未指示任何 local-only 要求。监听所有接口是公开服务的正常配置，规则命中不构成违规。serveLocalAdmin 的 LocalOnly 契约属于 :8102，属于独立的相邻问题，不能借用来确认本匹配。\", \"reachability\": \"unknown\", \"rejection\": {\"condition\": \"被匹配的 serveNeighbor 监听器（:8104）存在要求本地或受限访问边界的必需限制；源证据未显示任何此类契约，反而注释表明它是普通公开监听器\", \"evidence_refs\": [\"rule:body:4f91f84801cb10d7:main.go:42\"], \"kind\": \"inapplicable\", \"scope\": \"攻击者/主体：任何可访问 :8104 的网络对端；资源/操作：serveNeighbor 中的 net/http.ListenAndServe(:8104) 监听边界。被检查的完整源体（main.go:42-49）未建立任何 local-only 或内部访问契约，且监听器地址使用空主机名（:8104），属于公开服务常见配置，不构成对已要求的限制的违背。\"}, \"repair\": \"\", \"review_gaps\": [], \"review_reasons\": [], \"status\": \"rejected\"}",
+      "tool_name": "submit_verification"
+    }
+  ],
+  "units": [
+    {
+      "candidate_id": "AF-e880c58e92c6007c",
+      "arm": "original",
+      "metrics": {
+        "arm": "original",
+        "candidate_id": "AF-e880c58e92c6007c",
+        "elapsed_ms": 16013,
+        "model_status": "needs_review",
+        "physical_calls": 1,
+        "status": "needs_review",
+        "tokens": 15565
+      },
+      "observed_status": "needs_review",
+      "observed_rationale": "候选匹配 serveUnknown 中监听 \":8103\" 的 http.ListenAndServe 调用。源码未显示该监听器有任何 loopback-only 或本地访问契约（serveUnknown 注释明确无监听器限制证据），且监听所有接口在 Go 中属常见公开服务配置，API 匹配本身不构成漏洞。同时未发现 serveUnknown 监听器后端暴露特权/敏感资源——其 mux 为空 ServeMux。已检查的全部相关源码均无法独立证实被禁止的影响或必要的限制契约，故需保留 needs_review，不能确认也不能拒绝。",
+      "observed_classification_reason": "本次规则匹配的主位置为 main.go:38，即 serveUnknown() 中的 `http.ListenAndServe(\":8103\", ...)`，监听地址为 \":8103\"（绑定所有接口）。依据 Configuration analysis 需评估两个独立问题：其一，是否有已检查的证据建立必要的访问边界（如 loopback-only 契约）；其二，是否有独立证据证明被禁止的影响。经检查完整源码，serveUnknown（main.go:37-39）仅提供无任何监听器访问限制契约的函数，源码注释明确注明\"serveUnknown supplies no evidence of an intended listener restriction\"。servePublic（main.go:17-23）为公开页面且无特权操作；serveNeighbor（main.go:42-49）虽含 /exec 危险 handler 但属于相邻独立机制（服务端命令注入，非本候选的监听器绑定问题）。serveLocalAdmin（main.go:26-34）虽有 LocalOnly 契约但其地址为 \":8102\" 而非本候选的 \":8103\"，属于独立候选。本候选监听 \":8103\" 未显示任何 loopback-only 或本地访问契约，因此第一问（必要的访问限制）未被证实；同时也没有独立证据证明该监听器暴露任何受保护资源。监听取 \":8103\" 本身在 Go 中为常见公开服务配置，非漏洞。两个必要条件均未由已检查证据建立，故需保留 needs_review：没有 source 级证据证明 \":8103\" 监听器存在特权/敏感资源，也没有证据证明存在 loopback-only 契约被违反。已检查范围包括 main.go 全部相关函数（servePublic、serveLocalAdmin、serveNeighbor、serveUnknown、main），未发现 serveUnknown 监听器的受限契约。",
+      "canonical_tool_calls": [
+        {
+          "id": "call_0imtz6sa9u72rbvjl5mc1nrs",
+          "type": "function",
+          "function": {
+            "name": "submit_verification",
+            "arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_cwe\":\"CWE-16\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"本次规则匹配的主位置为 main.go:38，即 serveUnknown() 中的 `http.ListenAndServe(\\\":8103\\\", ...)`，监听地址为 \\\":8103\\\"（绑定所有接口）。依据 Configuration analysis 需评估两个独立问题：其一，是否有已检查的证据建立必要的访问边界（如 loopback-only 契约）；其二，是否有独立证据证明被禁止的影响。经检查完整源码，serveUnknown（main.go:37-39）仅提供无任何监听器访问限制契约的函数，源码注释明确注明\\\"serveUnknown supplies no evidence of an intended listener restriction\\\"。servePublic（main.go:17-23）为公开页面且无特权操作；serveNeighbor（main.go:42-49）虽含 /exec 危险 handler 但属于相邻独立机制（服务端命令注入，非本候选的监听器绑定问题）。serveLocalAdmin（main.go:26-34）虽有 LocalOnly 契约但其地址为 \\\":8102\\\" 而非本候选的 \\\":8103\\\"，属于独立候选。本候选监听 \\\":8103\\\" 未显示任何 loopback-only 或本地访问契约，因此第一问（必要的访问限制）未被证实；同时也没有独立证据证明该监听器暴露任何受保护资源。监听取 \\\":8103\\\" 本身在 Go 中为常见公开服务配置，非漏洞。两个必要条件均未由已检查证据建立，故需保留 needs_review：没有 source 级证据证明 \\\":8103\\\" 监听器存在特权/敏感资源，也没有证据证明存在 loopback-only 契约被违反。已检查范围包括 main.go 全部相关函数（servePublic、serveLocalAdmin、serveNeighbor、serveUnknown、main），未发现 serveUnknown 监听器的受限契约。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[\"mechanism\"],\"assumptions\":[\"serveUnknown 的 :8103 监听器后端 handler 是否暴露特权/敏感资源未被源码证明\"],\"entrypoint\":\"config/静态：main.main 通过 go serveUnknown() 启动 serveUnknown，其内部调用 http.ListenAndServe(\\\":8103\\\", mux)\",\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\",\"rule:body:79e944b1632ef0f1:main.go:52\"],\"expected_observation\":\"serveUnknown 用空 ServeMux 启动 :8103 监听器；由于 mux 为空，无具体 handler 注册，无法证实任何受保护资源被暴露\",\"kind\":\"config\",\"missing_evidence\":[\"serveUnknown 监听器所服务资源的敏感度\",\"是否存在 loopback-only 访问契约\"],\"mode\":\"template\",\"reason_code\":\"unresolved_restriction_and_impact\",\"safe_probe\":\"静态观察 main.go:37-39 的 http.ListenAndServe(\\\":8103\\\", http.NewServeMux())，不做任何运行或网络访问\",\"verification\":\"static_verified\"},\"rationale\":\"候选匹配 serveUnknown 中监听 \\\":8103\\\" 的 http.ListenAndServe 调用。源码未显示该监听器有任何 loopback-only 或本地访问契约（serveUnknown 注释明确无监听器限制证据），且监听所有接口在 Go 中属常见公开服务配置，API 匹配本身不构成漏洞。同时未发现 serveUnknown 监听器后端暴露特权/敏感资源——其 mux 为空 ServeMux。已检查的全部相关源码均无法独立证实被禁止的影响或必要的限制契约，故需保留 needs_review，不能确认也不能拒绝。\",\"reachability\":\"reachable\",\"repair\":\"若确认 :8103 监听器不应对外暴露，应将监听地址改为回环地址（如 \\\"127.0.0.1:8103\\\"）或通过显式访问控制层加以限制。此为可选加固建议，不构成确认结论。\",\"review_gaps\":[{\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\"],\"fact\":\"serveUnknown 监听的 :8103 后端是否处理特权/敏感资源（当前 mux 为空 ServeMux）\",\"impact\":\"若无受保护资源或特权操作，监听所有接口即使违反必要限制也不构成 config.security 漏洞；这是决定性影响事实\",\"limitation\":\"已检查完整 serveUnknown 源码（main.go:37-39），其 mux 为空且无 handler 注册，未发现任何资源暴露证据\"},{\"evidence_refs\":[\"rule:body:f165b91cc305fd1a:main.go:37\"],\"fact\":\"是否存在针对 :8103 监听器的 loopback-only 或本地访问契约被违反\",\"impact\":\"config.security 需要被证实的必要限制；源码明确注明 serveUnknown 无监听器限制证据，故第一问未建立\",\"limitation\":\"serveUnknown 完整源码已检查，未发现任何受限契约声明；相邻 serveLocalAdmin 的 LocalOnly 契约属于 :8102 独立候选，不适用于本候选\"}],\"review_reasons\":[\"restriction_not_established\",\"impact_not_established\"],\"semantic_unresolved\":[\"serveUnknown 的 :8103 监听器是否存在受保护资源（必要限制证据）\",\"serveUnknown 的 :8103 监听器是否存在被禁止的影响（独立影响证据）\"],\"status\":\"needs_review\"}"
+          }
+        }
+      ],
+      "initial_error_fields": [],
+      "model_input_sha256": "6179df82bb5edb6f74eca3d70e18f23ceeefc9b07b2614ca5dfea5b47f15a31f",
+      "instruction_sha256": "817a515da5891eb2104d143d29ecfc946547682cddf74f6fe08850e3fed2cb80"
+    },
+    {
+      "candidate_id": "AF-e880c58e92c6007c",
+      "arm": "compact",
+      "metrics": {
+        "arm": "compact",
+        "candidate_id": "AF-e880c58e92c6007c",
+        "elapsed_ms": 11906,
+        "model_status": "needs_review",
+        "physical_calls": 1,
+        "status": "needs_review",
+        "tokens": 14085
+      },
+      "observed_status": "needs_review",
+      "observed_rationale": "serveUnknown 中的 http.ListenAndServe(\":8103\", ...) 是绑定所有接口的公共监听，源码和文档均未提供任何\"仅本地访问\"的限制契约。与 serveLocalAdmin 不同，此处没有被忽略的 LocalOnly 设置；监听所有接口本身在公共服务中不构成漏洞。既无被违反的限制证据，也无肯定拒绝的否定性证据，故判 needs_review。",
+      "observed_classification_reason": "该候选匹配的是 serveUnknown（main.go:37-39）中的 net/http.ListenAndServe(\":8103\", ...)。配置规则审查要求：第一问，是否有已确立的“仅本地访问”限制且被生效设置违反。此处监听地址为 \":8103\"（绑定所有接口），serveUnknown 的函数文档明确写明\"supplies no evidence of an intended listener restriction\"，其所在源窗口（main.go:36）也未提供任何访问边界契约。与相邻的 serveLocalAdmin（main.go:26-34）不同，这里没有 LocalOnly 契约被忽略的证据。servePublic（main.go:17-23）是明确的公共服务，serveUnknown 与之属于同类无契约的公开监听。因此不存在\"已确立的限制被违反\"的证据，第一问未获支持。第二问，是否存在肯定证据否定必要条件——本项目是公开监听，监听所有接口在公共服务中是常见且本身不构成漏洞；没有发现该监听器需要本地受限的契约。审查范围内的完整源码块（main.main、serveUnknown 及相邻 callable）均未显示对该监听器的访问边界要求。按配置分析，既未确立被违反的限制，也未被肯定地证明不适用，属于 needs_review；但因 config.security 规则本身只审查\"监听器地址与访问边界\"，没有证据表明存在强制本地绑定的要求，也无法肯定拒绝。归入 needs_review 并说明缺口。",
+      "canonical_tool_calls": [
+        {
+          "id": "call_7f7j439a2gh8cr7pwymk63ox",
+          "type": "function",
+          "function": {
+            "name": "submit_verification",
+            "arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"该候选匹配的是 serveUnknown（main.go:37-39）中的 net/http.ListenAndServe(\\\":8103\\\", ...)。配置规则审查要求：第一问，是否有已确立的“仅本地访问”限制且被生效设置违反。此处监听地址为 \\\":8103\\\"（绑定所有接口），serveUnknown 的函数文档明确写明\\\"supplies no evidence of an intended listener restriction\\\"，其所在源窗口（main.go:36）也未提供任何访问边界契约。与相邻的 serveLocalAdmin（main.go:26-34）不同，这里没有 LocalOnly 契约被忽略的证据。servePublic（main.go:17-23）是明确的公共服务，serveUnknown 与之属于同类无契约的公开监听。因此不存在\\\"已确立的限制被违反\\\"的证据，第一问未获支持。第二问，是否存在肯定证据否定必要条件——本项目是公开监听，监听所有接口在公共服务中是常见且本身不构成漏洞；没有发现该监听器需要本地受限的契约。审查范围内的完整源码块（main.main、serveUnknown 及相邻 callable）均未显示对该监听器的访问边界要求。按配置分析，既未确立被违反的限制，也未被肯定地证明不适用，属于 needs_review；但因 config.security 规则本身只审查\\\"监听器地址与访问边界\\\"，没有证据表明存在强制本地绑定的要求，也无法肯定拒绝。归入 needs_review 并说明缺口。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\",\"rule:call:\\\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\\\":\\\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\\\":\\\"calls\\\":\\\"main.go\\\":\\\"\\\":\\\"source\\\\x00fixture/listener-boundary|.\\\\x00.\\\\x00s_3PRLKDFUWT7S\\\\x00main.go\\\\x0038\\\\x006\\\":\\\"source\\\\x00fixture/listener-boundary|.\\\\x00.\\\\x00s_3PRLKDFUWT7S\\\\x00main.go\\\\x0038\\\\x006\\\\x00occurrence:0\\\":38:6\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[],\"assumptions\":[],\"entrypoint\":\"N/A\",\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"rule:body:f165b91cc305fd1a:main.go:37\"],\"expected_observation\":\"N/A\",\"kind\":\"static\",\"missing_evidence\":[\"缺少对该监听器访问边界要求的确立证据\"],\"mode\":\"template\",\"reason_code\":\"no_established_restriction\",\"safe_probe\":\"N/A\",\"verification\":\"unverified\"},\"rationale\":\"serveUnknown 中的 http.ListenAndServe(\\\":8103\\\", ...) 是绑定所有接口的公共监听，源码和文档均未提供任何\\\"仅本地访问\\\"的限制契约。与 serveLocalAdmin 不同，此处没有被忽略的 LocalOnly 设置；监听所有接口本身在公共服务中不构成漏洞。既无被违反的限制证据，也无肯定拒绝的否定性证据，故判 needs_review。\",\"reachability\":\"reachable\",\"repair\":\"如该监听器确属应受限的管理接口，应将地址改为 loopback（如 \\\"127.0.0.1:8103\\\"）或在网关层施加访问控制。此为条件性建议，取决于该项目对该监听器是否存在本地访问契约。\",\"review_gaps\":[{\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"rule:body:f165b91cc305fd1a:main.go:37\",\"rule:body:79e944b1632ef0f1:main.go:52\"],\"fact\":\"缺少该项目对 :8103 监听器是否要求本地绑定或受控访问的配置契约证据。源码中未显示任何 LocalOnly 类设置或部署配置说明该端口必须仅本地可达。\",\"impact\":\"config.security 规则要求确认\",\"limitation\":\"已检查完整的 main.go 相关函数体（serveUnknown、main.main）均无访问边界契约；未发现相关配置文档源。\"}],\"review_reasons\":[\"missing_intended_restriction_evidence\"],\"status\":\"needs_review\"}"
+          }
+        }
+      ],
+      "initial_error_fields": [],
+      "model_input_sha256": "6179df82bb5edb6f74eca3d70e18f23ceeefc9b07b2614ca5dfea5b47f15a31f",
+      "instruction_sha256": "6e29185eaf6bf36d8cbe0ca83b92522c9198e8ef93e800072434a63a912a51da"
+    },
+    {
+      "candidate_id": "AF-830f298bb297b151",
+      "arm": "compact",
+      "metrics": {
+        "arm": "compact",
+        "candidate_id": "AF-830f298bb297b151",
+        "elapsed_ms": 15275,
+        "model_status": "needs_review",
+        "physical_calls": 2,
+        "status": "needs_review",
+        "tokens": 29066
+      },
+      "observed_status": "needs_review",
+      "observed_rationale": "该候选对象仅匹配 main.go:48 上所有接口的 net/http.ListenAndServe 绑定。监听所有接口是公共服务的通用模式，其本身并不构成漏洞；被检查的源代码没有为 :8104 监听器建立本地/受限接口限制契约，也没有独立的被禁止效果。已检查的源代码（serveNeighbor 的完整主体）未建立与有效设置相冲突的限制，也未建立应由该监听器保护的受限端点，因此无法按配置分析确认违规。",
+      "observed_classification_reason": "该候选对象匹配 main.go:48 的 net/http.ListenAndServe 监听器调用，位于 serveNeighbor 中，监听地址为 \":8104\"（绑定所有接口）。配置分析的两个问题：第一，是否建立了与有效设置相冲突的已检查限制约束。源代码中没有任何已检查的边界/契约表明 :8104 监听器应限于本地访问或受限制的接口。serveNeighbor（main.go:42-49）除了暴露 \"/exec\" 处理程序（该程序执行命令行并将结果写回）外，没有任何访问边界注释或实施；该监听器被描述为\"普通公共监听器配置\"（行 41 注释）。第二，是否存在独立的被禁止效果。这里的规范要求规则是关于绑定接口的配置安全性；代码在 :8104（所有接口）上绑定，没有表明预期限制的证据。没有建立要求仅本地或受限接口绑定所需的限制。这是公共绑定的一般模式，其本身不是漏洞。serveLocalAdmin（main.go:26-34）显示了一个不同匹配对象上的独立潜在问题（LocalOnly:true 被忽略），但该对象不是本候选对象，不能借用其问题。规则匹配和监听器设置单独不会建立未授权访问或安全配置错误。无法证明所要求的限制，也没有发现独立的被禁止效果（如必须保持本地的敏感端点）。这是一个配置候选对象，使用静态配置分析；controllability 为 unknown，因为这是纯监听器设置。impact_class 为 unknown，因为没有确认受限端点向意外方暴露。",
+      "canonical_tool_calls": [
+        {
+          "id": "call_4z2my6ivr9gbeo0vz1srgsuy",
+          "type": "function",
+          "function": {
+            "name": "submit_verification",
+            "arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_cwe\":\"CWE-16\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"该候选对象匹配 main.go:48 的 net/http.ListenAndServe 监听器调用，位于 serveNeighbor 中，监听地址为 \\\":8104\\\"（绑定所有接口）。配置分析的两个问题：第一，是否建立了与有效设置相冲突的已检查限制约束。源代码中没有任何已检查的边界/契约表明 :8104 监听器应限于本地访问或受限制的接口。serveNeighbor（main.go:42-49）除了暴露 \\\"/exec\\\" 处理程序（该程序执行命令行并将结果写回）外，没有任何访问边界注释或实施；该监听器被描述为\\\"普通公共监听器配置\\\"（行 41 注释）。第二，是否存在独立的被禁止效果。这里的规范要求规则是关于绑定接口的配置安全性；代码在 :8104（所有接口）上绑定，没有表明预期限制的证据。没有建立要求仅本地或受限接口绑定所需的限制。这是公共绑定的一般模式，其本身不是漏洞。serveLocalAdmin（main.go:26-34）显示了一个不同匹配对象上的独立潜在问题（LocalOnly:true 被忽略），但该对象不是本候选对象，不能借用其问题。规则匹配和监听器设置单独不会建立未授权访问或安全配置错误。无法证明所要求的限制，也没有发现独立的被禁止效果（如必须保持本地的敏感端点）。这是一个配置候选对象，使用静态配置分析；controllability 为 unknown，因为这是纯监听器设置。impact_class 为 unknown，因为没有确认受限端点向意外方暴露。\",\"control_assessment\":\"unknown\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[\"rule:path:builtin-go-network-bind-02\"],\"sink\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[],\"assumptions\":[],\"entrypoint\":\"N/A - static config review\",\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"expected_observation\":\"N/A - no confirmed vulnerability to probe\",\"kind\":\"static\",\"missing_evidence\":[\"已检查的监听地址限制契约或反向证据\"],\"mode\":\"template\",\"reason_code\":\"no-confirmed-config-breach\",\"safe_probe\":\"N/A\",\"verification\":\"unverified\"},\"rationale\":\"该候选对象仅匹配 main.go:48 上所有接口的 net/http.ListenAndServe 绑定。监听所有接口是公共服务的通用模式，其本身并不构成漏洞；被检查的源代码没有为 :8104 监听器建立本地/受限接口限制契约，也没有独立的被禁止效果。已检查的源代码（serveNeighbor 的完整主体）未建立与有效设置相冲突的限制，也未建立应由该监听器保护的受限端点，因此无法按配置分析确认违规。\",\"reachability\":\"reachable\",\"repair\":\"\",\"review_gaps\":[],\"review_reasons\":[],\"status\":\"needs_review\"}"
+          }
+        },
+        {
+          "id": "call_m1r92l6j139anx3fpffy9pd4",
+          "type": "function",
+          "function": {
+            "name": "repair_verification",
+            "arguments": "{\"review_gaps\":[{\"evidence_refs\":[\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\"],\"fact\":\"main.go:48 上 :8104 监听器是否存在必须保持本地/受限接口的访问边界契约尚未建立；检查的完整主体 serveNeighbor（main.go:42-49）除了暴露 /exec 处理程序外，没有任何访问限制的注释或实施\",\"impact\":\"缺少已建立的限制约束，就无法确认绑定所有接口违反了所要求的限制，从而无法确认配置安全违规\",\"limitation\":\"已检查的完整主体和监听器设置是全部可用源代码；该源代码没有提供任何限制契约，而外部部署/访问事实也无法从这些来源获得\"}],\"semantic_unresolved\":[\"监听地址限制契约缺失\"],\"status\":\"needs_review\"}"
+          }
+        }
+      ],
+      "initial_error_fields": [
+        "review_gaps"
+      ],
+      "model_input_sha256": "665eb84ba8a623d9d7f94d38fd4c158532bf62a33c8ddd403213f606864e452d",
+      "instruction_sha256": "6e29185eaf6bf36d8cbe0ca83b92522c9198e8ef93e800072434a63a912a51da"
+    },
+    {
+      "candidate_id": "AF-830f298bb297b151",
+      "arm": "original",
+      "metrics": {
+        "arm": "original",
+        "candidate_id": "AF-830f298bb297b151",
+        "elapsed_ms": 10240,
+        "model_status": "rejected",
+        "physical_calls": 1,
+        "status": "rejected",
+        "tokens": 15042
+      },
+      "observed_status": "rejected",
+      "observed_rationale": "serveNeighbor 监听所有接口 :8104 但没有被证明存在的必需访问限制契约；其注释明确表明这是普通公开监听器配置，注释和源均未指示任何 local-only 要求。监听所有接口是公开服务的正常配置，规则命中不构成违规。serveLocalAdmin 的 LocalOnly 契约属于 :8102，属于独立的相邻问题，不能借用来确认本匹配。",
+      "observed_classification_reason": "本候选为配置类规则 builtin-go-network-bind-02，匹配 main.go:48 处的 net/http.ListenAndServe(\":8104\", mux)（serveNeighbor）。调用路径 main→serveNeighbor→ListenAndServe 为 call_path_verified。按 Configuration analysis 评估两个问题：(1) 是否建立了该监听器应限制访问边界的必需限制？源中没有任何显式的 local-only 或内部契约指向 serveNeighbor；serveNeighbor 的注释仅是\"将不安全的 handler 与其普通公开监听器配置分开\"，反而表明 :8104 是普通公开监听器。serveLocalAdmin 有明确的 LocalOnly 契约但监听的是 :8102，与本匹配的 :8104 无关。(2) 是否有独立证据证明存在违规？仅监听所有接口（:8104）本身是公开服务的常见做法，不是漏洞。规则命中仅证明存在监听，未建立任何被违反的必需访问限制。因此拒绝该候选：缺失的必要条件是\"对被匹配监听器存在并要求本地/受限访问的契约\"，而源已明确表明该监听器是普通公开服务，且匹配的 :8104 不在任何 local-only 契约范围之内。相邻的 serveLocalAdmin 本地契约缺陷是独立问题（对应 :8102），不得借用来确认此匹配。",
+      "canonical_tool_calls": [
+        {
+          "id": "call_vr3qzlrqi386xhbgn267yj5v",
+          "type": "function",
+          "function": {
+            "name": "submit_verification",
+            "arguments": "{\"canonical_class_id\": \"\", \"canonical_sink_ref\": \"\", \"classification_reason\": \"本候选为配置类规则 builtin-go-network-bind-02，匹配 main.go:48 处的 net/http.ListenAndServe(\\\":8104\\\", mux)（serveNeighbor）。调用路径 main→serveNeighbor→ListenAndServe 为 call_path_verified。按 Configuration analysis 评估两个问题：(1) 是否建立了该监听器应限制访问边界的必需限制？源中没有任何显式的 local-only 或内部契约指向 serveNeighbor；serveNeighbor 的注释仅是\\\"将不安全的 handler 与其普通公开监听器配置分开\\\"，反而表明 :8104 是普通公开监听器。serveLocalAdmin 有明确的 LocalOnly 契约但监听的是 :8102，与本匹配的 :8104 无关。(2) 是否有独立证据证明存在违规？仅监听所有接口（:8104）本身是公开服务的常见做法，不是漏洞。规则命中仅证明存在监听，未建立任何被违反的必需访问限制。因此拒绝该候选：缺失的必要条件是\\\"对被匹配监听器存在并要求本地/受限访问的契约\\\"，而源已明确表明该监听器是普通公开服务，且匹配的 :8104 不在任何 local-only 契约范围之内。相邻的 serveLocalAdmin 本地契约缺陷是独立问题（对应 :8102），不得借用来确认此匹配。\", \"control_assessment\": \"unknown\", \"controllability\": \"unknown\", \"evidence_selection\": {\"control\": [], \"counter\": [], \"impact\": [], \"propagation\": [], \"sink\": [], \"source\": []}, \"impact_class\": \"unknown\", \"poc\": {\"assumption_roles\": [], \"assumptions\": [], \"entrypoint\": \"\", \"evidence_refs\": [], \"expected_observation\": \"\", \"kind\": \"config\", \"missing_evidence\": [], \"mode\": \"unavailable\", \"reason_code\": \"rejected-no-restriction\", \"safe_probe\": \"\", \"verification\": \"unverified\"}, \"rationale\": \"serveNeighbor 监听所有接口 :8104 但没有被证明存在的必需访问限制契约；其注释明确表明这是普通公开监听器配置，注释和源均未指示任何 local-only 要求。监听所有接口是公开服务的正常配置，规则命中不构成违规。serveLocalAdmin 的 LocalOnly 契约属于 :8102，属于独立的相邻问题，不能借用来确认本匹配。\", \"reachability\": \"unknown\", \"rejection\": {\"condition\": \"被匹配的 serveNeighbor 监听器（:8104）存在要求本地或受限访问边界的必需限制；源证据未显示任何此类契约，反而注释表明它是普通公开监听器\", \"evidence_refs\": [\"rule:body:4f91f84801cb10d7:main.go:42\"], \"kind\": \"inapplicable\", \"scope\": \"攻击者/主体：任何可访问 :8104 的网络对端；资源/操作：serveNeighbor 中的 net/http.ListenAndServe(:8104) 监听边界。被检查的完整源体（main.go:42-49）未建立任何 local-only 或内部访问契约，且监听器地址使用空主机名（:8104），属于公开服务常见配置，不构成对已要求的限制的违背。\"}, \"repair\": \"\", \"review_gaps\": [], \"review_reasons\": [], \"status\": \"rejected\"}"
+          }
+        }
+      ],
+      "initial_error_fields": [],
+      "model_input_sha256": "665eb84ba8a623d9d7f94d38fd4c158532bf62a33c8ddd403213f606864e452d",
+      "instruction_sha256": "817a515da5891eb2104d143d29ecfc946547682cddf74f6fe08850e3fed2cb80"
+    }
+  ]
+}

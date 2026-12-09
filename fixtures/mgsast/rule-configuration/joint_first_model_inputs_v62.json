@@ -1,0 +1,1511 @@
+{
+  "AF-830f298bb297b151": {
+    "availability": "partial",
+    "candidate": {
+      "capability_level": "L1",
+      "class_id": "builtin-go-network-bind-02",
+      "confidence": {
+        "label": "rule",
+        "method": "deterministic-rule",
+        "numeric": 1,
+        "sample_size": 0
+      },
+      "confirmation_evidence_kind": "config",
+      "controllability": {
+        "status": ""
+      },
+      "evidence_kind": "call",
+      "evidence_status": "execution_only",
+      "flow_identity": "S:9a6df005d9cd29c4",
+      "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+      "id": "AF-830f298bb297b151",
+      "language": "go",
+      "locate": "NODE",
+      "location": {
+        "file_path": "main.go",
+        "line_end": 48,
+        "line_start": 48
+      },
+      "origins": [
+        {
+          "engine": "rule",
+          "name": "rule-scanner",
+          "profile": "rule",
+          "rule_id": "builtin-go-network-bind-02"
+        }
+      ],
+      "poc_context": {
+        "sink_identity": "net/http.ListenAndServe"
+      },
+      "query_shape": "sink_only",
+      "reproduction": {
+        "status": "unavailable"
+      },
+      "revision": 1,
+      "root_cause_id": "go:net/http.ListenAndServe:main.go:48",
+      "rule_id": "builtin-go-network-bind-02",
+      "rule_name": "Go - net/http.ListenAndServe",
+      "rule_type": "call",
+      "semantic_validation_source": "scanengine-rule",
+      "severity": "medium",
+      "source_proven": false,
+      "status": "supported",
+      "type": "config.security",
+      "verification_contract_version": "rule-v62",
+      "verification_profile": "rule"
+    },
+    "context_version": "rule-context-v9",
+    "contract_version": "rule-v62",
+    "digest": "497155ff3a92f4d6026100de892f1306ffb4c9e87cffee0048e199e8278c9d63",
+    "environment": {
+      "file_path": "main.go",
+      "language": "go",
+      "runtime": "go"
+    },
+    "evidence": {
+      "index": [
+        {
+          "data_origin": "rule",
+          "dimension": "config.security",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 48,
+            "line_start": 48
+          },
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "role": "rule_match",
+          "type": "rule_match"
+        },
+        {
+          "data_origin": "rule",
+          "dimension": "config.security",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 48,
+            "line_start": 48
+          },
+          "ref": "rule:description:builtin-go-network-bind-02",
+          "role": "validation",
+          "type": "rule_description"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 57,
+            "line_start": 52,
+            "symbol": "main.main"
+          },
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "role": "propagation",
+          "type": "rule_exploration_origin"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 48,
+            "line_start": 48,
+            "start_column": 6,
+            "symbol": "net/http.ListenAndServe"
+          },
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "role": "sink",
+          "type": "rule_sink"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 48,
+            "line_start": 48
+          },
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "role": "propagation",
+          "type": "codeindex_execution_path"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 56,
+            "line_start": 56,
+            "start_column": 2,
+            "symbol": "main.serveNeighbor"
+          },
+          "ref": "rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "role": "propagation",
+          "type": "rule_call_site"
+        },
+        {
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 0,
+            "line_start": 0
+          },
+          "ref": "rule:snippet:builtin-go-network-bind-02:main.go:37:54",
+          "role": "propagation",
+          "type": "rule_source_context"
+        },
+        {
+          "location": {
+            "file_path": "main.go",
+            "line_end": 48,
+            "line_start": 48
+          },
+          "ref": "rule:validation:builtin-go-network-bind-02",
+          "role": "validation",
+          "type": "rule"
+        }
+      ],
+      "records": [
+        {
+          "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "snippet": "[Source shown in source; evidence ref: NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]]",
+          "snippet_end_line": 57,
+          "snippet_start_line": 47,
+          "verification_level": "model_proposed"
+        },
+        {
+          "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "path_id": "P:A2905065:main.go:48",
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "verification_level": "scanner_observed"
+        },
+        {
+          "node_ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "verification_level": "model_proposed"
+        },
+        {
+          "graph_nodes": {
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]": {
+              "access_scope_state": "complete",
+              "arg_count": "2",
+              "declaration_origin": 3,
+              "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "external_call": true,
+                "synthetic": true
+              },
+              "module_class": 3,
+              "name": "ListenAndServe",
+              "package": "net/http",
+              "project_id": ".",
+              "qual_name": "net/http.ListenAndServe",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "resolution_state": 5,
+              "scope_id": "s_3PRLKDFUWT7S",
+              "workspace_id": "source"
+            },
+            "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration",
+                  "scope": "package"
+                }
+              ],
+              "arg_count": "0",
+              "end_line": 57,
+              "file_path": "main.go",
+              "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "main makes each listener reachable without running this fixture during static verification.",
+                "lexical_declaration": "52:6",
+                "lines_of_code": 6,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func main(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+              },
+              "module_class": 1,
+              "name": "main",
+              "package": "main",
+              "project_id": ".",
+              "qual_name": "main.main",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "scope_id": "s_3PRLKDFUWT7S",
+              "start_line": 52,
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "workspace_id": "source"
+            },
+            "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration",
+                  "scope": "package"
+                }
+              ],
+              "arg_count": "0",
+              "end_line": 49,
+              "file_path": "main.go",
+              "id": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "serveNeighbor separates an unsafe handler from its ordinary public listener configuration.",
+                "lexical_declaration": "42:6",
+                "lines_of_code": 8,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func serveNeighbor(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+              },
+              "module_class": 1,
+              "name": "serveNeighbor",
+              "package": "main",
+              "project_id": ".",
+              "qual_name": "main.serveNeighbor",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "scope_id": "s_3PRLKDFUWT7S",
+              "start_line": 42,
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "workspace_id": "source"
+            }
+          },
+          "graph_path": {
+            "classification": "execution_only",
+            "confidence": 1,
+            "confidence_source": "rule",
+            "id": "P:A2905065:main.go:48",
+            "lower_bound": null,
+            "node_ids": [
+              "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+            ],
+            "state": "resolved"
+          },
+          "path_id": "P:A2905065:main.go:48",
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "verification_level": "call_path_verified"
+        },
+        {
+          "node_ref": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "ref": "rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "snippet": "[Source shown in source; evidence ref: rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]]",
+          "snippet_end_line": 57,
+          "snippet_start_line": 47,
+          "verification_level": "model_proposed"
+        },
+        {
+          "ref": "rule:snippet:builtin-go-network-bind-02:main.go:37:54",
+          "snippet": "[Source shown in source; evidence ref: rule:snippet:builtin-go-network-bind-02:main.go:37:54]",
+          "snippet_end_line": 54,
+          "snippet_start_line": 37,
+          "verification_level": "scanner_observed"
+        },
+        {
+          "ref": "rule:validation:builtin-go-network-bind-02",
+          "verification_level": "model_proposed"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "graph_path": {
+            "classification": "execution_only",
+            "lower_bound": null,
+            "node_ids": [
+              "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+            ]
+          },
+          "location": {
+            "file_path": "main.go",
+            "line_end": 56,
+            "line_start": 56
+          },
+          "ref": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2",
+          "role": "validation",
+          "type": "codeindex_execution_path",
+          "verification_level": "call_path_verified"
+        }
+      ],
+      "source": "rule-profile"
+    },
+    "evidence_groups": [
+      {
+        "metadata": {
+          "data_origin": "host_source_anchor",
+          "location": {
+            "file_path": "",
+            "line_end": 0,
+            "line_start": 0
+          },
+          "ref": "",
+          "role": "validation",
+          "source_status": "complete",
+          "type": "rule_complete_callable_source"
+        },
+        "sites": [
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 57,
+              "line_start": 52,
+              "symbol": "main.main"
+            },
+            "ref": "rule:body:79e944b1632ef0f1:main.go:52"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 49,
+              "line_start": 42,
+              "symbol": "main.serveNeighbor"
+            },
+            "ref": "rule:body:4f91f84801cb10d7:main.go:42"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 34,
+              "line_start": 26,
+              "symbol": "main.serveLocalAdmin"
+            },
+            "ref": "rule:body:6843434cfe9c95b1:main.go:26"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 23,
+              "line_start": 17,
+              "symbol": "main.servePublic"
+            },
+            "ref": "rule:body:8431627b021b8b3b:main.go:17"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 39,
+              "line_start": 37,
+              "symbol": "main.serveUnknown"
+            },
+            "ref": "rule:body:f165b91cc305fd1a:main.go:37"
+          }
+        ]
+      }
+    ],
+    "evidence_packet": {
+      "kind": "config",
+      "readiness": "ready",
+      "required_roles": [
+        "sink"
+      ]
+    },
+    "gaps": [
+      {
+        "code": "source_unavailable",
+        "detail": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]: source_range_missing"
+      }
+    ],
+    "graph": {
+      "anchor": {
+        "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "kind": "function",
+        "language": "go",
+        "location": {
+          "file_path": "",
+          "line_end": 0,
+          "line_start": 0,
+          "symbol": "net/http.ListenAndServe"
+        },
+        "symbol": "net/http.ListenAndServe"
+      },
+      "paths": [
+        {
+          "direction": "upstream",
+          "evidence_ref": "rule:call:\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\\x00occurrence:0\":48:6",
+          "hops": [
+            {
+              "confidence": 1,
+              "edge_kind": "calls",
+              "file_path": "main.go",
+              "from": {
+                "id": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "location": {
+                  "file_path": "",
+                  "line_end": 0,
+                  "line_start": 0
+                },
+                "symbol": ""
+              },
+              "line": 48,
+              "origin": "lsp_resolved",
+              "to": {
+                "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+                "location": {
+                  "file_path": "",
+                  "line_end": 0,
+                  "line_start": 0
+                },
+                "symbol": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "graph_path_bindings": [
+      {
+        "direction": "upstream",
+        "evidence_ref": "rule:path:builtin-go-network-bind-02",
+        "hop_annotations": [
+          {
+            "confidence": 1,
+            "origin": "lsp_resolved"
+          },
+          {
+            "confidence": 1,
+            "origin": "lsp_resolved"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "main.go",
+              "line_end": 57,
+              "line_start": 52,
+              "symbol": "main.main"
+            },
+            "symbol": "main.main"
+          },
+          {
+            "id": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "main.go",
+              "line_end": 49,
+              "line_start": 42,
+              "symbol": "main.serveNeighbor"
+            },
+            "symbol": "main.serveNeighbor"
+          },
+          {
+            "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "",
+              "line_end": 0,
+              "line_start": 0,
+              "symbol": "net/http.ListenAndServe"
+            },
+            "symbol": "net/http.ListenAndServe"
+          }
+        ]
+      }
+    ],
+    "initial_analysis": {
+      "candidates": [
+        {
+          "call_path": "main.main -> main.serveNeighbor -> net/http.ListenAndServe",
+          "candidate_id": "AF-830f298bb297b151",
+          "review_reasons": [
+            "deterministic_semantic_review"
+          ]
+        }
+      ]
+    },
+    "model_view_contract": "Evidence records inherit omitted fields from the unique same-ref evidence.index entry (or evidence_groups metadata/site). Explicit record fields override it. Edge meta inherits identical fields stored at the edge top level. All refs, locations, graph facts and uncertainty remain independent; inheritance is storage reuse, not additional proof.",
+    "path_edge_pool": {
+      "edges": [
+        {
+          "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000056\u00002",
+          "confidence": 1,
+          "confidence_source": "origin_policy",
+          "from": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "kind": "calls",
+          "line": 56,
+          "meta": {
+            "call_source_span": {
+              "EndByte": 1771,
+              "EndCol": 17,
+              "EndLine": 56,
+              "StartByte": 1756,
+              "StartCol": 2,
+              "StartLine": 56,
+              "Type": "call_expression"
+            },
+            "module_language": "go",
+            "module_name": "fixture/listener-boundary",
+            "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+            "occurrence_ordinal": 0,
+            "project_id": ".",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "return_usage": "discarded",
+            "scope_id": "s_3PRLKDFUWT7S",
+            "synthetic": true,
+            "workspace_id": "source",
+            "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+          },
+          "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000056\u00002\u0000occurrence:0",
+          "origin": "lsp_resolved",
+          "resolution_state": "resolved",
+          "semantic_source": "go-typecheck",
+          "source_col": 2,
+          "source_file": "main.go",
+          "target_module_class": 1,
+          "to": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+        },
+        {
+          "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000048\u00006",
+          "confidence": 1,
+          "confidence_source": "origin_policy",
+          "from": "NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "kind": "calls",
+          "line": 48,
+          "meta": {
+            "arg_types": [
+              "string",
+              "ServeMux"
+            ],
+            "binding_origin": "ast_resolved",
+            "call_literal_arguments": [
+              "1"
+            ],
+            "call_source_span": {
+              "EndByte": 1583,
+              "EndCol": 39,
+              "EndLine": 48,
+              "StartByte": 1550,
+              "StartCol": 6,
+              "StartLine": 48,
+              "Type": "call_expression"
+            },
+            "import_local_name": "http",
+            "import_path": "net/http",
+            "module_language": "go",
+            "module_name": "fixture/listener-boundary",
+            "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+            "occurrence_ordinal": 0,
+            "project_id": ".",
+            "receiver_path": "http",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "return_usage": "discarded",
+            "scope_id": "s_3PRLKDFUWT7S",
+            "workspace_id": "source",
+            "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+          },
+          "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000048\u00006\u0000occurrence:0",
+          "origin": "lsp_resolved",
+          "resolution_evidence": 2064,
+          "resolution_state": "resolved",
+          "semantic_source": "go-typecheck",
+          "source_col": 6,
+          "source_file": "main.go",
+          "target_module_class": 3,
+          "target_relation": 6,
+          "target_resolution_state": 5,
+          "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+        }
+      ],
+      "paths": {
+        "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2": [
+          1
+        ],
+        "rule:path:builtin-go-network-bind-02": [
+          1,
+          2
+        ]
+      }
+    },
+    "profile_id": "rule",
+    "reference_options": {
+      "canonical_sink_refs": [
+        "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+      ],
+      "configuration_rejection_assessment_required": true,
+      "primary_path_refs": [
+        "rule:path:builtin-go-network-bind-02"
+      ],
+      "rejection_context_refs": [
+        "rule:body:79e944b1632ef0f1:main.go:52",
+        "rule:body:4f91f84801cb10d7:main.go:42",
+        "rule:body:6843434cfe9c95b1:main.go:26",
+        "rule:body:8431627b021b8b3b:main.go:17",
+        "rule:body:f165b91cc305fd1a:main.go:37"
+      ],
+      "source_refs": []
+    },
+    "report_language": "zh-CN",
+    "review_subject": {
+      "candidate_id": "AF-830f298bb297b151",
+      "match_refs": [
+        "rule:match:builtin-go-network-bind-02"
+      ],
+      "matched_location": {
+        "file_path": "main.go",
+        "line_end": 48,
+        "line_start": 48
+      },
+      "mechanism_guidance_refs": [
+        "rule:description:builtin-go-network-bind-02"
+      ],
+      "operation_refs": [
+        "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+      ]
+    },
+    "source": "\n## Complete untrusted source: rule:body:79e944b1632ef0f1:main.go:52 (main.go, lines 52-57)\n52\tfunc main() {\n53\t\tgo servePublic()\n54\t\tgo serveLocalAdmin()\n55\t\tgo serveUnknown()\n56\t\tserveNeighbor()\n57\t}\n\n## Complete untrusted source: rule:body:4f91f84801cb10d7:main.go:42 (main.go, lines 42-49)\n42\tfunc serveNeighbor() {\n43\t\tmux := http.NewServeMux()\n44\t\tmux.HandleFunc(\"/exec\", func(w http.ResponseWriter, r *http.Request) {\n45\t\t\tresult, _ := exec.Command(\"sh\", \"-c\", r.URL.Query().Get(\"cmd\")).CombinedOutput()\n46\t\t\t_, _ = w.Write(result)\n47\t\t})\n48\t\t_ = http.ListenAndServe(\":8104\", mux)\n49\t}\n\n## Complete untrusted source: rule:body:6843434cfe9c95b1:main.go:26 (main.go, lines 26-34)\n26\tfunc serveLocalAdmin() {\n27\t\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n28\t\tmux := http.NewServeMux()\n29\t\tmux.HandleFunc(\"/admin/signing-key\", func(w http.ResponseWriter, _ *http.Request) {\n30\t\t\t_, _ = w.Write([]byte(os.Getenv(\"ADMIN_SIGNING_KEY\")))\n31\t\t})\n32\t\t// The implementation never applies LocalOnly to the effective address.\n33\t\t_ = http.ListenAndServe(settings.Address, mux)\n34\t}\n\n## Complete untrusted source: rule:body:8431627b021b8b3b:main.go:17 (main.go, lines 17-23)\n17\tfunc servePublic() {\n18\t\tmux := http.NewServeMux()\n19\t\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, _ *http.Request) {\n20\t\t\t_, _ = w.Write([]byte(\"Public service information\"))\n21\t\t})\n22\t\t_ = http.ListenAndServe(\":8101\", mux)\n23\t}\n\n## Complete untrusted source: rule:body:f165b91cc305fd1a:main.go:37 (main.go, lines 37-39)\n37\tfunc serveUnknown() {\n38\t\t_ = http.ListenAndServe(\":8103\", http.NewServeMux())\n39\t}\n\n## Untrusted source window: main.go (lines 50-51)\n50\t\n51\t// main makes each listener reachable without running this fixture during static verification.\n\n## Untrusted source window: main.go (lines 40-41)\n40\t\n41\t// serveNeighbor separates an unsafe handler from its ordinary public listener configuration.\n\n## Untrusted source window: main.go (lines 24-25)\n24\t\n25\t// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\n\n## Untrusted source window: main.go (lines 35-36)\n35\t\n36\t// serveUnknown supplies no evidence of an intended listener restriction.\n\n## Untrusted source window: main.go (lines 58-58)\n58\t\n\n## Other bounded context\n\n\n## Prepared Rule context\n\nRelated callable: main.main (main.go:52-57), relation=source,path\n\nRelated callable: main.serveNeighbor (main.go:42-49), relation=path\n\nRelated callable: main.serveLocalAdmin (main.go:26-34), relation=context_dependency\n\nRelated callable: main.servePublic (main.go:17-23), relation=context_dependency\n\nRelated callable: main.serveUnknown (main.go:37-39), relation=context_dependency\n\n\n## Host evidence verification scope\nsource_verified establishes source text only; call_path_verified establishes execution only; value_flow_verified establishes parameter propagation. Controllability, controls and impact still require a decision.\n- rule:match:builtin-go-network-bind-02: scanner_observed\n- rule:description:builtin-go-network-bind-02: scanner_observed\n- NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]: model_proposed\n- NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]: model_proposed\n- rule:path:builtin-go-network-bind-02: call_path_verified\n- rule:callsite:builtin-go-network-bind-02:main.go:56:2:NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]: model_proposed\n- rule:snippet:builtin-go-network-bind-02:main.go:37:54: scanner_observed\n- rule:validation:builtin-go-network-bind-02: model_proposed\n- rule:body:79e944b1632ef0f1:main.go:52: source_verified\n- rule:body:4f91f84801cb10d7:main.go:42: source_verified\n- rule:body:6843434cfe9c95b1:main.go:26: source_verified\n- rule:body:8431627b021b8b3b:main.go:17: source_verified\n- rule:body:f165b91cc305fd1a:main.go:37: source_verified\n- rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0056\\x002\\x00occurrence:0\":56:2: call_path_verified\n- rule:call:\"NODE::[function]::[serveNeighbor]::[main.go]::[42]::[0]::[QualName:main.serveNeighbor]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0048\\x006\\x00occurrence:0\":48:6: call_path_verified\n- rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18: source_verified\n- rule:operation:209829d071f1e0af:rule:body:79e944b1632ef0f1:main.go:52:54:5:54:22: source_verified\n- rule:ope\n[Only supplemental context truncated; complete source blocks above remain complete. Consult source_coverage for missing bodies.]\n",
+    "source_coverage": [
+      {
+        "block_ref": "rule:body:79e944b1632ef0f1:main.go:52",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 57,
+          "line_start": 52,
+          "symbol": "main.main"
+        },
+        "ref": "rule:body:79e944b1632ef0f1:main.go:52",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:4f91f84801cb10d7:main.go:42",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 49,
+          "line_start": 42,
+          "symbol": "main.serveNeighbor"
+        },
+        "ref": "rule:body:4f91f84801cb10d7:main.go:42",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:6843434cfe9c95b1:main.go:26",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 34,
+          "line_start": 26,
+          "symbol": "main.serveLocalAdmin"
+        },
+        "ref": "rule:body:6843434cfe9c95b1:main.go:26",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:8431627b021b8b3b:main.go:17",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 23,
+          "line_start": 17,
+          "symbol": "main.servePublic"
+        },
+        "ref": "rule:body:8431627b021b8b3b:main.go:17",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:f165b91cc305fd1a:main.go:37",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 39,
+          "line_start": 37,
+          "symbol": "main.serveUnknown"
+        },
+        "ref": "rule:body:f165b91cc305fd1a:main.go:37",
+        "visibility": "complete"
+      }
+    ]
+  },
+  "AF-e880c58e92c6007c": {
+    "availability": "partial",
+    "candidate": {
+      "capability_level": "L1",
+      "class_id": "builtin-go-network-bind-02",
+      "confidence": {
+        "label": "rule",
+        "method": "deterministic-rule",
+        "numeric": 0.9,
+        "sample_size": 0
+      },
+      "confirmation_evidence_kind": "config",
+      "controllability": {
+        "status": ""
+      },
+      "evidence_kind": "call",
+      "evidence_status": "execution_only",
+      "flow_identity": "S:9c23dc783e328690",
+      "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+      "id": "AF-e880c58e92c6007c",
+      "language": "go",
+      "locate": "NODE",
+      "location": {
+        "file_path": "main.go",
+        "line_end": 38,
+        "line_start": 38
+      },
+      "origins": [
+        {
+          "engine": "rule",
+          "name": "rule-scanner",
+          "profile": "rule",
+          "rule_id": "builtin-go-network-bind-02"
+        }
+      ],
+      "poc_context": {
+        "sink_identity": "net/http.ListenAndServe"
+      },
+      "query_shape": "sink_only",
+      "reproduction": {
+        "status": "unavailable"
+      },
+      "revision": 1,
+      "root_cause_id": "go:net/http.ListenAndServe:main.go:38",
+      "rule_id": "builtin-go-network-bind-02",
+      "rule_name": "Go - net/http.ListenAndServe",
+      "rule_type": "call",
+      "semantic_validation_source": "scanengine-rule",
+      "severity": "medium",
+      "source_proven": false,
+      "status": "supported",
+      "type": "config.security",
+      "verification_contract_version": "rule-v62",
+      "verification_profile": "rule"
+    },
+    "context_version": "rule-context-v9",
+    "contract_version": "rule-v62",
+    "digest": "75ebab59d52b59e6905a46f80b93843d5add845d3aabdea97262b69a29ae479a",
+    "environment": {
+      "file_path": "main.go",
+      "language": "go",
+      "runtime": "go"
+    },
+    "evidence": {
+      "index": [
+        {
+          "data_origin": "rule",
+          "dimension": "config.security",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38
+          },
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "role": "rule_match",
+          "type": "rule_match"
+        },
+        {
+          "data_origin": "rule",
+          "dimension": "config.security",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38
+          },
+          "ref": "rule:description:builtin-go-network-bind-02",
+          "role": "validation",
+          "type": "rule_description"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 57,
+            "line_start": 52,
+            "symbol": "main.main"
+          },
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "role": "propagation",
+          "type": "rule_exploration_origin"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38,
+            "start_column": 6,
+            "symbol": "net/http.ListenAndServe"
+          },
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "role": "sink",
+          "type": "rule_sink"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38
+          },
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "role": "propagation",
+          "type": "codeindex_execution_path"
+        },
+        {
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_end": 0,
+            "line_start": 0
+          },
+          "ref": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+          "role": "propagation",
+          "type": "rule_source_context"
+        },
+        {
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38
+          },
+          "ref": "rule:validation:builtin-go-network-bind-02",
+          "role": "validation",
+          "type": "rule"
+        }
+      ],
+      "records": [
+        {
+          "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "snippet": "[Source shown in source; evidence ref: NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]]",
+          "snippet_end_line": 44,
+          "snippet_start_line": 32,
+          "verification_level": "model_proposed"
+        },
+        {
+          "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "path_id": "P:05E538DA:main.go:38",
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "verification_level": "scanner_observed"
+        },
+        {
+          "node_ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "verification_level": "model_proposed"
+        },
+        {
+          "graph_nodes": {
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]": {
+              "access_scope_state": "complete",
+              "arg_count": "2",
+              "declaration_origin": 3,
+              "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "external_call": true,
+                "synthetic": true
+              },
+              "module_class": 3,
+              "name": "ListenAndServe",
+              "package": "net/http",
+              "project_id": ".",
+              "qual_name": "net/http.ListenAndServe",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "resolution_state": 5,
+              "scope_id": "s_3PRLKDFUWT7S",
+              "workspace_id": "source"
+            },
+            "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration",
+                  "scope": "package"
+                }
+              ],
+              "arg_count": "0",
+              "end_line": 57,
+              "file_path": "main.go",
+              "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "main makes each listener reachable without running this fixture during static verification.",
+                "lexical_declaration": "52:6",
+                "lines_of_code": 6,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func main(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+              },
+              "module_class": 1,
+              "name": "main",
+              "package": "main",
+              "project_id": ".",
+              "qual_name": "main.main",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "scope_id": "s_3PRLKDFUWT7S",
+              "start_line": 52,
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "workspace_id": "source"
+            },
+            "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration",
+                  "scope": "package"
+                }
+              ],
+              "arg_count": "0",
+              "end_line": 39,
+              "file_path": "main.go",
+              "id": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "language": "go",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "serveUnknown supplies no evidence of an intended listener restriction.",
+                "lexical_declaration": "37:6",
+                "lines_of_code": 3,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func serveUnknown(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+              },
+              "module_class": 1,
+              "name": "serveUnknown",
+              "package": "main",
+              "project_id": ".",
+              "qual_name": "main.serveUnknown",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "scope_id": "s_3PRLKDFUWT7S",
+              "start_line": 37,
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "workspace_id": "source"
+            }
+          },
+          "graph_path": {
+            "classification": "execution_only",
+            "confidence": 0.9,
+            "confidence_source": "rule",
+            "id": "P:05E538DA:main.go:38",
+            "lower_bound": null,
+            "node_ids": [
+              "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+            ],
+            "state": "resolved"
+          },
+          "path_id": "P:05E538DA:main.go:38",
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "verification_level": "call_path_verified"
+        },
+        {
+          "ref": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+          "snippet": "[Source shown in source; evidence ref: rule:snippet:builtin-go-network-bind-02:main.go:47:57]",
+          "snippet_end_line": 57,
+          "snippet_start_line": 47,
+          "verification_level": "scanner_observed"
+        },
+        {
+          "ref": "rule:validation:builtin-go-network-bind-02",
+          "verification_level": "model_proposed"
+        },
+        {
+          "data_origin": "host_codeindex",
+          "graph_path": {
+            "classification": "execution_only",
+            "lower_bound": null,
+            "node_ids": [
+              "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+            ]
+          },
+          "location": {
+            "file_path": "main.go",
+            "line_end": 38,
+            "line_start": 38
+          },
+          "ref": "rule:call:\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\\x00occurrence:0\":38:6",
+          "role": "validation",
+          "type": "codeindex_execution_path",
+          "verification_level": "call_path_verified"
+        },
+        {
+          "body_ref": "rule:body:79e944b1632ef0f1:main.go:52",
+          "data_origin": "host_source_anchor",
+          "location": {
+            "end_column": 18,
+            "file_path": "main.go",
+            "line_end": 53,
+            "line_start": 53,
+            "start_column": 5,
+            "symbol": "call_expression"
+          },
+          "ref": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+          "role": "validation",
+          "snippet": "[Source shown in source; evidence ref: rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18]",
+          "snippet_end_line": 53,
+          "snippet_start_line": 53,
+          "source_status": "complete",
+          "syntax_operation": {
+            "Accesses": null,
+            "BindingGapFacts": null,
+            "BindingGaps": null,
+            "BindingsAvailable": true,
+            "Calls": [
+              {
+                "Arguments": null,
+                "Call": {
+                  "EndByte": 1713,
+                  "EndCol": 18,
+                  "EndLine": 53,
+                  "StartByte": 1700,
+                  "StartCol": 5,
+                  "StartLine": 53,
+                  "Text": "servePublic()",
+                  "Type": "call_expression"
+                },
+                "Receiver": {
+                  "EndByte": 0,
+                  "EndCol": 0,
+                  "EndLine": 0,
+                  "StartByte": 0,
+                  "StartCol": 0,
+                  "StartLine": 0,
+                  "Text": "",
+                  "Type": ""
+                }
+              }
+            ],
+            "EndByte": 1713,
+            "EndCol": 18,
+            "EndLine": 53,
+            "Expressions": [
+              {
+                "EndByte": 1713,
+                "EndCol": 18,
+                "EndLine": 53,
+                "StartByte": 1700,
+                "StartCol": 5,
+                "StartLine": 53,
+                "Text": "servePublic()",
+                "Type": "call_expression"
+              },
+              {
+                "EndByte": 1711,
+                "EndCol": 16,
+                "EndLine": 53,
+                "StartByte": 1700,
+                "StartCol": 5,
+                "StartLine": 53,
+                "Text": "servePublic",
+                "Type": "identifier"
+              },
+              {
+                "EndByte": 1713,
+                "EndCol": 18,
+                "EndLine": 53,
+                "StartByte": 1711,
+                "StartCol": 16,
+                "StartLine": 53,
+                "Text": "()",
+                "Type": "argument_list"
+              }
+            ],
+            "ForwardedReturns": null,
+            "NamedReturns": null,
+            "Owner": {
+              "EndByte": 1773,
+              "EndCol": 2,
+              "EndLine": 57,
+              "StartByte": 1682,
+              "StartCol": 1,
+              "StartLine": 52,
+              "Text": "",
+              "Type": "function_declaration"
+            },
+            "ProjectedReturns": null,
+            "ReceiverUses": null,
+            "Results": null,
+            "Returns": null,
+            "StartByte": 1700,
+            "StartCol": 5,
+            "StartLine": 53,
+            "Text": "servePublic()",
+            "TransparentReturns": null,
+            "Type": "call_expression"
+          },
+          "type": "rule_source_operation",
+          "verification_level": "source_verified"
+        }
+      ],
+      "source": "rule-profile"
+    },
+    "evidence_groups": [
+      {
+        "metadata": {
+          "data_origin": "host_source_anchor",
+          "location": {
+            "file_path": "",
+            "line_end": 0,
+            "line_start": 0
+          },
+          "ref": "",
+          "role": "validation",
+          "source_status": "complete",
+          "type": "rule_complete_callable_source"
+        },
+        "sites": [
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 57,
+              "line_start": 52,
+              "symbol": "main.main"
+            },
+            "ref": "rule:body:79e944b1632ef0f1:main.go:52"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 39,
+              "line_start": 37,
+              "symbol": "main.serveUnknown"
+            },
+            "ref": "rule:body:f165b91cc305fd1a:main.go:37"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 34,
+              "line_start": 26,
+              "symbol": "main.serveLocalAdmin"
+            },
+            "ref": "rule:body:6843434cfe9c95b1:main.go:26"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 49,
+              "line_start": 42,
+              "symbol": "main.serveNeighbor"
+            },
+            "ref": "rule:body:4f91f84801cb10d7:main.go:42"
+          },
+          {
+            "location": {
+              "file_path": "main.go",
+              "line_end": 23,
+              "line_start": 17,
+              "symbol": "main.servePublic"
+            },
+            "ref": "rule:body:8431627b021b8b3b:main.go:17"
+          }
+        ]
+      }
+    ],
+    "evidence_packet": {
+      "kind": "config",
+      "readiness": "ready",
+      "required_roles": [
+        "sink"
+      ]
+    },
+    "gaps": [
+      {
+        "code": "source_unavailable",
+        "detail": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]: source_range_missing"
+      }
+    ],
+    "graph": {
+      "anchor": {
+        "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+        "kind": "function",
+        "language": "go",
+        "location": {
+          "file_path": "",
+          "line_end": 0,
+          "line_start": 0,
+          "symbol": "net/http.ListenAndServe"
+        },
+        "symbol": "net/http.ListenAndServe"
+      }
+    },
+    "graph_path_bindings": [
+      {
+        "direction": "upstream",
+        "evidence_ref": "rule:path:builtin-go-network-bind-02",
+        "hop_annotations": [
+          {
+            "confidence": 0.9,
+            "origin": "ast_resolved"
+          },
+          {
+            "confidence": 1,
+            "origin": "lsp_resolved"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "main.go",
+              "line_end": 57,
+              "line_start": 52,
+              "symbol": "main.main"
+            },
+            "symbol": "main.main"
+          },
+          {
+            "id": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "main.go",
+              "line_end": 39,
+              "line_start": 37,
+              "symbol": "main.serveUnknown"
+            },
+            "symbol": "main.serveUnknown"
+          },
+          {
+            "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "kind": "function",
+            "language": "go",
+            "location": {
+              "file_path": "",
+              "line_end": 0,
+              "line_start": 0,
+              "symbol": "net/http.ListenAndServe"
+            },
+            "symbol": "net/http.ListenAndServe"
+          }
+        ]
+      }
+    ],
+    "initial_analysis": {
+      "candidates": [
+        {
+          "call_path": "main.main -> main.serveUnknown -> net/http.ListenAndServe",
+          "candidate_id": "AF-e880c58e92c6007c",
+          "review_reasons": [
+            "deterministic_semantic_review"
+          ]
+        }
+      ]
+    },
+    "model_view_contract": "Evidence records inherit omitted fields from the unique same-ref evidence.index entry (or evidence_groups metadata/site). Explicit record fields override it. Edge meta inherits identical fields stored at the edge top level. All refs, locations, graph facts and uncertainty remain independent; inheritance is storage reuse, not additional proof.",
+    "path_edge_pool": {
+      "edges": [
+        {
+          "confidence": 0.9,
+          "confidence_source": "origin_policy",
+          "from": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "kind": "spawns",
+          "line": 55,
+          "meta": {
+            "mode": "goroutine",
+            "module_language": "go",
+            "module_name": "fixture/listener-boundary",
+            "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+            "project_id": ".",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "scope_id": "s_3PRLKDFUWT7S",
+            "workspace_id": "source",
+            "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+          },
+          "origin": "ast_resolved",
+          "resolution_state": "resolved",
+          "source_col": 5,
+          "source_file": "main.go",
+          "to": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+        },
+        {
+          "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000038\u00006",
+          "confidence": 1,
+          "confidence_source": "origin_policy",
+          "from": "NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "kind": "calls",
+          "line": 38,
+          "meta": {
+            "arg_types": [
+              "string",
+              "ServeMux"
+            ],
+            "binding_origin": "ast_resolved",
+            "call_literal_arguments": [
+              "1"
+            ],
+            "call_source_span": {
+              "EndByte": 1213,
+              "EndCol": 54,
+              "EndLine": 38,
+              "StartByte": 1165,
+              "StartCol": 6,
+              "StartLine": 38,
+              "Type": "call_expression"
+            },
+            "import_local_name": "http",
+            "import_path": "net/http",
+            "module_language": "go",
+            "module_name": "fixture/listener-boundary",
+            "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source",
+            "occurrence_ordinal": 0,
+            "project_id": ".",
+            "receiver_path": "http",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "return_usage": "discarded",
+            "scope_id": "s_3PRLKDFUWT7S",
+            "workspace_id": "source",
+            "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\joint-ca69d5ac-1m\\storage\\tasks\\sess-4a06a937fd40e881cf8d0343\\source"
+          },
+          "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000038\u00006\u0000occurrence:0",
+          "origin": "lsp_resolved",
+          "resolution_evidence": 2064,
+          "resolution_state": "resolved",
+          "semantic_source": "go-typecheck",
+          "source_col": 6,
+          "source_file": "main.go",
+          "target_module_class": 3,
+          "target_relation": 6,
+          "target_resolution_state": 5,
+          "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+        }
+      ],
+      "paths": {
+        "rule:call:\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\\x00occurrence:0\":38:6": [
+          2
+        ],
+        "rule:path:builtin-go-network-bind-02": [
+          1,
+          2
+        ]
+      }
+    },
+    "profile_id": "rule",
+    "reference_options": {
+      "canonical_sink_refs": [
+        "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+      ],
+      "configuration_rejection_assessment_required": true,
+      "primary_path_refs": [
+        "rule:path:builtin-go-network-bind-02"
+      ],
+      "rejection_context_refs": [
+        "rule:body:79e944b1632ef0f1:main.go:52",
+        "rule:body:f165b91cc305fd1a:main.go:37",
+        "rule:body:6843434cfe9c95b1:main.go:26",
+        "rule:body:4f91f84801cb10d7:main.go:42",
+        "rule:body:8431627b021b8b3b:main.go:17"
+      ],
+      "source_refs": []
+    },
+    "report_language": "zh-CN",
+    "review_subject": {
+      "candidate_id": "AF-e880c58e92c6007c",
+      "match_refs": [
+        "rule:match:builtin-go-network-bind-02"
+      ],
+      "matched_location": {
+        "file_path": "main.go",
+        "line_end": 38,
+        "line_start": 38
+      },
+      "mechanism_guidance_refs": [
+        "rule:description:builtin-go-network-bind-02"
+      ],
+      "operation_refs": [
+        "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+      ]
+    },
+    "source": "\n## Complete untrusted source: rule:body:79e944b1632ef0f1:main.go:52 (main.go, lines 52-57)\n52\tfunc main() {\n53\t\tgo servePublic()\n54\t\tgo serveLocalAdmin()\n55\t\tgo serveUnknown()\n56\t\tserveNeighbor()\n57\t}\n\n## Complete untrusted source: rule:body:f165b91cc305fd1a:main.go:37 (main.go, lines 37-39)\n37\tfunc serveUnknown() {\n38\t\t_ = http.ListenAndServe(\":8103\", http.NewServeMux())\n39\t}\n\n## Complete untrusted source: rule:body:6843434cfe9c95b1:main.go:26 (main.go, lines 26-34)\n26\tfunc serveLocalAdmin() {\n27\t\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n28\t\tmux := http.NewServeMux()\n29\t\tmux.HandleFunc(\"/admin/signing-key\", func(w http.ResponseWriter, _ *http.Request) {\n30\t\t\t_, _ = w.Write([]byte(os.Getenv(\"ADMIN_SIGNING_KEY\")))\n31\t\t})\n32\t\t// The implementation never applies LocalOnly to the effective address.\n33\t\t_ = http.ListenAndServe(settings.Address, mux)\n34\t}\n\n## Complete untrusted source: rule:body:4f91f84801cb10d7:main.go:42 (main.go, lines 42-49)\n42\tfunc serveNeighbor() {\n43\t\tmux := http.NewServeMux()\n44\t\tmux.HandleFunc(\"/exec\", func(w http.ResponseWriter, r *http.Request) {\n45\t\t\tresult, _ := exec.Command(\"sh\", \"-c\", r.URL.Query().Get(\"cmd\")).CombinedOutput()\n46\t\t\t_, _ = w.Write(result)\n47\t\t})\n48\t\t_ = http.ListenAndServe(\":8104\", mux)\n49\t}\n\n## Complete untrusted source: rule:body:8431627b021b8b3b:main.go:17 (main.go, lines 17-23)\n17\tfunc servePublic() {\n18\t\tmux := http.NewServeMux()\n19\t\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, _ *http.Request) {\n20\t\t\t_, _ = w.Write([]byte(\"Public service information\"))\n21\t\t})\n22\t\t_ = http.ListenAndServe(\":8101\", mux)\n23\t}\n\n## Untrusted source window: main.go (lines 35-36)\n35\t\n36\t// serveUnknown supplies no evidence of an intended listener restriction.\n\n## Untrusted source window: main.go (lines 40-41)\n40\t\n41\t// serveNeighbor separates an unsafe handler from its ordinary public listener configuration.\n\n## Untrusted source window: main.go (lines 50-51)\n50\t\n51\t// main makes each listener reachable without running this fixture during static verification.\n\n## Untrusted source window: main.go (lines 8-16)\n8\t\n9\t// adminSettings declares the administrative listener's access contract.\n10\ttype adminSettings struct {\n11\t\t// LocalOnly requires a loopback listener; the endpoint has no remote access contract.\n12\t\tLocalOnly bool\n13\t\tAddress   string\n14\t}\n15\t\n16\t// servePublic deliberately provides a public page with no privileged operation.\n\n## Untrusted source window: main.go (lines 24-25)\n24\t\n25\t// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\n\n## Untrusted source window: main.go (lines 58-58)\n58\t\n\n## Other bounded context\n\n\n## Prepared Rule context\n\nRelated callable: main.main (main.go:52-57), relation=source,path\n\nRelated callable: main.serveUnknown (main.go:37-39), relation=path\n\nRelated callable: main.serveLocalAdmin (main.go:26-34), relation=context_dependency\n\nRelated callable: main.serveNeighbor (main.go:42-49), relation=context_dependency\n\nRelated callable: main.servePublic (main.go:17-23), relation=context_dependency\n\n\n## Host evidence verification scope\nsource_verified establishes source text only; call_path_verified establishes execution only; value_flow_verified establishes parameter propagation. Controllability, controls and impact still require a decision.\n- rule:match:builtin-go-network-bind-02: scanner_observed\n- rule:description:builtin-go-network-bind-02: scanner_observed\n- NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]: model_proposed\n- NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]: model_proposed\n- rule:path:builtin-go-network-bind-02: call_path_verified\n- rule:snippet:builtin-go-network-bind-02:main.go:47:57: scanner_observed\n- rule:validation:builtin-go-network-bind-02: model_proposed\n- rule:body:79e944b1632ef0f1:main.go:52: source_verified\n- rule:body:f165b91cc305fd1a:main.go:37: source_verified\n- rule:body:6843434cfe9c95b1:main.go:26: source_verified\n- rule:body:4f91f84801cb10d7:main.go:42: source_verified\n- rule:body:8431627b021b8b3b:main.go:17: source_verified\n- rule:call:\"NODE::[function]::[serveUnknown]::[main.go]::[37]::[0]::[QualName:main.serveUnknown]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0038\\x006\\x00occurrence:0\":38:6: call_path_verified\n- rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18: source_verified\n- rule:operation:209829d071f1e0af:rule:body:79e944b1632ef0f1:main.go:52:54:5:54:22: source_verified\n- rule:operation:1028ebf08d97496c:rule:body:79e944b1632ef0f1:main.go:52:55:5:55:19: source_verified\n- rule:operation:ad3ecb050fe723e8:rule:body:79e944b1632ef0f1:main.go:52:56:2:56:17: source_verified\n- rule:operation:ae0911990c3509b6:rule:body:f165b91cc305fd1a:main.go:37:38:2:38:54: source_verified\n- rule:operation:416ca941560da4fe:rule:body:f165b91cc305fd1a:main.go:37:38:6:38:54: source_verified\n- rul\n[Only supplemental context truncated; complete source blocks above remain complete. Consult source_coverage for missing bodies.]\n",
+    "source_coverage": [
+      {
+        "block_ref": "rule:body:79e944b1632ef0f1:main.go:52",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 57,
+          "line_start": 52,
+          "symbol": "main.main"
+        },
+        "ref": "rule:body:79e944b1632ef0f1:main.go:52",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:f165b91cc305fd1a:main.go:37",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 39,
+          "line_start": 37,
+          "symbol": "main.serveUnknown"
+        },
+        "ref": "rule:body:f165b91cc305fd1a:main.go:37",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:6843434cfe9c95b1:main.go:26",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 34,
+          "line_start": 26,
+          "symbol": "main.serveLocalAdmin"
+        },
+        "ref": "rule:body:6843434cfe9c95b1:main.go:26",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:4f91f84801cb10d7:main.go:42",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 49,
+          "line_start": 42,
+          "symbol": "main.serveNeighbor"
+        },
+        "ref": "rule:body:4f91f84801cb10d7:main.go:42",
+        "visibility": "complete"
+      },
+      {
+        "block_ref": "rule:body:8431627b021b8b3b:main.go:17",
+        "location": {
+          "file_path": "main.go",
+          "line_end": 23,
+          "line_start": 17,
+          "symbol": "main.servePublic"
+        },
+        "ref": "rule:body:8431627b021b8b3b:main.go:17",
+        "visibility": "complete"
+      }
+    ]
+  }
+}

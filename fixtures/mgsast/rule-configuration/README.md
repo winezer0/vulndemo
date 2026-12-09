@@ -93,3 +93,11 @@
 `joint_v62_qualification.json` 来自ca69d5ac上的真实完整Session sess-4a06a937fd40e881cf8d0343，保留原始扫描Candidate、首次提交/错误/修正、被接受的最终报告Candidate及来源集合摘要。只选取两个代表性失败：空mux监听器AF-e880c58e92c6007c与邻近监听器AF-830f298bb297b151；没有复制认证头、地址或Provider配置。
 
 两者原始rejected是观察值，不是认可标签。Host在补齐rejection后接受结构和引用，但其中仍把“未建立访问限制”当成必要条件反证。空mux的完整注册范围、邻近监听器的肯定性公开用途和独立注入应分别分析；不能把同一标签或有效源码引用当作推理正确，也不能直接改成needs_review凑验收。此次完整组16/16有效、失败0，但语义联合验收未通过，easy/go未启动；479283 Token记入新100万授权，剩520717、预留0。
+
+## 配置分类目录精简的真实对照
+
+`joint_first_candidates_v62.json`只导出同一Session冻结verification source set中的两条原始候选及三个原始文件；`joint_first_contexts_v62.json`由生产Rule BuildContext在该Session只读CodeIndex重建。`joint_first_model_inputs_v62.json`保留同次首次canonical模型消息。TestJointFirstInputMatchesCapture逐字段对照两者，仅允许显式模型视图v9→v10配置目录版本；后续补证、最终报告或同伴结果不扩大首次权限。TestRebuildJointFirstContexts可选重新核对原只读图，普通回归无需本地Session。
+
+`configuration_catalog_live_v10.json`保存目录对照5份原始HTTP响应及SHA-256、各臂SQLite引用逆表、实际canonical提交/修正、4项观察状态与理由。生产逆投影检验全部5份响应；Host回放沿实际review_gaps修正、保存重开、Journal与报告检查，无人工补写。没有保存认证头、URL或Provider配置。观察状态只为忠实回放，不是认可语义标签。
+
+两条unknown臂均needs_review；neighbor原目录rejected，精简目录needs_review且需1次review_gaps修正。4/4执行接受不代表语义一致。源码/事实/权限和每候选工具一致，但运行时按上下文动态推导的max_tokens相差504，故不声称严格目录单变量因果或耗时收益。共73758 Token/5请求/53.99秒，父账剩446959、预留0，旧333795不动；未继续完整组或easy/go，未自动补额。
