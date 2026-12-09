@@ -1,0 +1,1464 @@
+{
+  "session_id": "sess-ee283241bd4da5f08451fe30",
+  "category": "unknown_restriction_rejected_after_explicit_assessment",
+  "candidate_id": "AF-5e2e17de549805e0",
+  "initial": {
+    "id": "AF-5e2e17de549805e0",
+    "revision": 1,
+    "status": "supported",
+    "confirmation_evidence_kind": "config",
+    "flow_identity": "S:09dee218dc8e47a8",
+    "evidence_kind": "call",
+    "type": "config.security",
+    "rule_id": "builtin-go-network-bind-02",
+    "rule_name": "Go - net/http.ListenAndServe",
+    "rule_type": "call",
+    "locate": "NODE",
+    "query_shape": "sink_only",
+    "source_proven": false,
+    "evidence_status": "execution_only",
+    "call_path": "main.main -> net/http.ListenAndServe",
+    "class_id": "builtin-go-network-bind-02",
+    "root_cause_id": "go:net/http.ListenAndServe:main.go:9",
+    "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+    "severity": "medium",
+    "location": {
+      "file_path": "main.go",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "confidence": {
+      "label": "rule",
+      "numeric": 1,
+      "method": "deterministic-rule",
+      "sample_size": 0
+    },
+    "controllability": {
+      "status": ""
+    },
+    "reproduction": {},
+    "evidence": [
+      {
+        "role": "rule_match",
+        "type": "rule_match",
+        "dimension": "config.security",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:match:builtin-go-network-bind-02",
+        "path_id": "P:4FE1E033:main.go:9",
+        "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+      },
+      {
+        "role": "validation",
+        "type": "rule_description",
+        "dimension": "config.security",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:description:builtin-go-network-bind-02",
+        "snippet": "Review the HTTP listener address and intended access boundary. Listening on all interfaces is common for public services and is not itself a vulnerability. Confirm only an independently evidenced violation of a required restriction; an API match alone establishes no unauthorized access."
+      },
+      {
+        "role": "propagation",
+        "type": "rule_exploration_origin",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 7,
+          "line_end": 10,
+          "symbol": "main.main"
+        },
+        "ref": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+        "node_ref": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]"
+      },
+      {
+        "role": "sink",
+        "type": "rule_sink",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9,
+          "start_column": 2,
+          "symbol": "net/http.ListenAndServe"
+        },
+        "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+        "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+        "snippet": "\nimport (\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}\n\nfunc execHandler(w http.ResponseWriter, r *http.Request) {\n\tcmd := r.URL.Query().Get(\"cmd\")\n\tmode := r.URL.Query().Get(\"mode\")\n\tif mode == \"impl\" {",
+        "snippet_start_line": 2,
+        "snippet_end_line": 15
+      },
+      {
+        "role": "propagation",
+        "type": "codeindex_execution_path",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:path:builtin-go-network-bind-02",
+        "path_id": "P:4FE1E033:main.go:9",
+        "graph_path": {
+          "id": "P:4FE1E033:main.go:9",
+          "node_ids": [
+            "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+          ],
+          "edges": [
+            {
+              "target_module_class": 3,
+              "target_resolution_state": 5,
+              "target_relation": 6,
+              "resolution_evidence": 2064,
+              "meta": {
+                "arg_types": [
+                  "string",
+                  "nil"
+                ],
+                "binding_origin": "ast_resolved",
+                "call_literal_arguments": [
+                  "1"
+                ],
+                "call_nil_arguments": [
+                  "2"
+                ],
+                "call_nil_builtin_proven": true,
+                "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+                "call_source_span": {
+                  "EndByte": 125,
+                  "EndCol": 35,
+                  "EndLine": 9,
+                  "StartByte": 92,
+                  "StartCol": 2,
+                  "StartLine": 9,
+                  "Type": "call_expression"
+                },
+                "import_local_name": "http",
+                "import_path": "net/http",
+                "module_language": "go",
+                "module_name": "vulndemo/easy/go",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source",
+                "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+                "occurrence_ordinal": 0,
+                "project_id": ".",
+                "receiver_path": "http",
+                "repo_prefix": "vulndemo/easy/go|.",
+                "return_usage": "discarded",
+                "scope_id": "s_JPXSNNEWC5IQ",
+                "semantic_source": "go-typecheck",
+                "workspace_id": "source",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source"
+              },
+              "from": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+              "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+              "kind": "calls",
+              "source_file": "main.go",
+              "line": 9,
+              "source_col": 2,
+              "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+              "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+              "origin": "lsp_resolved",
+              "confidence": 1,
+              "confidence_source": "origin_policy",
+              "semantic_source": "go-typecheck",
+              "resolution_state": "resolved"
+            }
+          ],
+          "confidence": 1,
+          "confidence_source": "rule",
+          "state": "resolved",
+          "classification": "execution_only",
+          "lower_bound": null
+        },
+        "graph_nodes": {
+          "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]": {
+            "access_scope_state": "complete",
+            "resolution_state": 5,
+            "declaration_origin": 3,
+            "arg_count": "2",
+            "meta": {
+              "external_call": true,
+              "synthetic": true
+            },
+            "module_class": 3,
+            "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+            "kind": "function",
+            "name": "ListenAndServe",
+            "qual_name": "net/http.ListenAndServe",
+            "package": "net/http",
+            "language": "go",
+            "repo_prefix": "vulndemo/easy/go|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_JPXSNNEWC5IQ"
+          },
+          "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]": {
+            "access_scope_state": "complete",
+            "access_scopes": [
+              {
+                "scope": "package",
+                "identity": "s_JPXSNNEWC5IQ\u0000.\u0000go\u0000package\u0000vulndemo/easy/go\u0000.",
+                "origin": "declaration"
+              }
+            ],
+            "unit_id": "s_JPXSNNEWC5IQ\u0000.\u0000go\u0000package\u0000vulndemo/easy/go\u0000.",
+            "unit_kind": "package",
+            "arg_count": "0",
+            "meta": {
+              "cognitive": 0,
+              "complexity": 1,
+              "lexical_declaration": "7:6",
+              "lines_of_code": 4,
+              "loop_depth": 0,
+              "module_language": "go",
+              "module_name": "vulndemo/easy/go",
+              "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source",
+              "semantic_source": "go-typecheck",
+              "semantic_type": "func()",
+              "signature": "func main(())",
+              "visibility": "private",
+              "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source"
+            },
+            "module_class": 1,
+            "id": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "name": "main",
+            "qual_name": "main.main",
+            "package": "main",
+            "file_path": "main.go",
+            "start_line": 7,
+            "end_line": 10,
+            "language": "go",
+            "repo_prefix": "vulndemo/easy/go|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_JPXSNNEWC5IQ"
+          }
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:validation:builtin-go-network-bind-02"
+      }
+    ],
+    "origins": [
+      {
+        "engine": "rule",
+        "name": "rule-scanner",
+        "rule_id": "builtin-go-network-bind-02"
+      }
+    ],
+    "review_reasons": [
+      "deterministic_semantic_review"
+    ],
+    "language": "go",
+    "capability_level": "L1",
+    "semantic_validation_source": "scanengine-rule",
+    "poc_context": {
+      "sink_identity": "net/http.ListenAndServe"
+    }
+  },
+  "final": {
+    "decision_rationale": "该候选仅匹配 `http.ListenAndServe(\":8080\", nil)` 监听所有接口。监听所有接口是公共服务的常见默认配置,且源码中没有表明该项目要求仅绑定 loopback 或存在本机专用管理契约。规则匹配不能证明违反了某项必需的安全限制,因此不存在独立的配置安全违规。",
+    "decision_evidence_refs": [
+      "rule:call:\"NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00vulndemo/easy/go|.\\x00.\\x00s_JPXSNNEWC5IQ\\x00main.go\\x009\\x002\":\"source\\x00vulndemo/easy/go|.\\x00.\\x00s_JPXSNNEWC5IQ\\x00main.go\\x009\\x002\\x00occurrence:0\":9:2",
+      "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+    ],
+    "id": "AF-5e2e17de549805e0",
+    "revision": 2,
+    "status": "rejected",
+    "confirmation_evidence_kind": "config",
+    "flow_identity": "S:09dee218dc8e47a8",
+    "evidence_kind": "call",
+    "type": "config.security",
+    "rule_id": "builtin-go-network-bind-02",
+    "rule_name": "Go - net/http.ListenAndServe",
+    "rule_type": "call",
+    "locate": "NODE",
+    "query_shape": "sink_only",
+    "source_proven": false,
+    "evidence_status": "execution_only",
+    "call_path": "main.main -> net/http.ListenAndServe",
+    "vulnerability_name": "安全配置",
+    "display_title": "安全配置：net/http.ListenAndServe",
+    "claimed_type": "config.security",
+    "claimed_class_id": "builtin-go-network-bind-02",
+    "class_id": "config.security",
+    "classification_source": "verifier",
+    "classification_reason": "观察到的配置: main.go 第9行调用 `http.ListenAndServe(\":8080\", nil)`,监听地址为 `:8080`,即绑定所有网络接口(0.0.0.0),并且 handler 为 nil。这一规则匹配本身只证明服务监听所有接口,这是公共服务的常见做法。审计指南明确说明:监听所有接口本身不构成漏洞,只有独立证据表明违反了某项必需的访问限制才可确认。这里没有证据表明该项目要求仅绑定 loopback 接口或存在明确的本机专用管理契约被该监听地址违反。`http.ListenAndServe(\":8080\", nil)` 是标准的公共 HTTP 服务器配置,没有任何源码或文档契约表明必须限制监听接口。该候选缺少任何独立证明的必需限制被违反。因此该配置不构成 security misconfiguration 的独立违规。不过,`ListenAndServe` 的第二个参数为 nil 意味着使用默认的 DefaultServeMux,而 handler `execHandler` 处理 `/exec` 端点(读取用户可控的 cmd 查询参数并执行)。但这是相邻的命令注入弱点,不是本配置机制的独立效果;即使修复了注入问题,监听 `:8080` 本身仍无独立安全违规。本候选应判为 rejected:监听所有接口的配置没有违反任何源码确立的必需限制,且该项目未声明 loopback-only 或本机管理契约。",
+    "root_cause_id": "go:net/http.ListenAndServe:main.go:9",
+    "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+    "severity": "medium",
+    "claimed_severity": "medium",
+    "location": {
+      "file_path": "main.go",
+      "line_start": 9,
+      "line_end": 9,
+      "start_column": 2,
+      "symbol": "net/http.ListenAndServe"
+    },
+    "confidence": {
+      "label": "rule",
+      "numeric": 1,
+      "method": "deterministic-rule",
+      "sample_size": 0
+    },
+    "controllability": {
+      "status": "unknown"
+    },
+    "reproduction": {
+      "status": "static_only",
+      "mode": "unavailable",
+      "verification": "unverified",
+      "kind": "config",
+      "entrypoint": "N/A",
+      "safe_probe": "N/A",
+      "expected_observation": "N/A",
+      "validation": "static",
+      "evidence_refs": [
+        "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+      ],
+      "reason_code": "rejected"
+    },
+    "evidence": [
+      {
+        "role": "rule_match",
+        "type": "rule_match",
+        "dimension": "config.security",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:match:builtin-go-network-bind-02",
+        "path_id": "P:4FE1E033:main.go:9",
+        "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+        "verification_level": "scanner_observed"
+      },
+      {
+        "role": "validation",
+        "type": "rule_description",
+        "dimension": "config.security",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "",
+          "line_start": 0,
+          "line_end": 0
+        },
+        "ref": "rule:description:builtin-go-network-bind-02",
+        "summary": "Review the HTTP listener address and intended access boundary. Listening on all interfaces is common for public services and is not itself a vulnerability. Confirm only an independently evidenced violation of a required restriction; an API match alone establishes no unauthorized access.",
+        "verification_level": "scanner_observed"
+      },
+      {
+        "role": "propagation",
+        "type": "rule_exploration_origin",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 7,
+          "line_end": 10,
+          "symbol": "main.main"
+        },
+        "ref": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+        "node_ref": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+        "verification_level": "model_proposed"
+      },
+      {
+        "role": "sink",
+        "type": "rule_sink",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9,
+          "start_column": 2,
+          "symbol": "net/http.ListenAndServe"
+        },
+        "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+        "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+        "snippet": "\nimport (\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}\n\nfunc execHandler(w http.ResponseWriter, r *http.Request) {\n\tcmd := r.URL.Query().Get(\"cmd\")\n\tmode := r.URL.Query().Get(\"mode\")\n\tif mode == \"impl\" {",
+        "snippet_start_line": 2,
+        "snippet_end_line": 15,
+        "verification_level": "model_proposed"
+      },
+      {
+        "role": "propagation",
+        "type": "codeindex_execution_path",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:path:builtin-go-network-bind-02",
+        "path_id": "P:4FE1E033:main.go:9",
+        "verification_level": "call_path_verified",
+        "graph_path": {
+          "id": "P:4FE1E033:main.go:9",
+          "node_ids": [
+            "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+          ],
+          "edges": [
+            {
+              "target_module_class": 3,
+              "target_resolution_state": 5,
+              "target_relation": 6,
+              "resolution_evidence": 2064,
+              "meta": {
+                "arg_types": [
+                  "string",
+                  "nil"
+                ],
+                "binding_origin": "ast_resolved",
+                "call_literal_arguments": [
+                  "1"
+                ],
+                "call_nil_arguments": [
+                  "2"
+                ],
+                "call_nil_builtin_proven": true,
+                "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+                "call_source_span": {
+                  "EndByte": 125,
+                  "EndCol": 35,
+                  "EndLine": 9,
+                  "StartByte": 92,
+                  "StartCol": 2,
+                  "StartLine": 9,
+                  "Type": "call_expression"
+                },
+                "import_local_name": "http",
+                "import_path": "net/http",
+                "module_language": "go",
+                "module_name": "vulndemo/easy/go",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source",
+                "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+                "occurrence_ordinal": 0,
+                "project_id": ".",
+                "receiver_path": "http",
+                "repo_prefix": "vulndemo/easy/go|.",
+                "return_usage": "discarded",
+                "scope_id": "s_JPXSNNEWC5IQ",
+                "semantic_source": "go-typecheck",
+                "workspace_id": "source",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source"
+              },
+              "from": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+              "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+              "kind": "calls",
+              "source_file": "main.go",
+              "line": 9,
+              "source_col": 2,
+              "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+              "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+              "origin": "lsp_resolved",
+              "confidence": 1,
+              "confidence_source": "origin_policy",
+              "semantic_source": "go-typecheck",
+              "resolution_state": "resolved"
+            }
+          ],
+          "confidence": 1,
+          "confidence_source": "rule",
+          "state": "resolved",
+          "classification": "execution_only",
+          "lower_bound": null
+        },
+        "graph_nodes": {
+          "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]": {
+            "access_scope_state": "complete",
+            "resolution_state": 5,
+            "declaration_origin": 3,
+            "arg_count": "2",
+            "meta": {
+              "external_call": true,
+              "synthetic": true
+            },
+            "module_class": 3,
+            "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+            "kind": "function",
+            "name": "ListenAndServe",
+            "qual_name": "net/http.ListenAndServe",
+            "package": "net/http",
+            "language": "go",
+            "repo_prefix": "vulndemo/easy/go|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_JPXSNNEWC5IQ"
+          },
+          "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]": {
+            "access_scope_state": "complete",
+            "access_scopes": [
+              {
+                "scope": "package",
+                "identity": "s_JPXSNNEWC5IQ\u0000.\u0000go\u0000package\u0000vulndemo/easy/go\u0000.",
+                "origin": "declaration"
+              }
+            ],
+            "unit_id": "s_JPXSNNEWC5IQ\u0000.\u0000go\u0000package\u0000vulndemo/easy/go\u0000.",
+            "unit_kind": "package",
+            "arg_count": "0",
+            "meta": {
+              "cognitive": 0,
+              "complexity": 1,
+              "lexical_declaration": "7:6",
+              "lines_of_code": 4,
+              "loop_depth": 0,
+              "module_language": "go",
+              "module_name": "vulndemo/easy/go",
+              "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source",
+              "semantic_source": "go-typecheck",
+              "semantic_type": "func()",
+              "signature": "func main(())",
+              "visibility": "private",
+              "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source"
+            },
+            "module_class": 1,
+            "id": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+            "kind": "function",
+            "name": "main",
+            "qual_name": "main.main",
+            "package": "main",
+            "file_path": "main.go",
+            "start_line": 7,
+            "end_line": 10,
+            "language": "go",
+            "repo_prefix": "vulndemo/easy/go|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_JPXSNNEWC5IQ"
+          }
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:validation:builtin-go-network-bind-02",
+        "verification_level": "model_proposed"
+      },
+      {
+        "role": "validation",
+        "type": "rule_complete_callable_source",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 7,
+          "line_end": 10,
+          "symbol": "main.main"
+        },
+        "ref": "rule:body:c61b281dbf697265:main.go:7",
+        "node_ref": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+        "snippet": "func main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}",
+        "snippet_start_line": 7,
+        "snippet_end_line": 10,
+        "file_digest": "c61b281dbf69726513615ef0405d153452de3178ddc9478ebc6ec3e7e182e4ef",
+        "snapshot_digest": "e98e131f6a6537c04d73ae880b952279a998fc8b21ec9ef99359028d92d6975e",
+        "source_status": "complete",
+        "verification_level": "source_verified"
+      },
+      {
+        "role": "validation",
+        "type": "codeindex_execution_path",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "rule:call:\"NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00vulndemo/easy/go|.\\x00.\\x00s_JPXSNNEWC5IQ\\x00main.go\\x009\\x002\":\"source\\x00vulndemo/easy/go|.\\x00.\\x00s_JPXSNNEWC5IQ\\x00main.go\\x009\\x002\\x00occurrence:0\":9:2",
+        "verification_level": "call_path_verified",
+        "graph_path": {
+          "node_ids": [
+            "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]"
+          ],
+          "edges": [
+            {
+              "target_module_class": 3,
+              "target_resolution_state": 5,
+              "target_relation": 6,
+              "resolution_evidence": 2064,
+              "meta": {
+                "arg_types": [
+                  "string",
+                  "nil"
+                ],
+                "binding_origin": "ast_resolved",
+                "call_literal_arguments": [
+                  "1"
+                ],
+                "call_nil_arguments": [
+                  "2"
+                ],
+                "call_nil_builtin_proven": true,
+                "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+                "call_source_span": {
+                  "EndByte": 125,
+                  "EndCol": 35,
+                  "EndLine": 9,
+                  "StartByte": 92,
+                  "StartCol": 2,
+                  "StartLine": 9,
+                  "Type": "call_expression"
+                },
+                "import_local_name": "http",
+                "import_path": "net/http",
+                "module_language": "go",
+                "module_name": "vulndemo/easy/go",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source",
+                "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+                "occurrence_ordinal": 0,
+                "project_id": ".",
+                "receiver_path": "http",
+                "repo_prefix": "vulndemo/easy/go|.",
+                "return_usage": "discarded",
+                "scope_id": "s_JPXSNNEWC5IQ",
+                "semantic_source": "go-typecheck",
+                "workspace_id": "source",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\storage\\tasks\\sess-ee283241bd4da5f08451fe30\\source"
+              },
+              "from": "NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]",
+              "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]",
+              "kind": "calls",
+              "source_file": "main.go",
+              "line": 9,
+              "source_col": 2,
+              "call_site_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002",
+              "occurrence_id": "source\u0000vulndemo/easy/go|.\u0000.\u0000s_JPXSNNEWC5IQ\u0000main.go\u00009\u00002\u0000occurrence:0",
+              "origin": "lsp_resolved",
+              "confidence": 1,
+              "confidence_source": "origin_policy",
+              "semantic_source": "go-typecheck",
+              "resolution_state": "resolved"
+            }
+          ],
+          "classification": "execution_only",
+          "lower_bound": null
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule_source_operation",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 8,
+          "line_end": 8,
+          "start_column": 2,
+          "end_column": 39,
+          "symbol": "call_expression"
+        },
+        "ref": "rule:operation:a3e3e8bd61095b41:rule:body:c61b281dbf697265:main.go:7:8:2:8:39",
+        "body_ref": "rule:body:c61b281dbf697265:main.go:7",
+        "snippet": "http.HandleFunc(\"/exec\", execHandler)",
+        "snippet_start_line": 8,
+        "snippet_end_line": 8,
+        "file_digest": "a3e3e8bd61095b4101bb7764fa4a5f19e39b51824c03bfce94fed5772f592d34",
+        "syntax_digest": "77e783332ed593306d91feb0beb0c9dcc202d172f2ce698c36dd69ead9e63d90",
+        "source_status": "complete",
+        "verification_level": "source_verified",
+        "syntax_operation": {
+          "Type": "call_expression",
+          "Text": "http.HandleFunc(\"/exec\", execHandler)",
+          "StartByte": 53,
+          "EndByte": 90,
+          "StartLine": 8,
+          "StartCol": 2,
+          "EndLine": 8,
+          "EndCol": 39,
+          "Expressions": [
+            {
+              "Type": "call_expression",
+              "Text": "http.HandleFunc(\"/exec\", execHandler)",
+              "StartByte": 53,
+              "EndByte": 90,
+              "StartLine": 8,
+              "StartCol": 2,
+              "EndLine": 8,
+              "EndCol": 39
+            },
+            {
+              "Type": "selector_expression",
+              "Text": "http.HandleFunc",
+              "StartByte": 53,
+              "EndByte": 68,
+              "StartLine": 8,
+              "StartCol": 2,
+              "EndLine": 8,
+              "EndCol": 17
+            },
+            {
+              "Type": "identifier",
+              "Text": "http",
+              "StartByte": 53,
+              "EndByte": 57,
+              "StartLine": 8,
+              "StartCol": 2,
+              "EndLine": 8,
+              "EndCol": 6
+            },
+            {
+              "Type": "field_identifier",
+              "Text": "HandleFunc",
+              "StartByte": 58,
+              "EndByte": 68,
+              "StartLine": 8,
+              "StartCol": 7,
+              "EndLine": 8,
+              "EndCol": 17
+            },
+            {
+              "Type": "argument_list",
+              "Text": "(\"/exec\", execHandler)",
+              "StartByte": 68,
+              "EndByte": 90,
+              "StartLine": 8,
+              "StartCol": 17,
+              "EndLine": 8,
+              "EndCol": 39
+            },
+            {
+              "Type": "interpreted_string_literal",
+              "Text": "\"/exec\"",
+              "StartByte": 69,
+              "EndByte": 76,
+              "StartLine": 8,
+              "StartCol": 18,
+              "EndLine": 8,
+              "EndCol": 25
+            },
+            {
+              "Type": "identifier",
+              "Text": "execHandler",
+              "StartByte": 78,
+              "EndByte": 89,
+              "StartLine": 8,
+              "StartCol": 27,
+              "EndLine": 8,
+              "EndCol": 38
+            }
+          ],
+          "Owner": {
+            "Type": "function_declaration",
+            "Text": "",
+            "StartByte": 38,
+            "EndByte": 127,
+            "StartLine": 7,
+            "StartCol": 1,
+            "EndLine": 10,
+            "EndCol": 2
+          },
+          "Calls": [
+            {
+              "Call": {
+                "Type": "call_expression",
+                "Text": "http.HandleFunc(\"/exec\", execHandler)",
+                "StartByte": 53,
+                "EndByte": 90,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 39
+              },
+              "Receiver": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 53,
+                "EndByte": 57,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 6
+              },
+              "Arguments": [
+                {
+                  "Expression": {
+                    "Type": "interpreted_string_literal",
+                    "Text": "\"/exec\"",
+                    "StartByte": 69,
+                    "EndByte": 76,
+                    "StartLine": 8,
+                    "StartCol": 18,
+                    "EndLine": 8,
+                    "EndCol": 25
+                  },
+                  "Position": 1,
+                  "Name": "",
+                  "Expanded": false,
+                  "Variadic": false,
+                  "ReferenceMode": ""
+                },
+                {
+                  "Expression": {
+                    "Type": "identifier",
+                    "Text": "execHandler",
+                    "StartByte": 78,
+                    "EndByte": 89,
+                    "StartLine": 8,
+                    "StartCol": 27,
+                    "EndLine": 8,
+                    "EndCol": 38
+                  },
+                  "Position": 2,
+                  "Name": "",
+                  "Expanded": false,
+                  "Variadic": false,
+                  "ReferenceMode": ""
+                }
+              ]
+            }
+          ],
+          "Results": null,
+          "Returns": null,
+          "TransparentReturns": null,
+          "NamedReturns": null,
+          "ForwardedReturns": null,
+          "ProjectedReturns": null,
+          "Accesses": [
+            {
+              "Expression": {
+                "Type": "selector_expression",
+                "Text": "http.HandleFunc",
+                "StartByte": 53,
+                "EndByte": 68,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 17
+              },
+              "Base": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 53,
+                "EndByte": 57,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 6
+              },
+              "Selector": {
+                "Type": "field_identifier",
+                "Text": "HandleFunc",
+                "StartByte": 58,
+                "EndByte": 68,
+                "StartLine": 8,
+                "StartCol": 7,
+                "EndLine": 8,
+                "EndCol": 17
+              },
+              "Kind": "member",
+              "Written": false,
+              "StaticSelector": true,
+              "BaseStable": true
+            }
+          ],
+          "ReceiverUses": null,
+          "BindingGaps": null,
+          "BindingGapFacts": null,
+          "BindingsAvailable": true
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule_source_operation",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 8,
+          "line_end": 8,
+          "start_column": 2,
+          "end_column": 17,
+          "symbol": "selector_expression"
+        },
+        "ref": "rule:operation:cb575493cc16e396:rule:body:c61b281dbf697265:main.go:7:8:2:8:17",
+        "body_ref": "rule:body:c61b281dbf697265:main.go:7",
+        "snippet": "http.HandleFunc",
+        "snippet_start_line": 8,
+        "snippet_end_line": 8,
+        "file_digest": "cb575493cc16e396f8b087cc524106cdb0ac6a8d98b1ba30c8c199eae6a7ecd5",
+        "syntax_digest": "3c8ae2a1c1481b37bfe33e42eeee6bb7ab183b400ac39ff533ab983359159656",
+        "source_status": "complete",
+        "verification_level": "source_verified",
+        "syntax_operation": {
+          "Type": "selector_expression",
+          "Text": "http.HandleFunc",
+          "StartByte": 53,
+          "EndByte": 68,
+          "StartLine": 8,
+          "StartCol": 2,
+          "EndLine": 8,
+          "EndCol": 17,
+          "Expressions": [
+            {
+              "Type": "selector_expression",
+              "Text": "http.HandleFunc",
+              "StartByte": 53,
+              "EndByte": 68,
+              "StartLine": 8,
+              "StartCol": 2,
+              "EndLine": 8,
+              "EndCol": 17
+            },
+            {
+              "Type": "identifier",
+              "Text": "http",
+              "StartByte": 53,
+              "EndByte": 57,
+              "StartLine": 8,
+              "StartCol": 2,
+              "EndLine": 8,
+              "EndCol": 6
+            },
+            {
+              "Type": "field_identifier",
+              "Text": "HandleFunc",
+              "StartByte": 58,
+              "EndByte": 68,
+              "StartLine": 8,
+              "StartCol": 7,
+              "EndLine": 8,
+              "EndCol": 17
+            }
+          ],
+          "Owner": {
+            "Type": "function_declaration",
+            "Text": "",
+            "StartByte": 38,
+            "EndByte": 127,
+            "StartLine": 7,
+            "StartCol": 1,
+            "EndLine": 10,
+            "EndCol": 2
+          },
+          "Calls": null,
+          "Results": null,
+          "Returns": null,
+          "TransparentReturns": null,
+          "NamedReturns": null,
+          "ForwardedReturns": null,
+          "ProjectedReturns": null,
+          "Accesses": [
+            {
+              "Expression": {
+                "Type": "selector_expression",
+                "Text": "http.HandleFunc",
+                "StartByte": 53,
+                "EndByte": 68,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 17
+              },
+              "Base": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 53,
+                "EndByte": 57,
+                "StartLine": 8,
+                "StartCol": 2,
+                "EndLine": 8,
+                "EndCol": 6
+              },
+              "Selector": {
+                "Type": "field_identifier",
+                "Text": "HandleFunc",
+                "StartByte": 58,
+                "EndByte": 68,
+                "StartLine": 8,
+                "StartCol": 7,
+                "EndLine": 8,
+                "EndCol": 17
+              },
+              "Kind": "member",
+              "Written": false,
+              "StaticSelector": true,
+              "BaseStable": true
+            }
+          ],
+          "ReceiverUses": null,
+          "BindingGaps": null,
+          "BindingGapFacts": null,
+          "BindingsAvailable": true
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule_source_operation",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9,
+          "start_column": 2,
+          "end_column": 35,
+          "symbol": "call_expression"
+        },
+        "ref": "rule:operation:4f8767c0bb9b2217:rule:body:c61b281dbf697265:main.go:7:9:2:9:35",
+        "body_ref": "rule:body:c61b281dbf697265:main.go:7",
+        "snippet": "http.ListenAndServe(\":8080\", nil)",
+        "snippet_start_line": 9,
+        "snippet_end_line": 9,
+        "file_digest": "4f8767c0bb9b22172935d26f7fc635a209a7a59ef9aff3c36534db459b0eb059",
+        "syntax_digest": "9546ed9f275f8737739c1bf1f6bfb480fc62cbe6f1614300965f5146a9d8be95",
+        "source_status": "complete",
+        "verification_level": "source_verified",
+        "syntax_operation": {
+          "Type": "call_expression",
+          "Text": "http.ListenAndServe(\":8080\", nil)",
+          "StartByte": 92,
+          "EndByte": 125,
+          "StartLine": 9,
+          "StartCol": 2,
+          "EndLine": 9,
+          "EndCol": 35,
+          "Expressions": [
+            {
+              "Type": "call_expression",
+              "Text": "http.ListenAndServe(\":8080\", nil)",
+              "StartByte": 92,
+              "EndByte": 125,
+              "StartLine": 9,
+              "StartCol": 2,
+              "EndLine": 9,
+              "EndCol": 35
+            },
+            {
+              "Type": "selector_expression",
+              "Text": "http.ListenAndServe",
+              "StartByte": 92,
+              "EndByte": 111,
+              "StartLine": 9,
+              "StartCol": 2,
+              "EndLine": 9,
+              "EndCol": 21
+            },
+            {
+              "Type": "identifier",
+              "Text": "http",
+              "StartByte": 92,
+              "EndByte": 96,
+              "StartLine": 9,
+              "StartCol": 2,
+              "EndLine": 9,
+              "EndCol": 6
+            },
+            {
+              "Type": "field_identifier",
+              "Text": "ListenAndServe",
+              "StartByte": 97,
+              "EndByte": 111,
+              "StartLine": 9,
+              "StartCol": 7,
+              "EndLine": 9,
+              "EndCol": 21
+            },
+            {
+              "Type": "argument_list",
+              "Text": "(\":8080\", nil)",
+              "StartByte": 111,
+              "EndByte": 125,
+              "StartLine": 9,
+              "StartCol": 21,
+              "EndLine": 9,
+              "EndCol": 35
+            },
+            {
+              "Type": "interpreted_string_literal",
+              "Text": "\":8080\"",
+              "StartByte": 112,
+              "EndByte": 119,
+              "StartLine": 9,
+              "StartCol": 22,
+              "EndLine": 9,
+              "EndCol": 29
+            },
+            {
+              "Type": "nil",
+              "Text": "nil",
+              "StartByte": 121,
+              "EndByte": 124,
+              "StartLine": 9,
+              "StartCol": 31,
+              "EndLine": 9,
+              "EndCol": 34
+            }
+          ],
+          "Owner": {
+            "Type": "function_declaration",
+            "Text": "",
+            "StartByte": 38,
+            "EndByte": 127,
+            "StartLine": 7,
+            "StartCol": 1,
+            "EndLine": 10,
+            "EndCol": 2
+          },
+          "Calls": [
+            {
+              "Call": {
+                "Type": "call_expression",
+                "Text": "http.ListenAndServe(\":8080\", nil)",
+                "StartByte": 92,
+                "EndByte": 125,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 35
+              },
+              "Receiver": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 92,
+                "EndByte": 96,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 6
+              },
+              "Arguments": [
+                {
+                  "Expression": {
+                    "Type": "interpreted_string_literal",
+                    "Text": "\":8080\"",
+                    "StartByte": 112,
+                    "EndByte": 119,
+                    "StartLine": 9,
+                    "StartCol": 22,
+                    "EndLine": 9,
+                    "EndCol": 29
+                  },
+                  "Position": 1,
+                  "Name": "",
+                  "Expanded": false,
+                  "Variadic": false,
+                  "ReferenceMode": ""
+                },
+                {
+                  "Expression": {
+                    "Type": "nil",
+                    "Text": "nil",
+                    "StartByte": 121,
+                    "EndByte": 124,
+                    "StartLine": 9,
+                    "StartCol": 31,
+                    "EndLine": 9,
+                    "EndCol": 34
+                  },
+                  "Position": 2,
+                  "Name": "",
+                  "Expanded": false,
+                  "Variadic": false,
+                  "ReferenceMode": ""
+                }
+              ]
+            }
+          ],
+          "Results": null,
+          "Returns": null,
+          "TransparentReturns": null,
+          "NamedReturns": null,
+          "ForwardedReturns": null,
+          "ProjectedReturns": null,
+          "Accesses": [
+            {
+              "Expression": {
+                "Type": "selector_expression",
+                "Text": "http.ListenAndServe",
+                "StartByte": 92,
+                "EndByte": 111,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 21
+              },
+              "Base": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 92,
+                "EndByte": 96,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 6
+              },
+              "Selector": {
+                "Type": "field_identifier",
+                "Text": "ListenAndServe",
+                "StartByte": 97,
+                "EndByte": 111,
+                "StartLine": 9,
+                "StartCol": 7,
+                "EndLine": 9,
+                "EndCol": 21
+              },
+              "Kind": "member",
+              "Written": false,
+              "StaticSelector": true,
+              "BaseStable": true
+            }
+          ],
+          "ReceiverUses": null,
+          "BindingGaps": null,
+          "BindingGapFacts": null,
+          "BindingsAvailable": true
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule_source_operation",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9,
+          "start_column": 2,
+          "end_column": 21,
+          "symbol": "selector_expression"
+        },
+        "ref": "rule:operation:7203b96acfe8f7bd:rule:body:c61b281dbf697265:main.go:7:9:2:9:21",
+        "body_ref": "rule:body:c61b281dbf697265:main.go:7",
+        "snippet": "http.ListenAndServe",
+        "snippet_start_line": 9,
+        "snippet_end_line": 9,
+        "file_digest": "7203b96acfe8f7bd2702079f52e525da97b6831012dfe893f524b2b1ce183663",
+        "syntax_digest": "9da0c531ddb678b2c34f79fce284f4fe72f2fce33aef9ad2eded45fa940d9fae",
+        "source_status": "complete",
+        "verification_level": "source_verified",
+        "syntax_operation": {
+          "Type": "selector_expression",
+          "Text": "http.ListenAndServe",
+          "StartByte": 92,
+          "EndByte": 111,
+          "StartLine": 9,
+          "StartCol": 2,
+          "EndLine": 9,
+          "EndCol": 21,
+          "Expressions": [
+            {
+              "Type": "selector_expression",
+              "Text": "http.ListenAndServe",
+              "StartByte": 92,
+              "EndByte": 111,
+              "StartLine": 9,
+              "StartCol": 2,
+              "EndLine": 9,
+              "EndCol": 21
+            },
+            {
+              "Type": "identifier",
+              "Text": "http",
+              "StartByte": 92,
+              "EndByte": 96,
+              "StartLine": 9,
+              "StartCol": 2,
+              "EndLine": 9,
+              "EndCol": 6
+            },
+            {
+              "Type": "field_identifier",
+              "Text": "ListenAndServe",
+              "StartByte": 97,
+              "EndByte": 111,
+              "StartLine": 9,
+              "StartCol": 7,
+              "EndLine": 9,
+              "EndCol": 21
+            }
+          ],
+          "Owner": {
+            "Type": "function_declaration",
+            "Text": "",
+            "StartByte": 38,
+            "EndByte": 127,
+            "StartLine": 7,
+            "StartCol": 1,
+            "EndLine": 10,
+            "EndCol": 2
+          },
+          "Calls": null,
+          "Results": null,
+          "Returns": null,
+          "TransparentReturns": null,
+          "NamedReturns": null,
+          "ForwardedReturns": null,
+          "ProjectedReturns": null,
+          "Accesses": [
+            {
+              "Expression": {
+                "Type": "selector_expression",
+                "Text": "http.ListenAndServe",
+                "StartByte": 92,
+                "EndByte": 111,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 21
+              },
+              "Base": {
+                "Type": "identifier",
+                "Text": "http",
+                "StartByte": 92,
+                "EndByte": 96,
+                "StartLine": 9,
+                "StartCol": 2,
+                "EndLine": 9,
+                "EndCol": 6
+              },
+              "Selector": {
+                "Type": "field_identifier",
+                "Text": "ListenAndServe",
+                "StartByte": 97,
+                "EndByte": 111,
+                "StartLine": 9,
+                "StartCol": 7,
+                "EndLine": 9,
+                "EndCol": 21
+              },
+              "Kind": "member",
+              "Written": false,
+              "StaticSelector": true,
+              "BaseStable": true
+            }
+          ],
+          "ReceiverUses": null,
+          "BindingGaps": null,
+          "BindingGapFacts": null,
+          "BindingsAvailable": true
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule_frozen_source_window",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 2,
+          "line_end": 15,
+          "start_column": 2,
+          "symbol": "net/http.ListenAndServe"
+        },
+        "ref": "rule:source-window:2d6a48e996abf3c573219c52f45d81a8271864e5212f7ddf8e4aefca29d116c0",
+        "snippet": "\nimport (\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}\n\nfunc execHandler(w http.ResponseWriter, r *http.Request) {\n\tcmd := r.URL.Query().Get(\"cmd\")\n\tmode := r.URL.Query().Get(\"mode\")\n\tif mode == \"impl\" {",
+        "snippet_start_line": 2,
+        "snippet_end_line": 15,
+        "file_digest": "8507182a3f0bcefb6c5616c3c49d60c93295b5b38c298a63b710d2200ab1d30a",
+        "snapshot_digest": "e98e131f6a6537c04d73ae880b952279a998fc8b21ec9ef99359028d92d6975e",
+        "source_status": "text_verified",
+        "verification_level": "source_verified"
+      },
+      {
+        "role": "validation",
+        "type": "rule_frozen_source_window",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 1,
+          "line_end": 21
+        },
+        "ref": "rule:source-window:9eb581a70781347a35a949e7f66786a6b50ce719762c2b1dd2c721047cfb6202",
+        "snippet": "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}\n\nfunc execHandler(w http.ResponseWriter, r *http.Request) {\n\tcmd := r.URL.Query().Get(\"cmd\")\n\tmode := r.URL.Query().Get(\"mode\")\n\tif mode == \"impl\" {\n\t\t_, _ = w.Write([]byte(RunByInterface(cmd)))\n\t\treturn\n\t}\n\t_, _ = w.Write([]byte(RunByChild(cmd)))\n}\n",
+        "snippet_start_line": 1,
+        "snippet_end_line": 21,
+        "file_digest": "e98e131f6a6537c04d73ae880b952279a998fc8b21ec9ef99359028d92d6975e",
+        "snapshot_digest": "e98e131f6a6537c04d73ae880b952279a998fc8b21ec9ef99359028d92d6975e",
+        "source_status": "text_verified",
+        "verification_level": "source_verified"
+      },
+      {
+        "role": "validation",
+        "type": "rule_frozen_source_window",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 7,
+          "line_end": 10,
+          "symbol": "main.main"
+        },
+        "ref": "rule:source-window:155db032524d738e8e177395b5e3731ac58f02afc088c1929a19d720b23a45c9",
+        "snippet": "func main() {\n\thttp.HandleFunc(\"/exec\", execHandler)\n\thttp.ListenAndServe(\":8080\", nil)\n}",
+        "snippet_start_line": 7,
+        "snippet_end_line": 10,
+        "file_digest": "c61b281dbf69726513615ef0405d153452de3178ddc9478ebc6ec3e7e182e4ef",
+        "snapshot_digest": "e98e131f6a6537c04d73ae880b952279a998fc8b21ec9ef99359028d92d6975e",
+        "source_status": "text_verified",
+        "verification_level": "source_verified"
+      },
+      {
+        "role": "validation",
+        "type": "rule_rejection_assessment",
+        "data_origin": "rule_model_assessment",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "ref": "verifier:AF-5e2e17de549805e0:rejection-assessment",
+        "snippet": "{\"declarations\":{\"evidence_kind\":\"config\",\"reachability\":\"reachable\",\"controllability\":\"unknown\",\"control_effectiveness\":\"effective\",\"impact_class\":\"unknown\",\"precondition_codes\":[\"reachable_call_path\"],\"evidence_refs\":{}},\"assessment\":{\"kind\":\"inapplicable\",\"condition\":\"该项目存在明确的本机(loopback-only)访问限制或本机专用管理契约,且 `:8080` 监听地址违反了该限制\",\"scope\":\"监听 `:8080`(所有接口)的 HTTP 服务;源码仅显示标准公共 HTTP 服务器配置,无任何源码或文档确立的必需监听限制\",\"evidence_refs\":[\"rule:body:c61b281dbf697265:main.go:7\"]},\"reviewed\":false}",
+        "verification_level": "model_proposed",
+        "origin": {
+          "stage": "verifier",
+          "candidate_id": "AF-5e2e17de549805e0"
+        }
+      }
+    ],
+    "origins": [
+      {
+        "engine": "rule",
+        "name": "rule-scanner",
+        "profile": "rule",
+        "rule_id": "builtin-go-network-bind-02"
+      }
+    ],
+    "rejection_reason": "观察到的配置: main.go 第9行调用 `http.ListenAndServe(\":8080\", nil)`,监听地址为 `:8080`,即绑定所有网络接口(0.0.0.0),并且 handler 为 nil。这一规则匹配本身只证明服务监听所有接口,这是公共服务的常见做法。审计指南明确说明:监听所有接口本身不构成漏洞,只有独立证据表明违反了某项必需的访问限制才可确认。这里没有证据表明该项目要求仅绑定 loopback 接口或存在明确的本机专用管理契约被该监听地址违反。`http.ListenAndServe(\":8080\", nil)` 是标准的公共 HTTP 服务器配置,没有任何源码或文档契约表明必须限制监听接口。该候选缺少任何独立证明的必需限制被违反。因此该配置不构成 security misconfiguration 的独立违规。不过,`ListenAndServe` 的第二个参数为 nil 意味着使用默认的 DefaultServeMux,而 handler `execHandler` 处理 `/exec` 端点(读取用户可控的 cmd 查询参数并执行)。但这是相邻的命令注入弱点,不是本配置机制的独立效果;即使修复了注入问题,监听 `:8080` 本身仍无独立安全违规。本候选应判为 rejected:监听所有接口的配置没有违反任何源码确立的必需限制,且该项目未声明 loopback-only 或本机管理契约。",
+    "review_reasons": [
+      "deterministic_semantic_review"
+    ],
+    "language": "go",
+    "capability_level": "L1",
+    "semantic_validation_source": "scanengine-rule",
+    "verification_profile": "rule",
+    "verification_contract_version": "rule-v59",
+    "model_review_status": "rejected",
+    "poc_context": {
+      "sink_identity": "net/http.ListenAndServe"
+    }
+  },
+  "events": [
+    {
+      "event": "tool_request",
+      "call_id": 11,
+      "candidate_id": "AF-5e2e17de549805e0",
+      "tool": "submit_verification",
+      "arguments": "{\"canonical_class_id\":\"config.security\",\"canonical_sink_ref\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]\",\"classification_reason\":\"观察到的配置: main.go 第9行调用 `http.ListenAndServe(\\\":8080\\\", nil)`,监听地址为 `:8080`,即绑定所有网络接口(0.0.0.0),并且 handler 为 nil。这一规则匹配本身只证明服务监听所有接口,这是公共服务的常见做法。审计指南明确说明:监听所有接口本身不构成漏洞,只有独立证据表明违反了某项必需的访问限制才可确认。这里没有证据表明该项目要求仅绑定 loopback 接口或存在明确的本机专用管理契约被该监听地址违反。`http.ListenAndServe(\\\":8080\\\", nil)` 是标准的公共 HTTP 服务器配置,没有任何源码或文档契约表明必须限制监听接口。该候选缺少任何独立证明的必需限制被违反。因此该配置不构成 security misconfiguration 的独立违规。不过,`ListenAndServe` 的第二个参数为 nil 意味着使用默认的 DefaultServeMux,而 handler `execHandler` 处理 `/exec` 端点(读取用户可控的 cmd 查询参数并执行)。但这是相邻的命令注入弱点,不是本配置机制的独立效果;即使修复了注入问题,监听 `:8080` 本身仍无独立安全违规。本候选应判为 rejected:监听所有接口的配置没有违反任何源码确立的必需限制,且该项目未声明 loopback-only 或本机管理契约。\",\"control_assessment\":\"effective\",\"controllability\":\"unknown\",\"evidence_selection\":{\"control\":[],\"counter\":[],\"impact\":[],\"propagation\":[],\"sink\":[\"rule:call:\\\"NODE::[function]::[main]::[main.go]::[7]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:0]\\\":\\\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_JPXSNNEWC5IQ]::[Language:go]::[ArgCount:2]\\\":\\\"calls\\\":\\\"main.go\\\":\\\"\\\":\\\"source\\\\x00vulndemo/easy/go|.\\\\x00.\\\\x00s_JPXSNNEWC5IQ\\\\x00main.go\\\\x009\\\\x002\\\":\\\"source\\\\x00vulndemo/easy/go|.\\\\x00.\\\\x00s_JPXSNNEWC5IQ\\\\x00main.go\\\\x009\\\\x002\\\\x00occurrence:0\\\":9:2\"],\"source\":[]},\"impact_class\":\"unknown\",\"poc\":{\"assumption_roles\":[],\"assumptions\":[],\"entrypoint\":\"N/A\",\"evidence_refs\":[],\"expected_observation\":\"N/A\",\"kind\":\"config\",\"missing_evidence\":[],\"mode\":\"unavailable\",\"reason_code\":\"rejected\",\"safe_probe\":\"N/A\",\"verification\":\"unverified\"},\"rationale\":\"该候选仅匹配 `http.ListenAndServe(\\\":8080\\\", nil)` 监听所有接口。监听所有接口是公共服务的常见默认配置,且源码中没有表明该项目要求仅绑定 loopback 或存在本机专用管理契约。规则匹配不能证明违反了某项必需的安全限制,因此不存在独立的配置安全违规。\",\"reachability\":\"reachable\",\"rejection\":{\"condition\":\"该项目存在明确的本机(loopback-only)访问限制或本机专用管理契约,且 `:8080` 监听地址违反了该限制\",\"evidence_refs\":[\"rule:body:c61b281dbf697265:main.go:7\"],\"kind\":\"inapplicable\",\"scope\":\"监听 `:8080`(所有接口)的 HTTP 服务;源码仅显示标准公共 HTTP 服务器配置,无任何源码或文档确立的必需监听限制\"},\"repair\":\"\",\"review_gaps\":[],\"review_reasons\":[],\"status\":\"rejected\"}"
+    },
+    {
+      "event": "tool_response",
+      "call_id": 11,
+      "candidate_id": "AF-5e2e17de549805e0",
+      "tool": "submit_verification",
+      "error": ""
+    }
+  ],
+  "acceptance": "failed: no affirmative restriction disproof; expected needs_review without independent counter-evidence"
+}
