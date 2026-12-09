@@ -81,3 +81,9 @@
 `public_host_replay_v62.json` 通过生产modelidentity逆投影由12份原始响应及各臂引用表生成，保留原响应摘要。TestPublicListenerHostReplayExport重新生成并逐字段比较；禁止手改派生参数让原始错误通过。首次Submitter的模型输入与原物理请求还原后逐字段一致。
 
 完整Host首次接受7/12，其他5份继续拒绝；测试另用明确标注的人工评估对象验证合法修正，不算模型真实恢复。12条合法路径覆盖StageStore保存关闭重开、Service恢复及最终门禁、Journal重开与RuleScan报告。模型评估在报告中保持model_proposed，未被提升为Host已证明的反证。第6份文字推理的矛盾仍保留，离线接受不表示其语义通过，也不表示说明修复后模型已实时复测。
+
+## 公开监听器真实提交闭环
+
+`public_live_loop_v62.json` 保存说明修复后`public-loop-v62-2`的两条实际响应及SHA-256、SQLite短引用逆表、Host实际执行的canonical参数和报告中的理由。源码及首次Host上下文复用上面的原始v62材料，不复制认证头、URL或配置。两条均首次rejected，无人工补丁或修正；30213 Token、测试24.30秒。此前文件型Store的canonical预检36748 Token仍列入同一200000/8次子限额，总计4次66961，父授权剩333795、预留0。
+
+`TestPublicListenerLiveInverse`经生产逆变换核对物理响应和实际参数；`TestPublicListenerLiveReceiptReplay`使用原首次上下文重跑Submitter、恢复、Journal及报告门禁，保持理由及完整收据。两次响应依赖公开用途及固定公共响应的肯定性源码，不借用相邻缺陷；每条仅一次复测，不能保证模型普遍稳定，也不代替完整RuleScan+Verify或easy/go。实时没有触发修正或撤回，不把历史离线修正回归计为本轮真实恢复。
