@@ -101,3 +101,13 @@
 `configuration_catalog_live_v10.json`保存目录对照5份原始HTTP响应及SHA-256、各臂SQLite引用逆表、实际canonical提交/修正、4项观察状态与理由。生产逆投影检验全部5份响应；Host回放沿实际review_gaps修正、保存重开、Journal与报告检查，无人工补写。没有保存认证头、URL或Provider配置。观察状态只为忠实回放，不是认可语义标签。
 
 两条unknown臂均needs_review；neighbor原目录rejected，精简目录needs_review且需1次review_gaps修正。4/4执行接受不代表语义一致。源码/事实/权限和每候选工具一致，但运行时按上下文动态推导的max_tokens相差504，故不声称严格目录单变量因果或耗时收益。共73758 Token/5请求/53.99秒，父账剩446959、预留0，旧333795不动；未继续完整组或easy/go，未自动补额。
+
+## 完整显示窗口引用与采样对照
+
+`source_context_live_v11.json`保留2026-12-09后续8份原始响应、摘要、实际参数、SQLite逆表及观察结果。配置v11只把已实际完整显示的Host冻结窗口加入上下文引用目录，包含函数外的用途注释；不把注释提升为Host语义证明。当前历史输入核对展开无损分组后仅允许这些明确新增的窗口条目和引用选项，原始源码、事实及原引用元数据仍逐字段对比。
+
+第一阶段4次60029 Token，固定max_tokens=8192，两个候选各两次且分别独立存储。同一候选两次物理请求字节完全相同，unknown仍rejected/needs_review不同；neighbor两次needs_review。第二阶段测试组合显式temperature=0，继承前4次请求和用量，共用原200000/8次限额；又4次60342 Token，仅完成3/4单元，最后一项被本地请求上限阻断，没有上游调用。unknown仍不同，不能认定温度0修复语义；不能用未执行的neighbor第二次凑成功。
+
+第二阶段unknown第二次首次响应因review_gaps[0].limitation引用当前轮合法短引用而在工具前被拒绝，随后有一次真实修正。`observed_tool_executed=false`保留这一历史事实；派生canonical_arguments仅作当前逆变换期望，不伪称当时已执行。`TestVisibleSourceContextLiveInverse`使用生产逆变换核对全部8份原文；`TestVisibleSourceContextRecordedAcceptance`在原首次上下文中回放7个实际有响应的单元，证明限定的分析文本引用修复可令原来被挡住的首次响应直接进入Host并保存恢复，不需人工改写决定。原来6项已接受首次结果的状态和理由保持一致；观察标签不作为语义正确的金标准。
+
+两阶段合计120371 Token、8次，父账累计673412、剩326588，预留0，旧333795不动。完整组及easy/go均未开始，没有认证头、URL或配置进入本fixture。
