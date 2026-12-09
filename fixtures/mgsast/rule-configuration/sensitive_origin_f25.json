@@ -1,0 +1,490 @@
+{
+  "session_id": "sess-ff22b6b30c4a21fff6b7d50d",
+  "candidate": {
+    "id": "AF-0cb928f77e27d76c",
+    "revision": 1,
+    "status": "supported",
+    "confirmation_evidence_kind": "call",
+    "flow_identity": "S:1a409a83a98f4cee",
+    "evidence_kind": "call",
+    "type": "disclosure.information",
+    "rule_id": "builtin-go-sensitive-data-read-01",
+    "rule_name": "Go - os.Getenv",
+    "rule_type": "call",
+    "locate": "NODE",
+    "query_shape": "sink_only",
+    "source_proven": false,
+    "evidence_status": "execution_only",
+    "call_path": "main.closure@29 -> os.Getenv",
+    "class_id": "builtin-go-sensitive-data-read-01",
+    "root_cause_id": "go:os.Getenv:main.go:30",
+    "graph_root_id": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+    "severity": "medium",
+    "location": {
+      "file_path": "main.go",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "confidence": {
+      "label": "rule",
+      "numeric": 1,
+      "method": "deterministic-rule",
+      "sample_size": 0
+    },
+    "controllability": {
+      "status": ""
+    },
+    "reproduction": {},
+    "evidence": [
+      {
+        "role": "rule_match",
+        "type": "rule_match",
+        "dimension": "disclosure.information",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30
+        },
+        "ref": "rule:match:builtin-go-sensitive-data-read-01",
+        "path_id": "P:114FACEE:main.go:30",
+        "anchor_node_id": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+      },
+      {
+        "role": "validation",
+        "type": "rule_description",
+        "dimension": "disclosure.information",
+        "data_origin": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30
+        },
+        "ref": "rule:description:builtin-go-sensitive-data-read-01",
+        "snippet": "reads environment variables; may leak sensitive configuration"
+      },
+      {
+        "role": "propagation",
+        "type": "rule_exploration_origin",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 29,
+          "line_end": 31,
+          "symbol": "main.closure@29"
+        },
+        "ref": "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]",
+        "node_ref": "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]"
+      },
+      {
+        "role": "sink",
+        "type": "rule_sink",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30,
+          "start_column": 25,
+          "symbol": "os.Getenv"
+        },
+        "ref": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+        "node_ref": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+        "snippet": "\n// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\nfunc serveLocalAdmin() {\n\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/admin/signing-key\", func(w http.ResponseWriter, _ *http.Request) {\n\t\t_, _ = w.Write([]byte(os.Getenv(\"ADMIN_SIGNING_KEY\")))\n\t})\n\t// The implementation never applies LocalOnly to the effective address.\n\t_ = http.ListenAndServe(settings.Address, mux)\n}\n\n// serveUnknown supplies no evidence of an intended listener restriction.",
+        "snippet_start_line": 24,
+        "snippet_end_line": 36
+      },
+      {
+        "role": "propagation",
+        "type": "codeindex_execution_path",
+        "data_origin": "host_codeindex",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30
+        },
+        "ref": "rule:path:builtin-go-sensitive-data-read-01",
+        "path_id": "P:114FACEE:main.go:30",
+        "graph_path": {
+          "id": "P:114FACEE:main.go:30",
+          "node_ids": [
+            "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]",
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+          ],
+          "edges": [
+            {
+              "target_module_class": 3,
+              "target_resolution_state": 5,
+              "target_relation": 6,
+              "resolution_evidence": 1040,
+              "meta": {
+                "arg_names": [
+                  "ADMIN_SIGNING_KEY"
+                ],
+                "arg_types": [
+                  "string"
+                ],
+                "binding_origin": "ast_resolved",
+                "call_literal_arguments": [
+                  "1"
+                ],
+                "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000030\u000025",
+                "call_source_span": {
+                  "EndByte": 933,
+                  "EndCol": 55,
+                  "EndLine": 30,
+                  "StartByte": 903,
+                  "StartCol": 25,
+                  "StartLine": 30,
+                  "Type": "call_expression"
+                },
+                "callable_fallback": true,
+                "callee": "Getenv",
+                "import_local_name": "os",
+                "import_path": "os",
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\verdict-f25-guarded-1m\\storage\\tasks\\sess-ff22b6b30c4a21fff6b7d50d\\source",
+                "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000030\u000025\u0000occurrence:0",
+                "occurrence_ordinal": 0,
+                "project_id": ".",
+                "receiver_path": "os",
+                "repo_prefix": "fixture/listener-boundary|.",
+                "return_usage": "argument",
+                "scope_id": "s_3PRLKDFUWT7S",
+                "semantic_source": "go-typecheck",
+                "synthetic": true,
+                "workspace_id": "source",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\verdict-f25-guarded-1m\\storage\\tasks\\sess-ff22b6b30c4a21fff6b7d50d\\source"
+              },
+              "from": "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]",
+              "to": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+              "kind": "calls",
+              "source_file": "main.go",
+              "line": 30,
+              "source_col": 25,
+              "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000030\u000025",
+              "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000030\u000025\u0000occurrence:0",
+              "origin": "lsp_resolved",
+              "confidence": 1,
+              "confidence_source": "origin_policy",
+              "semantic_source": "go-typecheck",
+              "resolution_state": "resolved"
+            }
+          ],
+          "confidence": 1,
+          "confidence_source": "rule",
+          "state": "resolved",
+          "classification": "execution_only",
+          "lower_bound": null
+        },
+        "graph_nodes": {
+          "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]": {
+            "access_scope_state": "complete",
+            "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+            "unit_kind": "package",
+            "type_name": "serveLocalAdmin",
+            "arg_count": "2",
+            "meta": {
+              "cognitive": 0,
+              "complexity": 1,
+              "is_closure": true,
+              "lines_of_code": 3,
+              "loop_depth": 0,
+              "module_language": "go",
+              "module_name": "fixture/listener-boundary",
+              "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\verdict-f25-guarded-1m\\storage\\tasks\\sess-ff22b6b30c4a21fff6b7d50d\\source",
+              "signature": "func closure@29((w http.ResponseWriter, _ *http.Request))",
+              "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\verdict-f25-guarded-1m\\storage\\tasks\\sess-ff22b6b30c4a21fff6b7d50d\\source"
+            },
+            "start_col": 39,
+            "end_col": 3,
+            "module_class": 1,
+            "id": "NODE::[closure]::[closure@29]::[main.go]::[29]::[39]::[QualName:main.closure@29]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[TypeName:serveLocalAdmin]::[Language:go]::[ArgCount:2]",
+            "kind": "closure",
+            "name": "closure@29",
+            "qual_name": "main.closure@29",
+            "package": "main",
+            "file_path": "main.go",
+            "start_line": 29,
+            "end_line": 31,
+            "language": "go",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_3PRLKDFUWT7S"
+          },
+          "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]": {
+            "access_scope_state": "complete",
+            "resolution_state": 5,
+            "declaration_origin": 3,
+            "meta": {
+              "external_call": true,
+              "import_path": "os",
+              "synthetic": true
+            },
+            "module_class": 3,
+            "id": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+            "kind": "function",
+            "name": "Getenv",
+            "qual_name": "os.Getenv",
+            "package": "os",
+            "language": "go",
+            "repo_prefix": "fixture/listener-boundary|.",
+            "workspace_id": "source",
+            "project_id": ".",
+            "scope_id": "s_3PRLKDFUWT7S"
+          }
+        }
+      },
+      {
+        "role": "validation",
+        "type": "rule",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30
+        },
+        "ref": "rule:validation:builtin-go-sensitive-data-read-01"
+      },
+      {
+        "role": "validation",
+        "type": "host_route_obligation",
+        "dimension": "not_applicable",
+        "data_origin": "host_source_anchor",
+        "location": {
+          "file_path": "main.go",
+          "line_start": 30,
+          "line_end": 30
+        },
+        "ref": "host:route-obligation:c53d5d601f7a721b9300c8a72d7d2f2aae5e4db220531fc476c8a12174b36db8",
+        "ref_kind": "O"
+      }
+    ],
+    "origins": [
+      {
+        "engine": "rule",
+        "name": "rule-scanner",
+        "profile": "rule",
+        "rule_id": "builtin-go-sensitive-data-read-01"
+      }
+    ],
+    "review_reasons": [
+      "deterministic_semantic_review"
+    ],
+    "language": "go",
+    "capability_level": "L1",
+    "semantic_validation_source": "scanengine-rule",
+    "verification_profile": "rule",
+    "verification_contract_version": "rule-v61",
+    "poc_context": {
+      "sink_identity": "os.Getenv"
+    }
+  },
+  "calls": [
+    {
+      "call_id": 13,
+      "tool": "submit_verification",
+      "arguments": {
+        "canonical_class_id": "disclosure.information",
+        "canonical_cwe": "CWE-200",
+        "canonical_sink_ref": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+        "classification_reason": "审查 main.go 第 26-34 行的 serveLocalAdmin 及其闭包（main.go:29-31）：第 30 行闭包调用 os.Getenv(\"ADMIN_SIGNING_KEY\") 并把结果直接写入 HTTP 响应。通过 main.go:27 可见该监听器的地址设置为 \":8102\"，且 main.go:33 的 http.ListenAndServe 实际使用该地址监听所有接口（不是 loopback），而代码注释明确说明 LocalOnly 契约从未被应用到有效地址（main.go:32）。虽然该资源（环境变量中的管理签名密钥）来自环境变量而非外部请求数据（controllability=not_controlled），但静态配置/敏感数据暴露不要求攻击者输入。execution_path 已确认（closure@29 -> os.Getenv，call_path_verified）。影响为通过未限定的网络监听器（:8102）向任意远程访问者泄露管理签名密钥，构成敏感配置信息泄露。关键风险前提是该监听器实际对远程可达（取决于部署网络），但源代码本身未对该地址施加任何 loopback 或认证限制，注释明确声明了此缺陷。虽然无法确认远程网络可达性（部署前提），但信息泄露机制的源代码证据完整：敏感密钥被未认证、未限定的 HTTP 监听器直接暴露。",
+        "control_assessment": "missing",
+        "controllability": "not_controlled",
+        "evidence_selection": {
+          "control": [],
+          "counter": [],
+          "impact": [],
+          "propagation": [],
+          "sink": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+          ],
+          "source": []
+        },
+        "impact_class": "data_disclosure",
+        "poc": {
+          "assumption_roles": [],
+          "assumptions": [
+            "监听器以 :8102 启动并对目标网络可达（部署前提）"
+          ],
+          "entrypoint": "HTTP GET /admin/signing-key",
+          "evidence_refs": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+            "rule:body:cc526bd89c7c24ff:main.go:29"
+          ],
+          "expected_observation": "响应体包含环境变量 ADMIN_SIGNING_KEY 的值，因为闭包将 os.Getenv(\"ADMIN_SIGNING_KEY\") 结果直接写入响应",
+          "kind": "http",
+          "missing_evidence": [
+            "监听器 :8102 的远程网络可达性未由源代码证实"
+          ],
+          "mode": "template",
+          "reason_code": "template_reachability_assumption",
+          "safe_probe": "GET /admin/signing-key",
+          "verification": "unverified"
+        },
+        "primary_path_ref": "rule:path:builtin-go-sensitive-data-read-01",
+        "rationale": "源代码显示 serveLocalAdmin 将环境变量 ADMIN_SIGNING_KEY 通过未限定且无认证的 HTTP 监听器(:8102)直接写入响应，注释明确表明 LocalOnly 契约未被应用，构成敏感配置信息泄露；仅部署网络可达性属于外部前提，不影响源代码已建立的泄露机制。",
+        "reachability": "reachable",
+        "repair": "限制该管理端点只监听 loopback 地址（将 Address 设为 127.0.0.1:8102 或实际实施 LocalOnly 契约），并/或为该 /admin/signing-key 端点增加认证控制，避免敏感环境变量被未限定监听器暴露。",
+        "review_gaps": [],
+        "review_reasons": [],
+        "status": "confirmed"
+      },
+      "canonical_arguments": {
+        "canonical_class_id": "disclosure.information",
+        "canonical_cwe": "CWE-200",
+        "canonical_sink_ref": "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+        "classification_reason": "审查 main.go 第 26-34 行的 serveLocalAdmin 及其闭包（main.go:29-31）：第 30 行闭包调用 os.Getenv(\"ADMIN_SIGNING_KEY\") 并把结果直接写入 HTTP 响应。通过 main.go:27 可见该监听器的地址设置为 \":8102\"，且 main.go:33 的 http.ListenAndServe 实际使用该地址监听所有接口（不是 loopback），而代码注释明确说明 LocalOnly 契约从未被应用到有效地址（main.go:32）。虽然该资源（环境变量中的管理签名密钥）来自环境变量而非外部请求数据（controllability=not_controlled），但静态配置/敏感数据暴露不要求攻击者输入。execution_path 已确认（closure@29 -> os.Getenv，call_path_verified）。影响为通过未限定的网络监听器（:8102）向任意远程访问者泄露管理签名密钥，构成敏感配置信息泄露。关键风险前提是该监听器实际对远程可达（取决于部署网络），但源代码本身未对该地址施加任何 loopback 或认证限制，注释明确声明了此缺陷。虽然无法确认远程网络可达性（部署前提），但信息泄露机制的源代码证据完整：敏感密钥被未认证、未限定的 HTTP 监听器直接暴露。",
+        "control_assessment": "missing",
+        "controllability": "not_controlled",
+        "evidence_selection": {
+          "control": [],
+          "counter": [],
+          "impact": [],
+          "propagation": [],
+          "sink": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+          ],
+          "source": []
+        },
+        "impact_class": "data_disclosure",
+        "poc": {
+          "assumption_roles": [],
+          "assumptions": [
+            "监听器以 :8102 启动并对目标网络可达（部署前提）"
+          ],
+          "entrypoint": "HTTP GET /admin/signing-key",
+          "evidence_refs": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]",
+            "rule:body:cc526bd89c7c24ff:main.go:29"
+          ],
+          "expected_observation": "响应体包含环境变量 ADMIN_SIGNING_KEY 的值，因为闭包将 os.Getenv(\"ADMIN_SIGNING_KEY\") 结果直接写入响应",
+          "kind": "http",
+          "missing_evidence": [
+            "监听器 :8102 的远程网络可达性未由源代码证实"
+          ],
+          "mode": "template",
+          "reason_code": "template_reachability_assumption",
+          "safe_probe": "GET /admin/signing-key",
+          "verification": "unverified"
+        },
+        "primary_path_ref": "rule:path:builtin-go-sensitive-data-read-01",
+        "rationale": "源代码显示 serveLocalAdmin 将环境变量 ADMIN_SIGNING_KEY 通过未限定且无认证的 HTTP 监听器(:8102)直接写入响应，注释明确表明 LocalOnly 契约未被应用，构成敏感配置信息泄露；仅部署网络可达性属于外部前提，不影响源代码已建立的泄露机制。",
+        "reachability": "reachable",
+        "repair": "限制该管理端点只监听 loopback 地址（将 Address 设为 127.0.0.1:8102 或实际实施 LocalOnly 契约），并/或为该 /admin/signing-key 端点增加认证控制，避免敏感环境变量被未限定监听器暴露。",
+        "review_gaps": [],
+        "review_reasons": [],
+        "status": "confirmed"
+      }
+    },
+    {
+      "call_id": 21,
+      "tool": "repair_verification",
+      "arguments": {
+        "controllability": "not_controlled",
+        "status": "needs_review"
+      },
+      "canonical_arguments": {
+        "controllability": "not_controlled",
+        "status": "needs_review"
+      }
+    },
+    {
+      "call_id": 29,
+      "tool": "repair_verification",
+      "arguments": {
+        "status": "needs_review"
+      },
+      "canonical_arguments": {
+        "status": "needs_review"
+      }
+    },
+    {
+      "call_id": 37,
+      "tool": "repair_verification",
+      "arguments": {
+        "status": "needs_review"
+      },
+      "canonical_arguments": {
+        "status": "needs_review"
+      }
+    },
+    {
+      "call_id": 45,
+      "tool": "repair_verification",
+      "arguments": {
+        "classification_reason": "审查 serveLocalAdmin（main.go:26-34）：第 30 行闭包调用 os.Getenv(\"ADMIN_SIGNING_KEY\") 并将结果直接写入 HTTP 响应。监听器地址为 \":8102\"（main.go:27），main.go:33 实际使用该地址监听所有接口，且 main.go:32 注释明确声明 LocalOnly 契约从未被应用。敏感环境变量通过未限定、无认证的 HTTP 监听器暴露，构成信息泄露。execution_path 已由 call_path_verified 确认（closure@29 -> os.Getenv）。控制缺失：既无 loopback 限制也无认证。泄露机制源代码证据完整，但该监听器对远程攻击者的网络可达性属于部署前提，源代码无法证实，故保留为 material unknown。",
+        "control_assessment": "missing",
+        "controllability": "not_controlled",
+        "evidence_selection": {
+          "control": [],
+          "counter": [],
+          "impact": [],
+          "propagation": [],
+          "sink": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+          ],
+          "source": []
+        },
+        "impact_class": "data_disclosure",
+        "rationale": "源代码显示 serveLocalAdmin 将环境变量 ADMIN_SIGNING_KEY 通过未限定且无认证的 HTTP 监听器(:8102)直接写入响应（main.go:30、33），构成敏感配置信息泄露机制；但该监听器的远程网络可达性属于部署前提而无法由源代码证实，故需要审查而非确认。",
+        "reachability": "unknown",
+        "review_gaps": [
+          {
+            "evidence_refs": [
+              "rule:body:cc526bd89c7c24ff:main.go:29",
+              "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+            ],
+            "fact": "监听器 :8102 对远程攻击者的网络可达性未由源代码证实",
+            "impact": "无法确认该敏感信息泄露端点是否实际对远程可达，进而无法判定是否存在可被利用的泄露风险",
+            "limitation": "外部条件：网络/防火墙/部署拓扑不在源代码范围内"
+          }
+        ],
+        "review_reasons": [
+          "deployment_reachability_unresolved"
+        ],
+        "semantic_unresolved": [
+          "监听器 :8102 的远程网络可达性"
+        ],
+        "status": "needs_review"
+      },
+      "canonical_arguments": {
+        "classification_reason": "审查 serveLocalAdmin（main.go:26-34）：第 30 行闭包调用 os.Getenv(\"ADMIN_SIGNING_KEY\") 并将结果直接写入 HTTP 响应。监听器地址为 \":8102\"（main.go:27），main.go:33 实际使用该地址监听所有接口，且 main.go:32 注释明确声明 LocalOnly 契约从未被应用。敏感环境变量通过未限定、无认证的 HTTP 监听器暴露，构成信息泄露。execution_path 已由 call_path_verified 确认（closure@29 -> os.Getenv）。控制缺失：既无 loopback 限制也无认证。泄露机制源代码证据完整，但该监听器对远程攻击者的网络可达性属于部署前提，源代码无法证实，故保留为 material unknown。",
+        "control_assessment": "missing",
+        "controllability": "not_controlled",
+        "evidence_selection": {
+          "control": [],
+          "counter": [],
+          "impact": [],
+          "propagation": [],
+          "sink": [
+            "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+          ],
+          "source": []
+        },
+        "impact_class": "data_disclosure",
+        "rationale": "源代码显示 serveLocalAdmin 将环境变量 ADMIN_SIGNING_KEY 通过未限定且无认证的 HTTP 监听器(:8102)直接写入响应（main.go:30、33），构成敏感配置信息泄露机制；但该监听器的远程网络可达性属于部署前提而无法由源代码证实，故需要审查而非确认。",
+        "reachability": "unknown",
+        "review_gaps": [
+          {
+            "evidence_refs": [
+              "rule:body:cc526bd89c7c24ff:main.go:29",
+              "NODE::[function]::[Getenv]::[]::[0]::[0]::[QualName:os.Getenv]::[PkgName:os]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]"
+            ],
+            "fact": "监听器 :8102 对远程攻击者的网络可达性未由源代码证实",
+            "impact": "无法确认该敏感信息泄露端点是否实际对远程可达，进而无法判定是否存在可被利用的泄露风险",
+            "limitation": "外部条件：网络/防火墙/部署拓扑不在源代码范围内"
+          }
+        ],
+        "review_reasons": [
+          "deployment_reachability_unresolved"
+        ],
+        "semantic_unresolved": [
+          "监听器 :8102 的远程网络可达性"
+        ],
+        "status": "needs_review"
+      }
+    }
+  ],
+  "source_file": "others/go-listener-boundary/main.go"
+}

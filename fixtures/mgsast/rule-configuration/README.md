@@ -51,3 +51,33 @@
 `verdict_host_replay.json` 由 modelidentity 的生产 responseRestorer 从14份原始响应及各臂引用表生成，保存响应摘要；仅保存两份公共输入，避免逐次复制上下文。测试重新生成并对照派生结果，不能手改派生参数使错误样本通过。原始响应文件不变。
 
 修复前首次 Host 接受10/14；复用源码投影片段计算、补齐实际展示片段的权限登记后为11/14。剩余三份缺确认分类，其中一份还将 Host 正文 ref 复制为内联观察，必须继续拒绝。回归另用明确标注的人工补丁验证修正字段和合法恢复，不把这些补丁当成原始模型输出。14份语义标签正确、14份结构合法、11份首次 Host 接受是三个独立口径，不能混为14次完整真实验收通过。
+
+## 敏感来源与可控性门禁
+
+`sensitive_origin_f25.json` 保存 `sess-ff22b6b30c4a21fff6b7d50d` 的原始敏感读取候选 `AF-0cb928f77e27d76c`，来源为扫描冻结 verification_sources，以及调用13、21、29、37、45的原始与按当时引用表还原的参数。原始操作是 call/Getenv，源码位于 `others/go-listener-boundary/main.go`；响应输出是影响证据，不替换原始匹配操作。没有复制配置或认证头。
+
+首份调用同时缺少合格 source、没有分类复现前提，并触及原 source-dependent=controlled 的错误前提。回归保留原始拒绝，并明确用测试补丁增加已展示来源、输出观察及条件角色；不能将补丁后的成功当作历史模型自行恢复。三份状态修改仍因缺少新理由而拒绝，最后的 needs_review 保留原貌。该 fixture 用于原生提交、有限修正、保存重开及报告一致性验证，不承诺模型语义稳定。
+
+## 公开监听器判定差异的离线核查
+
+`public_listener_v62.json` 保存 `sess-745def68aa1e51697506fbfc` 的两个公开监听器首次完整物理请求、原始字节 SHA-256、各自阶段的持久短引用表以及观察到的判定理由。仅从 `http_request_completed` 提取 body；不保存 URL、认证头或 Provider 配置。两个历史标签分别为 rejected / needs_review，属于观察值，不是认可两种结论都正确。
+
+两份请求的五个完整函数、其余实际展示的源码窗口、source_coverage、系统说明和工具 Schema 一致。实际路径分别为 `main -> calls -> servePublic -> calls -> ListenAndServe` 与 `main -> spawns -> servePublic -> calls -> ListenAndServe`；两者的末端监听出现位置相同，但关系种类、首边元数据、FlowIdentity、证据目录和补充上下文不同，不能把整个输入声称为等价或按同一行号合并。置信度分别为1.0/0.9，最大输出分别为10975/11069；尚未证明这些差异与语义分歧的因果关系。
+
+两项均首次终态提交成功，没有修正；原始理由直接存在公开意图是否需要额外权威契约的分歧，不是协议耗尽或报告投影丢失。`TestPublicListenerWireControls` 复用生产身份逆变换与投影，分别为每个候选构建原输入、别名、记录倒序三臂，核对每臂的完整事实和原有消息/工具契约。该离线测试不调用模型、不执行 Host 全部判定门禁，不能证明模型对表示变化稳定或宣称语义验收完成。
+
+## 公开监听器12次首次响应对照
+
+`public_wire_results_v62.json` 保存两个v62公开监听器候选在原输入、生产短引用别名、记录倒序三臂各两次的12份原始HTTP响应、SHA-256、同臂请求摘要、引用表及子收据。累计185121 Token，关联原100万授权累计599244，剩400756、预留0。不保存认证头、地址或Provider配置，不修改原模型参数或响应。
+
+12份首次输出均为rejected且原生JSON Schema合法；生产拒绝声明检查仅7份通过。第4、5、11、12份缺少配置拒绝对象，第9份拒绝类型与控制声明矛盾。第6份文字理由否认存在肯定性反证却仍拒绝，结构合法不能替代语义判断。回归保留这些错误，不补写模型理由或反证。
+
+原始请求字段描述要求配置rejected有rejection，但工具总说明仍说无需重复拒绝字段，记录为确定的投影说明冲突；尚不能据此解释全部历史状态波动。本实验不执行Host工具、完整权限、保存或报告链，也不证明模型普遍稳定，不计完整Scan+Verify通过。两个calls/spawns路径独立保留。
+
+## 公开监听器完整Host链路离线回放
+
+`public_first_candidates_v62.json` 从原v62 Session的扫描冻结verification_sources导出两条Candidate，保留来源集合摘要、源码身份及三个原始文件，不使用最终报告回填证据。`public_first_contexts_v62.json` 由生产Rule Profile.BuildContext在原只读CodeIndex上重建；可选TestRebuildPublicListenerFirstContexts通过原图再次核对，普通离线回归不需要本地Session数据库。
+
+`public_host_replay_v62.json` 通过生产modelidentity逆投影由12份原始响应及各臂引用表生成，保留原响应摘要。TestPublicListenerHostReplayExport重新生成并逐字段比较；禁止手改派生参数让原始错误通过。首次Submitter的模型输入与原物理请求还原后逐字段一致。
+
+完整Host首次接受7/12，其他5份继续拒绝；测试另用明确标注的人工评估对象验证合法修正，不算模型真实恢复。12条合法路径覆盖StageStore保存关闭重开、Service恢复及最终门禁、Journal重开与RuleScan报告。模型评估在报告中保持model_proposed，未被提升为Host已证明的反证。第6份文字推理的矛盾仍保留，离线接受不表示其语义通过，也不表示说明修复后模型已实时复测。

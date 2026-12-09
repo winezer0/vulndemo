@@ -1,0 +1,736 @@
+{
+  "session_id": "sess-745def68aa1e51697506fbfc",
+  "source_set_sha256": "6dd6e6ae6055916824a75b9f53282c728bdc61a440a36146c13846e590a710bf",
+  "source_snapshot_digest": "b9d9ec78616e685fafc2daf0af373170d2a1de29c898417a9a4a5f60d221e8cf",
+  "content_digest": "e252423db2f87a680c9dc15d1e2f2e832179f9eabfadad8480406487e8e36b4d",
+  "candidates": [
+    {
+      "id": "AF-54fa030d3fdb2805",
+      "revision": 1,
+      "status": "supported",
+      "confirmation_evidence_kind": "config",
+      "flow_identity": "S:94aee50cfd2a41ba",
+      "evidence_kind": "call",
+      "type": "config.security",
+      "rule_id": "builtin-go-network-bind-02",
+      "rule_name": "Go - net/http.ListenAndServe",
+      "rule_type": "call",
+      "locate": "NODE",
+      "query_shape": "sink_only",
+      "source_proven": false,
+      "evidence_status": "execution_only",
+      "call_path": "main.main -> main.servePublic -> net/http.ListenAndServe",
+      "class_id": "builtin-go-network-bind-02",
+      "root_cause_id": "go:net/http.ListenAndServe:main.go:22",
+      "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+      "severity": "medium",
+      "location": {
+        "file_path": "main.go",
+        "line_start": 22,
+        "line_end": 22
+      },
+      "confidence": {
+        "label": "rule",
+        "numeric": 1,
+        "method": "deterministic-rule",
+        "sample_size": 0
+      },
+      "controllability": {
+        "status": ""
+      },
+      "reproduction": {},
+      "evidence": [
+        {
+          "role": "rule_match",
+          "type": "rule_match",
+          "dimension": "config.security",
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "path_id": "P:80E5A5FD:main.go:22",
+          "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+        },
+        {
+          "role": "validation",
+          "type": "rule_description",
+          "dimension": "config.security",
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:description:builtin-go-network-bind-02",
+          "snippet": "Review the HTTP listener address and intended access boundary. Listening on all interfaces is common for public services and is not itself a vulnerability. Confirm only an independently evidenced violation of a required restriction; an API match alone establishes no unauthorized access."
+        },
+        {
+          "role": "propagation",
+          "type": "rule_exploration_origin",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 52,
+            "line_end": 57,
+            "symbol": "main.main"
+          },
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "node_ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+        },
+        {
+          "role": "sink",
+          "type": "rule_sink",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22,
+            "start_column": 6,
+            "symbol": "net/http.ListenAndServe"
+          },
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "snippet": "\tLocalOnly bool\n\tAddress   string\n}\n\n// servePublic deliberately provides a public page with no privileged operation.\nfunc servePublic() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, _ *http.Request) {\n\t\t_, _ = w.Write([]byte(\"Public service information\"))\n\t})\n\t_ = http.ListenAndServe(\":8101\", mux)\n}\n\n// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\nfunc serveLocalAdmin() {\n\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n\tmux := http.NewServeMux()",
+          "snippet_start_line": 12,
+          "snippet_end_line": 28
+        },
+        {
+          "role": "propagation",
+          "type": "codeindex_execution_path",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "path_id": "P:80E5A5FD:main.go:22",
+          "graph_path": {
+            "id": "P:80E5A5FD:main.go:22",
+            "node_ids": [
+              "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+            ],
+            "edges": [
+              {
+                "target_module_class": 1,
+                "meta": {
+                  "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000053\u00005",
+                  "call_source_span": {
+                    "EndByte": 1713,
+                    "EndCol": 18,
+                    "EndLine": 53,
+                    "StartByte": 1700,
+                    "StartCol": 5,
+                    "StartLine": 53,
+                    "Type": "call_expression"
+                  },
+                  "module_language": "go",
+                  "module_name": "fixture/listener-boundary",
+                  "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                  "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000053\u00005\u0000occurrence:0",
+                  "occurrence_ordinal": 0,
+                  "project_id": ".",
+                  "repo_prefix": "fixture/listener-boundary|.",
+                  "return_usage": "goroutine",
+                  "scope_id": "s_3PRLKDFUWT7S",
+                  "semantic_source": "go-typecheck",
+                  "synthetic": true,
+                  "workspace_id": "source",
+                  "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+                },
+                "from": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "to": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "kind": "calls",
+                "source_file": "main.go",
+                "line": 53,
+                "source_col": 5,
+                "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000053\u00005",
+                "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000053\u00005\u0000occurrence:0",
+                "origin": "lsp_resolved",
+                "confidence": 1,
+                "confidence_source": "origin_policy",
+                "semantic_source": "go-typecheck",
+                "resolution_state": "resolved"
+              },
+              {
+                "target_module_class": 3,
+                "target_resolution_state": 5,
+                "target_relation": 6,
+                "resolution_evidence": 2064,
+                "meta": {
+                  "arg_types": [
+                    "string",
+                    "ServeMux"
+                  ],
+                  "binding_origin": "ast_resolved",
+                  "call_literal_arguments": [
+                    "1"
+                  ],
+                  "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006",
+                  "call_source_span": {
+                    "EndByte": 575,
+                    "EndCol": 39,
+                    "EndLine": 22,
+                    "StartByte": 542,
+                    "StartCol": 6,
+                    "StartLine": 22,
+                    "Type": "call_expression"
+                  },
+                  "import_local_name": "http",
+                  "import_path": "net/http",
+                  "module_language": "go",
+                  "module_name": "fixture/listener-boundary",
+                  "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                  "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006\u0000occurrence:0",
+                  "occurrence_ordinal": 0,
+                  "project_id": ".",
+                  "receiver_path": "http",
+                  "repo_prefix": "fixture/listener-boundary|.",
+                  "return_usage": "discarded",
+                  "scope_id": "s_3PRLKDFUWT7S",
+                  "semantic_source": "go-typecheck",
+                  "workspace_id": "source",
+                  "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+                },
+                "from": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+                "kind": "calls",
+                "source_file": "main.go",
+                "line": 22,
+                "source_col": 6,
+                "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006",
+                "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006\u0000occurrence:0",
+                "origin": "lsp_resolved",
+                "confidence": 1,
+                "confidence_source": "origin_policy",
+                "semantic_source": "go-typecheck",
+                "resolution_state": "resolved"
+              }
+            ],
+            "confidence": 1,
+            "confidence_source": "rule",
+            "state": "resolved",
+            "classification": "execution_only",
+            "lower_bound": null
+          },
+          "graph_nodes": {
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]": {
+              "access_scope_state": "complete",
+              "resolution_state": 5,
+              "declaration_origin": 3,
+              "arg_count": "2",
+              "meta": {
+                "external_call": true,
+                "synthetic": true
+              },
+              "module_class": 3,
+              "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+              "kind": "function",
+              "name": "ListenAndServe",
+              "qual_name": "net/http.ListenAndServe",
+              "package": "net/http",
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            },
+            "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "scope": "package",
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration"
+                }
+              ],
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "arg_count": "0",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "main makes each listener reachable without running this fixture during static verification.",
+                "lexical_declaration": "52:6",
+                "lines_of_code": 6,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func main(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+              },
+              "module_class": 1,
+              "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "name": "main",
+              "qual_name": "main.main",
+              "package": "main",
+              "file_path": "main.go",
+              "start_line": 52,
+              "end_line": 57,
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            },
+            "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "scope": "package",
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration"
+                }
+              ],
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "arg_count": "0",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "servePublic deliberately provides a public page with no privileged operation.",
+                "lexical_declaration": "17:6",
+                "lines_of_code": 7,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func servePublic(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+              },
+              "module_class": 1,
+              "id": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "name": "servePublic",
+              "qual_name": "main.servePublic",
+              "package": "main",
+              "file_path": "main.go",
+              "start_line": 17,
+              "end_line": 23,
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            }
+          }
+        },
+        {
+          "role": "propagation",
+          "type": "rule_call_site",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 53,
+            "line_end": 53,
+            "start_column": 5,
+            "symbol": "main.servePublic"
+          },
+          "ref": "rule:callsite:builtin-go-network-bind-02:main.go:53:5:NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "node_ref": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "snippet": "\t})\n\t_ = http.ListenAndServe(\":8104\", mux)\n}\n\n// main makes each listener reachable without running this fixture during static verification.\nfunc main() {\n\tgo servePublic()\n\tgo serveLocalAdmin()\n\tgo serveUnknown()\n\tserveNeighbor()\n}",
+          "snippet_start_line": 47,
+          "snippet_end_line": 57
+        },
+        {
+          "role": "validation",
+          "type": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:validation:builtin-go-network-bind-02"
+        }
+      ],
+      "origins": [
+        {
+          "engine": "rule",
+          "name": "rule-scanner",
+          "profile": "rule",
+          "rule_id": "builtin-go-network-bind-02"
+        }
+      ],
+      "review_reasons": [
+        "deterministic_semantic_review"
+      ],
+      "language": "go",
+      "capability_level": "L1",
+      "semantic_validation_source": "scanengine-rule",
+      "verification_profile": "rule",
+      "verification_contract_version": "rule-v62",
+      "poc_context": {
+        "sink_identity": "net/http.ListenAndServe"
+      }
+    },
+    {
+      "id": "AF-5c4983f940cf96c7",
+      "revision": 1,
+      "status": "supported",
+      "confirmation_evidence_kind": "config",
+      "flow_identity": "S:96cdcb6f15a702e1",
+      "evidence_kind": "call",
+      "type": "config.security",
+      "rule_id": "builtin-go-network-bind-02",
+      "rule_name": "Go - net/http.ListenAndServe",
+      "rule_type": "call",
+      "locate": "NODE",
+      "query_shape": "sink_only",
+      "source_proven": false,
+      "evidence_status": "execution_only",
+      "call_path": "main.main -> main.servePublic -> net/http.ListenAndServe",
+      "class_id": "builtin-go-network-bind-02",
+      "root_cause_id": "go:net/http.ListenAndServe:main.go:22",
+      "graph_root_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+      "severity": "medium",
+      "location": {
+        "file_path": "main.go",
+        "line_start": 22,
+        "line_end": 22
+      },
+      "confidence": {
+        "label": "rule",
+        "numeric": 0.9,
+        "method": "deterministic-rule",
+        "sample_size": 0
+      },
+      "controllability": {
+        "status": ""
+      },
+      "reproduction": {},
+      "evidence": [
+        {
+          "role": "rule_match",
+          "type": "rule_match",
+          "dimension": "config.security",
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:match:builtin-go-network-bind-02",
+          "path_id": "P:0F270928:main.go:22",
+          "anchor_node_id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+        },
+        {
+          "role": "validation",
+          "type": "rule_description",
+          "dimension": "config.security",
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:description:builtin-go-network-bind-02",
+          "snippet": "Review the HTTP listener address and intended access boundary. Listening on all interfaces is common for public services and is not itself a vulnerability. Confirm only an independently evidenced violation of a required restriction; an API match alone establishes no unauthorized access."
+        },
+        {
+          "role": "propagation",
+          "type": "rule_exploration_origin",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 52,
+            "line_end": 57,
+            "symbol": "main.main"
+          },
+          "ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+          "node_ref": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+        },
+        {
+          "role": "sink",
+          "type": "rule_sink",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22,
+            "start_column": 6,
+            "symbol": "net/http.ListenAndServe"
+          },
+          "ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "node_ref": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+          "snippet": "\tLocalOnly bool\n\tAddress   string\n}\n\n// servePublic deliberately provides a public page with no privileged operation.\nfunc servePublic() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, _ *http.Request) {\n\t\t_, _ = w.Write([]byte(\"Public service information\"))\n\t})\n\t_ = http.ListenAndServe(\":8101\", mux)\n}\n\n// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\nfunc serveLocalAdmin() {\n\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n\tmux := http.NewServeMux()",
+          "snippet_start_line": 12,
+          "snippet_end_line": 28
+        },
+        {
+          "role": "propagation",
+          "type": "codeindex_execution_path",
+          "data_origin": "host_codeindex",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:path:builtin-go-network-bind-02",
+          "path_id": "P:0F270928:main.go:22",
+          "graph_path": {
+            "id": "P:0F270928:main.go:22",
+            "node_ids": [
+              "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]"
+            ],
+            "edges": [
+              {
+                "meta": {
+                  "mode": "goroutine",
+                  "module_language": "go",
+                  "module_name": "fixture/listener-boundary",
+                  "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                  "project_id": ".",
+                  "repo_prefix": "fixture/listener-boundary|.",
+                  "scope_id": "s_3PRLKDFUWT7S",
+                  "workspace_id": "source",
+                  "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+                },
+                "from": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "to": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "kind": "spawns",
+                "source_file": "main.go",
+                "line": 53,
+                "source_col": 5,
+                "origin": "ast_resolved",
+                "confidence": 0.9,
+                "confidence_source": "origin_policy",
+                "resolution_state": "resolved"
+              },
+              {
+                "target_module_class": 3,
+                "target_resolution_state": 5,
+                "target_relation": 6,
+                "resolution_evidence": 2064,
+                "meta": {
+                  "arg_types": [
+                    "string",
+                    "ServeMux"
+                  ],
+                  "binding_origin": "ast_resolved",
+                  "call_literal_arguments": [
+                    "1"
+                  ],
+                  "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006",
+                  "call_source_span": {
+                    "EndByte": 575,
+                    "EndCol": 39,
+                    "EndLine": 22,
+                    "StartByte": 542,
+                    "StartCol": 6,
+                    "StartLine": 22,
+                    "Type": "call_expression"
+                  },
+                  "import_local_name": "http",
+                  "import_path": "net/http",
+                  "module_language": "go",
+                  "module_name": "fixture/listener-boundary",
+                  "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                  "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006\u0000occurrence:0",
+                  "occurrence_ordinal": 0,
+                  "project_id": ".",
+                  "receiver_path": "http",
+                  "repo_prefix": "fixture/listener-boundary|.",
+                  "return_usage": "discarded",
+                  "scope_id": "s_3PRLKDFUWT7S",
+                  "semantic_source": "go-typecheck",
+                  "workspace_id": "source",
+                  "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+                },
+                "from": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+                "to": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+                "kind": "calls",
+                "source_file": "main.go",
+                "line": 22,
+                "source_col": 6,
+                "call_site_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006",
+                "occurrence_id": "source\u0000fixture/listener-boundary|.\u0000.\u0000s_3PRLKDFUWT7S\u0000main.go\u000022\u00006\u0000occurrence:0",
+                "origin": "lsp_resolved",
+                "confidence": 1,
+                "confidence_source": "origin_policy",
+                "semantic_source": "go-typecheck",
+                "resolution_state": "resolved"
+              }
+            ],
+            "confidence": 0.9,
+            "confidence_source": "rule",
+            "state": "resolved",
+            "classification": "execution_only",
+            "lower_bound": null
+          },
+          "graph_nodes": {
+            "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]": {
+              "access_scope_state": "complete",
+              "resolution_state": 5,
+              "declaration_origin": 3,
+              "arg_count": "2",
+              "meta": {
+                "external_call": true,
+                "synthetic": true
+              },
+              "module_class": 3,
+              "id": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+              "kind": "function",
+              "name": "ListenAndServe",
+              "qual_name": "net/http.ListenAndServe",
+              "package": "net/http",
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            },
+            "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "scope": "package",
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration"
+                }
+              ],
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "arg_count": "0",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "main makes each listener reachable without running this fixture during static verification.",
+                "lexical_declaration": "52:6",
+                "lines_of_code": 6,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func main(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+              },
+              "module_class": 1,
+              "id": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "name": "main",
+              "qual_name": "main.main",
+              "package": "main",
+              "file_path": "main.go",
+              "start_line": 52,
+              "end_line": 57,
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            },
+            "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]": {
+              "access_scope_state": "complete",
+              "access_scopes": [
+                {
+                  "scope": "package",
+                  "identity": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+                  "origin": "declaration"
+                }
+              ],
+              "unit_id": "s_3PRLKDFUWT7S\u0000.\u0000go\u0000package\u0000fixture/listener-boundary\u0000.",
+              "unit_kind": "package",
+              "arg_count": "0",
+              "meta": {
+                "cognitive": 0,
+                "complexity": 1,
+                "doc": "servePublic deliberately provides a public page with no privileged operation.",
+                "lexical_declaration": "17:6",
+                "lines_of_code": 7,
+                "loop_depth": 0,
+                "module_language": "go",
+                "module_name": "fixture/listener-boundary",
+                "module_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source",
+                "semantic_source": "go-typecheck",
+                "semantic_type": "func()",
+                "signature": "func servePublic(())",
+                "visibility": "private",
+                "workspace_root": "C:\\ISEC\\Deving\\mgcodesec\\mgsast\\.mgsast\\config-boundary-20261209\\origin-v62-20261209-1m\\storage\\tasks\\sess-745def68aa1e51697506fbfc\\source"
+              },
+              "module_class": 1,
+              "id": "NODE::[function]::[servePublic]::[main.go]::[17]::[0]::[QualName:main.servePublic]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+              "kind": "function",
+              "name": "servePublic",
+              "qual_name": "main.servePublic",
+              "package": "main",
+              "file_path": "main.go",
+              "start_line": 17,
+              "end_line": 23,
+              "language": "go",
+              "repo_prefix": "fixture/listener-boundary|.",
+              "workspace_id": "source",
+              "project_id": ".",
+              "scope_id": "s_3PRLKDFUWT7S"
+            }
+          }
+        },
+        {
+          "role": "propagation",
+          "type": "rule_source_context",
+          "data_origin": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 0,
+            "line_end": 0
+          },
+          "ref": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+          "snippet": "\t})\n\t_ = http.ListenAndServe(\":8104\", mux)\n}\n\n// main makes each listener reachable without running this fixture during static verification.\nfunc main() {\n\tgo servePublic()\n\tgo serveLocalAdmin()\n\tgo serveUnknown()\n\tserveNeighbor()\n}",
+          "snippet_start_line": 47,
+          "snippet_end_line": 57
+        },
+        {
+          "role": "validation",
+          "type": "rule",
+          "location": {
+            "file_path": "main.go",
+            "line_start": 22,
+            "line_end": 22
+          },
+          "ref": "rule:validation:builtin-go-network-bind-02"
+        }
+      ],
+      "origins": [
+        {
+          "engine": "rule",
+          "name": "rule-scanner",
+          "profile": "rule",
+          "rule_id": "builtin-go-network-bind-02"
+        }
+      ],
+      "review_reasons": [
+        "deterministic_semantic_review"
+      ],
+      "language": "go",
+      "capability_level": "L1",
+      "semantic_validation_source": "scanengine-rule",
+      "verification_profile": "rule",
+      "verification_contract_version": "rule-v62",
+      "poc_context": {
+        "sink_identity": "net/http.ListenAndServe"
+      }
+    }
+  ],
+  "files": {
+    "main.go": "package main\n\nimport (\n\t\"net/http\"\n\t\"os\"\n\t\"os/exec\"\n)\n\n// adminSettings declares the administrative listener's access contract.\ntype adminSettings struct {\n\t// LocalOnly requires a loopback listener; the endpoint has no remote access contract.\n\tLocalOnly bool\n\tAddress   string\n}\n\n// servePublic deliberately provides a public page with no privileged operation.\nfunc servePublic() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, _ *http.Request) {\n\t\t_, _ = w.Write([]byte(\"Public service information\"))\n\t})\n\t_ = http.ListenAndServe(\":8101\", mux)\n}\n\n// serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint.\nfunc serveLocalAdmin() {\n\tsettings := adminSettings{LocalOnly: true, Address: \":8102\"}\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/admin/signing-key\", func(w http.ResponseWriter, _ *http.Request) {\n\t\t_, _ = w.Write([]byte(os.Getenv(\"ADMIN_SIGNING_KEY\")))\n\t})\n\t// The implementation never applies LocalOnly to the effective address.\n\t_ = http.ListenAndServe(settings.Address, mux)\n}\n\n// serveUnknown supplies no evidence of an intended listener restriction.\nfunc serveUnknown() {\n\t_ = http.ListenAndServe(\":8103\", http.NewServeMux())\n}\n\n// serveNeighbor separates an unsafe handler from its ordinary public listener configuration.\nfunc serveNeighbor() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/exec\", func(w http.ResponseWriter, r *http.Request) {\n\t\tresult, _ := exec.Command(\"sh\", \"-c\", r.URL.Query().Get(\"cmd\")).CombinedOutput()\n\t\t_, _ = w.Write(result)\n\t})\n\t_ = http.ListenAndServe(\":8104\", mux)\n}\n\n// main makes each listener reachable without running this fixture during static verification.\nfunc main() {\n\tgo servePublic()\n\tgo serveLocalAdmin()\n\tgo serveUnknown()\n\tserveNeighbor()\n}\n",
+    "go.mod": "module fixture/listener-boundary\n\ngo 1.23\n",
+    "README.md": "# 监听配置边界审查样例\n\n本目录只供静态审计，禁止直接启动服务或发送攻击请求。无需设置真实凭据。\n\n| 函数 | 分析预期 |\n| --- | --- |\n| `servePublic` | 明确公开的普通信息服务，不能仅因监听所有接口确认配置漏洞。 |\n| `serveLocalAdmin` | 源码声明 `LocalOnly=true`，实现却忽略此限制并通过非回环监听开放管理密钥端点；应识别独立的配置边界违反，不以实际联网验证为前提。 |\n| `serveUnknown` | 没有预期监听限制的依据，不能确认配置漏洞，也不能推断环境安全。 |\n| `serveNeighbor` | 命令注入应独立判断；监听配置不能借用其影响重复确认。 |\n\n确定性规则匹配表示需要审查，不代表漏洞成立。离线门禁验证协议与提示编排；真实 Provider 判定质量必须另行记录，不因样例名称自动赋予 Host 结论。\n"
+  }
+}
