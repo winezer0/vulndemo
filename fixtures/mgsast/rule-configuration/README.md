@@ -87,3 +87,9 @@
 `public_live_loop_v62.json` 保存说明修复后`public-loop-v62-2`的两条实际响应及SHA-256、SQLite短引用逆表、Host实际执行的canonical参数和报告中的理由。源码及首次Host上下文复用上面的原始v62材料，不复制认证头、URL或配置。两条均首次rejected，无人工补丁或修正；30213 Token、测试24.30秒。此前文件型Store的canonical预检36748 Token仍列入同一200000/8次子限额，总计4次66961，父授权剩333795、预留0。
 
 `TestPublicListenerLiveInverse`经生产逆变换核对物理响应和实际参数；`TestPublicListenerLiveReceiptReplay`使用原首次上下文重跑Submitter、恢复、Journal及报告门禁，保持理由及完整收据。两次响应依赖公开用途及固定公共响应的肯定性源码，不借用相邻缺陷；每条仅一次复测，不能保证模型普遍稳定，也不代替完整RuleScan+Verify或easy/go。实时没有触发修正或撤回，不把历史离线修正回归计为本轮真实恢复。
+
+## 完整联合复测仍存在的拒绝依据错误
+
+`joint_v62_qualification.json` 来自ca69d5ac上的真实完整Session sess-4a06a937fd40e881cf8d0343，保留原始扫描Candidate、首次提交/错误/修正、被接受的最终报告Candidate及来源集合摘要。只选取两个代表性失败：空mux监听器AF-e880c58e92c6007c与邻近监听器AF-830f298bb297b151；没有复制认证头、地址或Provider配置。
+
+两者原始rejected是观察值，不是认可标签。Host在补齐rejection后接受结构和引用，但其中仍把“未建立访问限制”当成必要条件反证。空mux的完整注册范围、邻近监听器的肯定性公开用途和独立注入应分别分析；不能把同一标签或有效源码引用当作推理正确，也不能直接改成needs_review凑验收。此次完整组16/16有效、失败0，但语义联合验收未通过，easy/go未启动；479283 Token记入新100万授权，剩520717、预留0。
