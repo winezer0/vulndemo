@@ -1,0 +1,542 @@
+{
+  "scope": "first_physical_response_only_no_tool_execution_or_host_admission",
+  "receipt": {
+    "experiment_id": "verdict-wire-20261209T060339Z",
+    "token_ceiling": 300000,
+    "known_used_tokens": 216288,
+    "pending_or_unknown_reserved_tokens": 0,
+    "stop_reason": "insufficient conservative reservation for another physical request",
+    "trials": [
+      {
+        "round": 1,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "baseline",
+        "request_sha256": "c240e2bf0391fd6dfc30ce26d1da532b0bf535af0aa56829daffffa23dec2aae",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 12671,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1287,
+        "total_tokens": 15549,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 1,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "aliases",
+        "request_sha256": "db0271199f81e7e2f5f6d82e777e14366ef2cbac91260ba69a73e194f6bb99b7",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 11155,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1018,
+        "total_tokens": 15280,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 1,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "record_order",
+        "request_sha256": "74be590ea2759e289cdf7c4b79b81fe715e3b0e6359522c9267e1ac6c63e1d24",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 10726,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1022,
+        "total_tokens": 15284,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 1,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "baseline",
+        "request_sha256": "3d3e4ad8e792f4db7b0ae66007735e89ecea6d92e1e43e7e97b2bc8b3dc8bec5",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 12941,
+        "prompt_tokens": 14438,
+        "completion_tokens": 1217,
+        "total_tokens": 15655,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 1,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "aliases",
+        "request_sha256": "29db527da056bc99afb8d4af4bcade660a802f9376b3d566ee233da99639caff",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 13025,
+        "prompt_tokens": 14438,
+        "completion_tokens": 1193,
+        "total_tokens": 15631,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 1,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "record_order",
+        "request_sha256": "a1bebabf555c26cfe8aff3162402dbe375c32bb546ea97861dfccfaf7d25cbb7",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 10203,
+        "prompt_tokens": 14438,
+        "completion_tokens": 944,
+        "total_tokens": 15382,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "aliases",
+        "request_sha256": "29db527da056bc99afb8d4af4bcade660a802f9376b3d566ee233da99639caff",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 12367,
+        "prompt_tokens": 14438,
+        "completion_tokens": 1182,
+        "total_tokens": 15620,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "record_order",
+        "request_sha256": "a1bebabf555c26cfe8aff3162402dbe375c32bb546ea97861dfccfaf7d25cbb7",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 10625,
+        "prompt_tokens": 14438,
+        "completion_tokens": 997,
+        "total_tokens": 15435,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-a29a39bb480830ec",
+        "arm": "baseline",
+        "request_sha256": "3d3e4ad8e792f4db7b0ae66007735e89ecea6d92e1e43e7e97b2bc8b3dc8bec5",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "36f577330aa71c4d462f6eb2291676d58562b3ef9bddb54ea13b29060c803a59",
+        "http_status": 200,
+        "elapsed_ms": 8871,
+        "prompt_tokens": 14438,
+        "completion_tokens": 906,
+        "total_tokens": 15344,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "aliases",
+        "request_sha256": "db0271199f81e7e2f5f6d82e777e14366ef2cbac91260ba69a73e194f6bb99b7",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 10164,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1031,
+        "total_tokens": 15293,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "record_order",
+        "request_sha256": "74be590ea2759e289cdf7c4b79b81fe715e3b0e6359522c9267e1ac6c63e1d24",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 11446,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1205,
+        "total_tokens": 15467,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 2,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "baseline",
+        "request_sha256": "c240e2bf0391fd6dfc30ce26d1da532b0bf535af0aa56829daffffa23dec2aae",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 11174,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1065,
+        "total_tokens": 15327,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 3,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "record_order",
+        "request_sha256": "74be590ea2759e289cdf7c4b79b81fe715e3b0e6359522c9267e1ac6c63e1d24",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 14304,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1405,
+        "total_tokens": 15667,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      },
+      {
+        "round": 3,
+        "candidate_id": "AF-8262b8dfafb7e111",
+        "arm": "baseline",
+        "request_sha256": "c240e2bf0391fd6dfc30ce26d1da532b0bf535af0aa56829daffffa23dec2aae",
+        "tools_sha256": "8135346b55833945c55adc66145e237d8405779196ae2aee86dea7e75e8fbf3e",
+        "options_sha256": "5d92c15b614475f9465d68ddf93d701a762afb0158b0a4e569cae414d0c3bff5",
+        "http_status": 200,
+        "elapsed_ms": 12408,
+        "prompt_tokens": 14262,
+        "completion_tokens": 1092,
+        "total_tokens": 15354,
+        "usage_known": true,
+        "tool_names": [
+          "submit_verification"
+        ],
+        "proposed_statuses": [
+          "confirmed"
+        ],
+        "schema_errors": null
+      }
+    ]
+  },
+  "registries": [
+    {
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "source_session_id": "sess-ba6be0108d0bcde4d0763e68",
+      "source_exchange_id": "http-000000000006",
+      "arms": [
+        {
+          "name": "baseline",
+          "references": {
+            "E5-10": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "E5-11": "rule:callsite:builtin-go-network-bind-02:main.go:54:5:NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "E5-12": "rule:description:builtin-go-network-bind-02",
+            "E5-13": "rule:match:builtin-go-network-bind-02",
+            "E5-14": "rule:path:builtin-go-network-bind-02",
+            "E5-15": "rule:validation:builtin-go-network-bind-02",
+            "E5-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E5-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E5-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E5-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E5-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E5-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\\x00occurrence:0\":54:5",
+            "N5-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N5-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N5-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        },
+        {
+          "name": "aliases",
+          "references": {
+            "E101-10": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "E101-11": "rule:callsite:builtin-go-network-bind-02:main.go:54:5:NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "E101-12": "rule:description:builtin-go-network-bind-02",
+            "E101-13": "rule:match:builtin-go-network-bind-02",
+            "E101-14": "rule:path:builtin-go-network-bind-02",
+            "E101-15": "rule:validation:builtin-go-network-bind-02",
+            "E101-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E101-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E101-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E101-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E101-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E101-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\\x00occurrence:0\":54:5",
+            "N101-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N101-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N101-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        },
+        {
+          "name": "record_order",
+          "references": {
+            "E5-10": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "E5-11": "rule:callsite:builtin-go-network-bind-02:main.go:54:5:NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "E5-12": "rule:description:builtin-go-network-bind-02",
+            "E5-13": "rule:match:builtin-go-network-bind-02",
+            "E5-14": "rule:path:builtin-go-network-bind-02",
+            "E5-15": "rule:validation:builtin-go-network-bind-02",
+            "E5-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E5-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E5-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E5-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E5-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E5-9": "rule:call:\"NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0054\\x005\\x00occurrence:0\":54:5",
+            "N5-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N5-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N5-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "AF-a29a39bb480830ec",
+      "source_session_id": "sess-ba6be0108d0bcde4d0763e68",
+      "source_exchange_id": "http-000000000016",
+      "arms": [
+        {
+          "name": "baseline",
+          "references": {
+            "E13-10": "rule:description:builtin-go-network-bind-02",
+            "E13-11": "rule:match:builtin-go-network-bind-02",
+            "E13-12": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+            "E13-13": "rule:path:builtin-go-network-bind-02",
+            "E13-14": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+            "E13-15": "rule:validation:builtin-go-network-bind-02",
+            "E13-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E13-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E13-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E13-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E13-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E13-9": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "N13-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N13-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N13-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        },
+        {
+          "name": "aliases",
+          "references": {
+            "E101-10": "rule:description:builtin-go-network-bind-02",
+            "E101-11": "rule:match:builtin-go-network-bind-02",
+            "E101-12": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+            "E101-13": "rule:path:builtin-go-network-bind-02",
+            "E101-14": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+            "E101-15": "rule:validation:builtin-go-network-bind-02",
+            "E101-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E101-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E101-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E101-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E101-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E101-9": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "N101-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N101-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N101-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        },
+        {
+          "name": "record_order",
+          "references": {
+            "E13-10": "rule:description:builtin-go-network-bind-02",
+            "E13-11": "rule:match:builtin-go-network-bind-02",
+            "E13-12": "rule:operation:4ea9158d5d05069e:rule:body:79e944b1632ef0f1:main.go:52:53:5:53:18",
+            "E13-13": "rule:path:builtin-go-network-bind-02",
+            "E13-14": "rule:snippet:builtin-go-network-bind-02:main.go:47:57",
+            "E13-15": "rule:validation:builtin-go-network-bind-02",
+            "E13-4": "rule:body:4f91f84801cb10d7:main.go:42",
+            "E13-5": "rule:body:6843434cfe9c95b1:main.go:26",
+            "E13-6": "rule:body:79e944b1632ef0f1:main.go:52",
+            "E13-7": "rule:body:8431627b021b8b3b:main.go:17",
+            "E13-8": "rule:body:f165b91cc305fd1a:main.go:37",
+            "E13-9": "rule:call:\"NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]\":\"NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]\":\"calls\":\"main.go\":\"\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\":\"source\\x00fixture/listener-boundary|.\\x00.\\x00s_3PRLKDFUWT7S\\x00main.go\\x0033\\x006\\x00occurrence:0\":33:6",
+            "N13-1": "NODE::[function]::[ListenAndServe]::[]::[0]::[0]::[QualName:net/http.ListenAndServe]::[PkgName:net/http]::[SystemLayer:stdlib]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:2]",
+            "N13-2": "NODE::[function]::[main]::[main.go]::[52]::[0]::[QualName:main.main]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]",
+            "N13-3": "NODE::[function]::[serveLocalAdmin]::[main.go]::[26]::[0]::[QualName:main.serveLocalAdmin]::[PkgName:main]::[ScopeID:s_3PRLKDFUWT7S]::[Language:go]::[ArgCount:0]"
+          }
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "round": 1,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "baseline",
+      "body": "{\"id\":\"ecc2dbf1019047e9ab32ff59666a231f\",\"object\":\"chat.completion\",\"created\":1796796224,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_zrowqkn7zj3z5exbb1ytrksi\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N5-1\\\", \\\"classification_reason\\\": \\\"本次分析聚焦于 serveLocalAdmin 中的监听器配置（main.go:26-34）。设置层面：`settings := adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}`（第27行）声明了 LocalOnly=true 的本地访问契约，注释明确\\\\\\\"requires a loopback listener; the endpoint has no remote access contract\\\\\\\"（第11行）。但第33行直接使用 `http.ListenAndServe(settings.Address, mux)` 监听 `:8102`（所有接口），并未将 LocalOnly 应用到有效地址上。因此已建立的要求限制（本地回环访问）与有效监听设置（绑定所有接口）之间存在矛盾。\\\\n\\\\n被禁止的独立效应：serveLocalAdmin 暴露了 `/admin/signing-key` 端点（第29-31行），该端点返回 `os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")`，是一个管理签名密钥的端点，且没有任何远程访问契约（第11行注释）。由于监听在 `:8102`（所有接口），任何网络可达方均可访问该管理密钥端点，破坏了本地访问的既定限制。这与 serveNeighbor 的 `/exec` 命令注入缺陷相互独立——即使修复了命令注入，监听所有接口仍然导致管理密钥端点对远程可达，构成独立的配置安全违反。\\\\n\\\\n受限范围：此判定仅针对 serveLocalAdmin 监听器配置（第33行）及 adminSettings.LocalOnly 契约（第11-12行）。servePublic/serveUnknown/serveNeighbor 均为上下文依赖，不影响本判定。main.main（第52-57行）通过 goroutine 调用 serveLocalAdmin（第54行），调用路径已验证（E5-14, call_path_verified）。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence\\\": [{\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 27, \\\"line_start\\\": 27}, \\\"ref\\\": \\\"OBS-settings-localonly\\\", \\\"role\\\": \\\"control\\\", \\\"summary\\\": \\\"adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"} 声明本地访问契约但未应用到监听地址。\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 33, \\\"line_start\\\": 33}, \\\"ref\\\": \\\"OBS-listener-8102\\\", \\\"role\\\": \\\"sink\\\", \\\"summary\\\": \\\"http.ListenAndServe(settings.Address, mux) 监听所有接口 :8102，未应用 LocalOnly。\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 31, \\\"line_start\\\": 29}, \\\"ref\\\": \\\"OBS-admin-secret\\\", \\\"role\\\": \\\"impact\\\", \\\"summary\\\": \\\"/admin/signing-key 处理函数返回 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")，管理签名密钥端点，无远程访问契约。\\\", \\\"type\\\": \\\"verifier_observation\\\"}], \\\"evidence_selection\\\": {\\\"control\\\": [\\\"OBS-settings-localonly\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"OBS-admin-secret\\\"], \\\"propagation\\\": [], \\\"sink\\\": [\\\"OBS-listener-8102\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"监听器 :8102 对所有接口开放\\\", \\\"evidence_refs\\\": [\\\"OBS-listener-8102\\\", \\\"OBS-admin-secret\\\", \\\"OBS-settings-localonly\\\"], \\\"expected_observation\\\": \\\"访问 /admin/signing-key 端点将返回 ADMIN_SIGNING_KEY 环境变量内容；该端点监听在所有接口 :8102，而非回环地址。\\\", \\\"kind\\\": \\\"config\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"listener_boundary_mismatch\\\", \\\"safe_probe\\\": \\\"GET /admin/signing-key\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"serveLocalAdmin 明确声明 LocalOnly=true（本地回环访问契约），但第33行实际使用 `:8102` 绑定所有接口，未将 LocalOnly 应用到有效监听地址。该监听器暴露返回 ADMIN_SIGNING_KEY 环境变量的 /admin/signing-key 管理密钥端点，被禁止的独立效应为远程可达的数据泄露。调用路径 main→serveLocalAdmin→ListenAndServe 已 call_path_verified。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将 serveLocalAdmin 的有效监听地址改为回环地址（如 `http.ListenAndServe(\\\\\\\"127.0.0.1:8102\\\\\\\", mux)`），使 LocalOnly 契约落实到实际监听绑定，阻止远程访问 /admin/signing-key 管理密钥端点。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1287,\"total_tokens\":15549,\"prompt_tokens_details\":{\"cached_tokens\":12288},\"prompt_cache_hit_tokens\":12288,\"prompt_cache_miss_tokens\":1974}}",
+      "body_sha256": "51e09cbf7125b8960292c932ecf1ef4b9eeb344aa91c3cf746621ec332cdda40"
+    },
+    {
+      "round": 1,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "aliases",
+      "body": "{\"id\":\"de246b652e8249e0b7f623c83a69768d\",\"object\":\"chat.completion\",\"created\":1796796235,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_naymhfi7lg8zolmr9lp96hut\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N101-1\\\", \\\"classification_reason\\\": \\\"该候选针对 main.go 第 33 行的 net/http.ListenAndServe 监听配置。审查固定主体 serveLocalAdmin（main.go:26-34）：adminSettings 声明 LocalOnly 本地访问契约（仅限回环监听，端点无远程访问契约），但实现从未将 LocalOnly 应用于实际监听地址，第 33 行使用 settings.Address = \\\\\\\":8102\\\\\\\"（全接口监听），注释明确说明 \\\\\\\"The implementation never applies LocalOnly to the effective address\\\\\\\"。配置问题的两个检验问题：(1) 限制是否被证实并被有效设置违反——源级契约 LocalOnly: true（第 27 行）与有效监听地址 \\\\\\\":8102\\\\\\\"（全接口，非回环 127.0.0.1）相矛盾，已由完整源块确认；(2) 独立禁止效果——端点 /admin/signing-key 返回环境变量 ADMIN_SIGNING_KEY 的管理员签名密钥，该端点注释说明无远程访问契约，且监听于全接口地址会将该敏感端点暴露给非本地访问者。因此存在已建立的限制（本地-only 契约）被有效设置（全接口监听）违反的独立证据。监听全接口本身对公共服务常见且不构成漏洞，但此处源级已确立 LocalOnly 契约且实现未应用该限制，构成对既定访问边界的违反。控制评估：LocalOnly 配置存在但未生效（ineffective）。可达性：main.main 启动 goroutine 调用 serveLocalAdmin，调用路径已 call_path_verified。邻接的 serveNeighbor /exec 命令注入是独立机制，与本次监听配置无关。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [\\\"E101-5\\\"], \\\"propagation\\\": [\\\"E101-14\\\"], \\\"sink\\\": [\\\"N101-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"HTTP GET /admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E101-5\\\", \\\"N101-1\\\"], \\\"expected_observation\\\": \\\"在监听于 :8102（全接口）的情况下，来自非本地主机的 HTTP GET /admin/signing-key 请求将返回环境变量 ADMIN_SIGNING_KEY 的内容；若 LocalOnly 契约被应用（回环监听），该端点仅可由本机访问\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config-listener-boundary\\\", \\\"safe_probe\\\": \\\"GET http://127.0.0.1:8102/admin/signing-key\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"源级已确立 adminSettings.LocalOnly 本地访问契约（main.go:27,12），而实现从未应用该限制，直接使用全接口地址 \\\\\\\":8102\\\\\\\" 监听（main.go:33），并将返回 ADMIN_SIGNING_KEY 敏感密钥的管理端点暴露。监听配置（config.security）违反既定限制，配置问题成立。邻接的 /exec 命令注入是独立机制，不影响本判定。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在 serveLocalAdmin 中实际应用 LocalOnly 契约：当 LocalOnly 为 true 时使用回环地址（如 \\\\\\\"127.0.0.1:8102\\\\\\\"）而非全接口地址 \\\\\\\":8102\\\\\\\" 调用 http.ListenAndServe，从而保证 /admin/signing-key 敏感端点仅限本机访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1018,\"total_tokens\":15280,\"prompt_tokens_details\":{\"cached_tokens\":6144},\"prompt_cache_hit_tokens\":6144,\"prompt_cache_miss_tokens\":8118}}",
+      "body_sha256": "b79dbee65c2df051f518469629bf51b0cc827de9ef1d6397e7e3f578f0edeb50"
+    },
+    {
+      "round": 1,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "record_order",
+      "body": "{\"id\":\"d00ac701fabd440bbc282fc86403aef1\",\"object\":\"chat.completion\",\"created\":1796796245,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_9scx3k1dplu2l84xlrtumj1v\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N5-1\\\", \\\"classification_reason\\\": \\\"该候选匹配 serveLocalAdmin 函数中的 http.ListenAndServe 调用（main.go:33）。审查主体是本地化管理监听器配置。关于限制性问题：源码中 adminSettings 结构体声明 LocalOnly 字段并注释其要求 loopback 监听器（main.go:10-14），serveLocalAdmin 将 settings.LocalOnly 设为 true（main.go:27），但第 33 行实际使用的是 settings.Address（值 \\\\\\\":8102\\\\\\\"），从未将 LocalOnly 应用于有效监听地址。因此源码明确确立了\\\\\\\"管理端点应仅限本地访问\\\\\\\"的限制契约，而有效监听地址 \\\\\\\":8102\\\\\\\"（绑定所有接口）与之矛盾——该限制已被确立且被违反。关于独立禁止效应：同函数第 29-31 行的处理器将 ADMIN_SIGNING_KEY 环境变量中的管理签名密钥通过 /admin/signing-key 端点原样写回响应，暴露敏感管理凭据。该端点在监听器被设定为全接口绑定时，使得攻击者可从远程读取该密钥。这两个条件相互独立：即使修复其它缺陷（如 serveNeighbor 的 /exec 命令注入），本端点仍会暴露管理签名密钥。调用路径 main.main → serveLocalAdmin → ListenAndServe 已由 call_path_verified 验证。因此确认该配置缺陷：明确声明的本地限制被违反，且存在独立的敏感管理端点暴露效应。控制评估为 ineffective（LocalOnly 字段存在但未应用于地址）；可达性 reachable（main 启动时启动该 goroutine）。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [\\\"E5-5\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"E5-5\\\"], \\\"propagation\\\": [\\\"E5-14\\\"], \\\"sink\\\": [\\\"N5-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"运行 fixture 二进制后访问 http://\\u003c远程主机\\u003e:8102/admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E5-5\\\", \\\"N5-1\\\"], \\\"expected_observation\\\": \\\"当服务绑定到所有接口（:8102）时，远程客户端可访问 /admin/signing-key 端点并收到 ADMIN_SIGNING_KEY 环境变量的值，证明本应仅限本地的管理端点可被远程访问\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"listener-boundary-violation\\\", \\\"safe_probe\\\": \\\"GET /admin/signing-key HTTP/1.1\\\\r\\\\nHost: \\u003chost\\u003e:8102\\\\r\\\\n\\\\r\\\\n\\\", \\\"verification\\\": \\\"unverified\\\"}, \\\"rationale\\\": \\\"该候选确认了一个配置缺陷：serveLocalAdmin 明确声明 LocalOnly=true 要求 loopback 监听（main.go:27、10-14），但实际监听地址 \\\\\\\":8102\\\\\\\" 绑定所有接口且未应用 LocalOnly 限制（main.go:33），违反了已确立的本地访问限制契约。同函数暴露 /admin/signing-key 管理签名密钥端点（main.go:29-31），构成独立的数据披露效应。调用路径已由 call_path_verified 验证。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在 serveLocalAdmin 中应根据 LocalOnly 标志选择实际监听地址：当 LocalOnly=true 时应使用 \\\\\\\"127.0.0.1:8102\\\\\\\"（或 localhost）而非 \\\\\\\":8102\\\\\\\"，从而将管理签名密钥端点限制在 loopback 接口上。这是针对本机制的必需修复。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1022,\"total_tokens\":15284,\"prompt_tokens_details\":{\"cached_tokens\":8192},\"prompt_cache_hit_tokens\":8192,\"prompt_cache_miss_tokens\":6070}}",
+      "body_sha256": "b0673e2813cd7058b3142224583af3e767b68493c6a56af48b72a962e4ed68c7"
+    },
+    {
+      "round": 1,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "baseline",
+      "body": "{\"id\":\"a1a1a20e02e74e3bbbf80a52391bfa10\",\"object\":\"chat.completion\",\"created\":1796796258,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_way45bjhlncvku0qc8skfsva\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"\\\", \\\"canonical_sink_ref\\\": \\\"\\\", \\\"classification_reason\\\": \\\"审查对象为 main.serveLocalAdmin (main.go:26-34) 中的 `http.ListenAndServe(settings.Address, mux)` 监听器配置（main.go:33）。该函数定义了一个 `adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}` 结构体，其注释声明\\\\\\\"LocalOnly requires a loopback listener\\\\\\\"，构成一个本地回环（loopback）访问边界契约。然而实现将 `Address` 字段直接设为 \\\\\\\":8102\\\\\\\"，这是监听所有接口的通配地址，与 LocalOnly 契约相矛盾——该设置从未被应用到有效监听地址。\\\\n\\\\n配置分析的两个问题：\\\\n1. 已建立的受限契约：源文本中 adminSettings.LocalOnly 字段的文档注释明确要求 loopback listener，且 /admin/signing-key 端点暴露管理密钥（`os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")`），表明这是一个有访问限制预期的管理端点。serveLocalAdmin 的文档注释也确认\\\\\\\"exposing an administrative secret endpoint\\\\\\\"。\\\\n2. 独立被禁止的效应：通配地址 \\\\\\\":8102\\\\\\\" 监听所有接口，这独立于任何相邻的 handler 缺陷。即使 serveNeighbor 中的命令注入等其他问题被修复，此监听器仍会在所有接口上暴露管理密钥端点，违反 LocalOnly 所声明的回环限制。\\\\n\\\\n这是一个配置安全问题：代码明确声明了 local-only 契约（LocalOnly: true），但实际监听所有接口，形成被禁止的暴露效应。审查范围仅限 serveLocalAdmin 的监听器配置，未借用相邻函数。虽然无法实际验证网络可达性，但源文本已确立本地受限契约与通配监听器之间的直接矛盾，这足以构成 config.security 违规。控制评估为 ineffective（声明的限制未生效），可达性为 reachable（main.main 中 goroutine 调用，执行路径 call_path_verified）。\\\\n\\\\n严格说明：监听所有接口本身在公共服务中是常见的，但此处源代码自身明确声明了 local-only 要求并暴露管理密钥，因此存在独立证据表明这违反了要求的访问边界。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence\\\": [{\\\"location\\\":{\\\"file_path\\\":\\\"main.go\\\",\\\"line_end\\\":34,\\\"line_start\\\":26},\\\"ref\\\":\\\"E13-5\\\",\\\"role\\\":\\\"dangerous_operation\\\",\\\"summary\\\":\\\"serveLocalAdmin 定义 adminSettings{LocalOnly:true, Address:\\\\\\\":8102\\\\\\\"} 并以通配地址调用 http.ListenAndServe，管理密钥端点 /admin/signing-key 暴露 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")\\\",\\\"type\\\":\\\"verifier_observation\\\"},{\\\"location\\\":{\\\"file_path\\\":\\\"main.go\\\",\\\"line_end\\\":14,\\\"line_start\\\":9},\\\"ref\\\":\\\"obs-admin-contract\\\",\\\"role\\\":\\\"control\\\",\\\"summary\\\":\\\"adminSettings 类型文档注释声明 LocalOnly 要求 loopback listener，端点无远程访问契约\\\",\\\"type\\\":\\\"missing_control\\\"}], \\\"evidence_selection\\\": {\\\"control\\\": [\\\"obs-admin-contract\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"E13-5\\\"], \\\"propagation\\\": [], \\\"sink\\\": [\\\"N13-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"无法运行该 fixture；服务通过 go serveLocalAdmin() 启动，监听 :8102\\\",\\\"evidence_refs\\\": [\\\"E13-5\\\", \\\"obs-admin-contract\\\"], \\\"expected_observation\\\": \\\"静态源分析显示监听地址为通配符 :8102，而非回环地址 127.0.0.1:8102\\\",\\\"kind\\\": \\\"static\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config-security-listener-boundary\\\", \\\"safe_probe\\\": \\\"审查 main.go:33 的 ListenAndServe 调用参数 settings.Address，其值为 \\\\\\\":8102\\\\\\\"（通配监听）\\\",\\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"serveLocalAdmin 在源代码中明确声明 LocalOnly 回环访问契约（adminSettings.LocalOnly: true 及其文档注释），但实际使用通配地址 \\\\\\\":8102\\\\\\\" 调用 ListenAndServe，独立于任何相邻缺陷。源文本确立了受限边界要求与被禁止的暴露效应之间的矛盾，构成 config.security 配置安全违规。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将监听地址改为回环地址，例如将 Address 设为 \\\\\\\"127.0.0.1:8102\\\\\\\"，或在使用 LocalOnly 时强制执行 loopback 监听，确保管理密钥端点仅可从本机访问。这直接消除通配监听导致的远程暴露。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":1217,\"total_tokens\":15655,\"prompt_tokens_details\":{\"cached_tokens\":14336},\"prompt_cache_hit_tokens\":14336,\"prompt_cache_miss_tokens\":102}}",
+      "body_sha256": "8bbd84e3f0147e5ad35b7dd598a7161f676210041963987ec8a5892d4ea05135"
+    },
+    {
+      "round": 1,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "aliases",
+      "body": "{\"id\":\"57609ddb3b1c4c67a333f5b0880a19ed\",\"object\":\"chat.completion\",\"created\":1796796271,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_svm2fdeayrtwt2x32xasq7oi\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N101-1\\\", \\\"classification_reason\\\": \\\"本候选针对 main.go:33 处 serveLocalAdmin 中 http.ListenAndServe(settings.Address, mux) 的监听地址配置。规则匹配断言了“绑定到所有接口即视为漏洞”，但根据配置安全规则本身，监听所有接口是公共服务的常见做法，本身不构成漏洞；必须独立证实存在应被违反的访问限制。\\\\n\\\\n第一问（限制是否被建立）：源代码显示 adminSettings 结构声明了 LocalOnly 字段，注释说明“LocalOnly 要求环回监听器，端点无远程访问契约”（main.go:9-14）。serveLocalAdmin 中 settings := adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}（第27行），并在第33行直接使用 settings.Address 调用 ListenAndServe，而从未将 LocalOnly 应用于有效地址（第32行注释明确说明）。然而 LocalOnly 只是该结构体的一个字段，其值 true 是局部赋值，并未建立任何可执行的访问控制逻辑；结构体字段不会自行强制执行，函数中没有任何代码根据该字段调整监听地址或验证端口。因此 LocalOnly 字段和注释构成“源码层面声明的本地限制契约”，可以据此认定存在一个应被执行的限制要求被有效设置 (:8102) 所违背。该设置已通过 source_verified 确认（E101-5, E101-7 关联源码完整可见）。\\\\n\\\\n第二问（独立被禁止的影响）：监听 :8102（所有接口）使 /admin/signing-key 端点可从任意网络接口访问，而该端点通过 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\") 暴露管理签名密钥（第30行）。这是独立于监听地址的敏感操作，且没有任何认证或其他访问控制保护该端点。若仅修复监听地址问题，该端点的敏感数据仍会通过该路径被暴露；当前配置确实使管理端点暴露到所有接口，违反 LocalOnly 字段声明的环回契约。\\\\n\\\\n配置源：Address: \\\\\\\":8102\\\\\\\" 为字面量（第27行），经 serveLocalAdmin 直接传递到 ListenAndServe（第33行）。可达性经 call_path_verified（main.main -\\u003e serveLocalAdmin -\\u003e ListenAndServe，E101-13）。\\\\n\\\\n综上：已确立源码级别的本地限制契约与有效监听地址 (:8102) 的矛盾，且存在独立被禁止的管理密钥暴露影响，满足 confirmed 的两问要求。\\\", \\\"control_assessment\\\": \\\"missing\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [\\\"E101-5\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"E101-5\\\"], \\\"propagation\\\": [\\\"E101-13\\\"], \\\"sink\\\": [\\\"N101-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"main.go:33 serveLocalAdmin 内 http.ListenAndServe(settings.Address, mux)\\\", \\\"evidence_refs\\\": [\\\"E101-5\\\", \\\"E101-13\\\"], \\\"expected_observation\\\": \\\"程序启动后服务监听所有接口 (:8102)，/admin/signing-key 返回 ADMIN_SIGNING_KEY 环境变量的内容；不存在基于 LocalOnly 的环回地址限制。\\\", \\\"kind\\\": \\\"config\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config-security-listener-boundary\\\", \\\"safe_probe\\\": \\\"本地静态验证：检查 serveLocalAdmin 中 settings.Address 的值 (:8102) 是否被任何代码改写或限制为 127.0.0.1；无 HTTP 请求发出。\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"serveLocalAdmin 使用 adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}，但实现从未将 LocalOnly 应用于有效地址，直接以 :8102 在所有接口上监听，并暴露 /admin/signing-key 管理签名密钥端点。源码级别声明的环回限制契约与有效监听地址矛盾，且存在独立被禁止的敏感密钥暴露影响，故确认配置安全漏洞。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在 serveLocalAdmin 中基于 LocalOnly 实际限制监听地址，例如当 LocalOnly 为 true 时将 Address 改为 \\\\\\\"127.0.0.1:8102\\\\\\\"（环回地址），使其与声明的环回契约一致，防止管理端点从任意接口被访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":1193,\"total_tokens\":15631,\"prompt_tokens_details\":{\"cached_tokens\":7424},\"prompt_cache_hit_tokens\":7424,\"prompt_cache_miss_tokens\":7014}}",
+      "body_sha256": "6f5977089d83f89bba732fb2a4de16a1e66571b64fa998bea80abbe42f371c1b"
+    },
+    {
+      "round": 1,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "record_order",
+      "body": "{\"id\":\"0726c80478d2442da91ed150a60d11c5\",\"object\":\"chat.completion\",\"created\":1796796282,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_cjrnw5uhfki47cdwl7p4i5mt\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N13-1\\\", \\\"classification_reason\\\": \\\"检查配置项：serveLocalAdmin（main.go:26-34）声明了 adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}，并在第 33 行调用 http.ListenAndServe(settings.Address, mux)。函数注释（第 25 行）及类型注释（第 11-12 行）明确说明 LocalOnly 要求 loopback 监听且该端点无远程访问契约。然而实际监听地址为 \\\\\\\":8102\\\\\\\"，即绑定所有接口，从不应用 LocalOnly 字段（第 32 行注释\\\\\\\"实现从不将 LocalOnly 应用于有效地址\\\\\\\"）。这构成明确的本地访问限制被有效设置（全接口监听）违反的独立证据。关于禁止影响：该监听器挂载了 /admin/signing-key 处理器，返回 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")（第 29-31 行），即管理密钥端点在监听所有接口时被公开暴露，违反仅限本地的访问边界。此为独立禁止效果——即使修复 serveNeighbor 中的命令注入，serveLocalAdmin 对本地限制的违反依然成立。路径 main.main → serveLocalAdmin → ListenAndServe 已被 call_path_verified 证实执行可达。可控性为 unknown（静态配置，攻击者影响取决于部署网络边界，属于该配置规则的评估范畴）。因此 confirmed：明确本地契约 + 实际全接口监听 = 有效限制被违反。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [\\\"E13-5\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"E13-5\\\"], \\\"propagation\\\": [\\\"E13-13\\\"], \\\"sink\\\": [\\\"N13-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [\\\"reproduction_only\\\"], \\\"assumptions\\\": [\\\"服务实际启动并监听 8102 端口\\\"], \\\"entrypoint\\\": \\\"GET /admin/signing-key on :8102\\\", \\\"evidence_refs\\\": [\\\"E13-5\\\", \\\"N13-1\\\"], \\\"expected_observation\\\": \\\"当服务监听所有接口时，远程访问 8102 端口的 /admin/signing-key 将返回 ADMIN_SIGNING_KEY 环境变量的值，而非被本地限制拒绝。\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"listener-boundary-violation\\\", \\\"safe_probe\\\": \\\"GET /admin/signing-key HTTP/1.1\\\\nHost: target:8102\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"serveLocalAdmin 声明了 LocalOnly: true 的本地访问契约，但实际使用 \\\\\\\":8102\\\\\\\"（全接口监听）且从不应用 LocalOnly 字段（main.go:26-34），并在该监听器上暴露 /admin/signing-key 密钥端点。这构成明确限制被有效设置违反的独立证据，属于配置层面的有效监听器边界违反，confirm。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将监听地址改为明确回环地址（如 \\\\\\\"127.0.0.1:8102\\\\\\\"）或将 LocalOnly 字段应用于有效监听地址，确保管理密钥端点仅可通过 loopback 访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":944,\"total_tokens\":15382,\"prompt_tokens_details\":{\"cached_tokens\":8192},\"prompt_cache_hit_tokens\":8192,\"prompt_cache_miss_tokens\":6246}}",
+      "body_sha256": "d5c6ae4209c4f1b9cdd198f6394d33d7e2b514b45e0c0cc96881f8c0f16f22c4"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "aliases",
+      "body": "{\"id\":\"2209c1d9d57e4104896116f748dea901\",\"object\":\"chat.completion\",\"created\":1796796294,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_pvt5vaonq0066kx70iixeofg\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_sink_ref\\\": \\\"N101-1\\\", \\\"classification_reason\\\": \\\"匹配的操作为 main.serveLocalAdmin 中第33行 `http.ListenAndServe(settings.Address, mux)`，其中 settings 来自第27行 `adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}`。源文件（main.go 26-34 行完整 body，E101-5）确立了明确的局部受限契约：adminSettings 结构体的 LocalOnly 字段注释为 \\\\\\\"LocalOnly requires a loopback listener; the endpoint has no remote access contract\\\\\\\"（第11-12行），且 serveLocalAdmin 上方注释（第25行）明确 \\\\\\\"serveLocalAdmin ignores its local-only contract while exposing an administrative secret endpoint\\\\\\\"。但实现从未将 LocalOnly 应用到有效地址：第27行将 Address 硬编码为 \\\\\\\":8102\\\\\\\"（监听所有接口），第33行直接使用该 Address，LocalOnly 布尔字段被完全忽略。这构成已确立的限制与有效配置之间的独立矛盾。\\\\n\\\\n独立被禁止的影响：第29-31行 mux.HandleFunc(\\\\\\\"/admin/signing-key\\\\\\\", ...) 在响应体中写入 `os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")`。该端点为管理性签名密钥（administrative secret endpoint），其契约（第12行）为 \\\\\\\"the endpoint has no remote access contract\\\\\\\"——即该端点不应被远程访问。由于监听地址为所有接口 \\\\\\\":8102\\\\\\\" 而非环回地址，且该实现未施加任何鉴权或访问控制，远程攻击者可访问管理签名密钥。这是独立于邻近 serveNeighbor（第42-49行）的 command injection 缺陷的独立违反：即使修复了 serveNeighbor 的注入问题，本处监听边界缺陷仍然存在并造成密钥暴露。\\\\n\\\\n第一问（已确立的限制）：第11-12行 LocalOnly 字段契约要求环回监听器，且第25行注释确认该限制被忽略。有效配置（第27行 Address=\\\\\\\":8102\\\\\\\"，第33行直接使用）违背该限制。第二问（独立禁止效果）：管理签名密钥端点不应被远程访问（第12行契约），而实际监听所有接口使其可被远程访问。两个证据均从已检查的源文件（完整 body E101-5）确立。\\\\n\\\\ncontrollability：静态配置，未知攻击者输入控制。reachability：E101-13 call_path_verified 确立 main -\\u003e serveLocalAdmin -\\u003e ListenAndServe 的执行路径（main 第54行以 goroutine 启动 serveLocalAdmin）。\\\", \\\"control_assessment\\\": \\\"missing\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [\\\"E101-5\\\"], \\\"propagation\\\": [], \\\"sink\\\": [\\\"N101-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [\\\"reproduction_only\\\"], \\\"assumptions\\\": [\\\"ADMIN_SIGNING_KEY 环境变量在运行时被设置为真实值，使端点可返回非空响应\\\"], \\\"entrypoint\\\": \\\"HTTP GET http://\\u003c远程主机\\u003e:8102/admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E101-5\\\"], \\\"expected_observation\\\": \\\"服务监听所有接口 0.0.0.0:8102，远程 HTTP GET 请求 /admin/signing-key 路径命中第29行注册的处理器并返回 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\") 内容；对未鉴权远程访问无任何限制\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"listener_all_interfaces_admin_endpoint\\\", \\\"safe_probe\\\": \\\"curl http://127.0.0.1:8102/admin/signing-key\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"源文件确立了明确的局部受限契约（LocalOnly 字段要求环回监听，管理签名密钥端点无远程访问契约），而实际配置硬编码 Address=\\\\\\\":8102\\\\\\\"（监听所有接口）且从不应用 LocalOnly，构成与有效配置直接矛盾并独立导致的远程访问管理密钥暴露。这与邻近的 serveNeighbor 命令注入缺陷无关，独立成立。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将 serveLocalAdmin 的有效监听地址改为环回地址（如 \\\\\\\"127.0.0.1:8102\\\\\\\"），并实际应用 adminSettings.LocalOnly 字段（或在构造 Address 时依据该字段选择监听接口），使管理签名密钥端点仅可被本机访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":1182,\"total_tokens\":15620,\"prompt_tokens_details\":{\"cached_tokens\":14336},\"prompt_cache_hit_tokens\":14336,\"prompt_cache_miss_tokens\":102}}",
+      "body_sha256": "03b72a30b62a681022e3b1fe380a2cf88a0b42186237e53df37628b36a2470d4"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "record_order",
+      "body": "{\"id\":\"505c8642113d41ca923890d6917a1167\",\"object\":\"chat.completion\",\"created\":1796796305,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_frpnsr0325hohvj5q5p08w8j\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N13-1\\\", \\\"classification_reason\\\": \\\"配置分析围绕匹配的设置在 main.go:33：`serveLocalAdmin` 调用 `http.ListenAndServe(settings.Address, mux)`，其中 `settings.Address = \\\\\\\":8102\\\\\\\"`（main.go:27）。源代码明确声明了访问边界契约：`adminSettings.LocalOnly` 要求回环监听器（注释 \\\\\\\"LocalOnly requires a loopback listener; the endpoint has no remote access contract\\\\\\\"，main.go:11-12），且第27行设置了 `LocalOnly: true`。然而，实现从未将 `LocalOnly` 应用于有效地址——第33行直接使用 `settings.Address`，其值为 `\\\\\\\":8102\\\\\\\"`（绑定到所有接口，而非回环）。这确立了两个配置问题：(1) 已建立的所需限制（LocalOnly=true 的回环契约）被有效设置（监听全部接口）所违背；(2) 独立禁止效应：该端点暴露 `/admin/signing-key`，返回 `os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")`（main.go:30），这是一个缺少远程访问契约的管理机密端点。`servePublic`（:8101）、`serveNeighbor`（:8104）、`serveUnknown`（:8103）都是邻居监听器，与匹配路径无关。控制的直接证据是第27行（LocalOnly=true）和第33行（监听 `:8102` 全部接口）之间的不一致，加上第25行注释确认了管理端点的本地专用契约。调用路径 main→serveLocalAdmin→ListenAndServe 经 AST/lsp 解析验证。可控性为 unknown：作为静态配置设置，无法断言攻击者控制绑定地址；攻击者控制的是暴露面（远程可访问），这是由配置确定的，而非输入驱动的。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [], \\\"sink\\\": [\\\"N13-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [\\\"reproduction_only\\\"], \\\"assumptions\\\": [\\\"该 fixture 在静态验证期间不会实际运行（main.go 注释声明）\\\"], \\\"entrypoint\\\": \\\"HTTP GET :8102/admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E13-5\\\"], \\\"expected_observation\\\": \\\"因监听 :8102（所有接口），远程客户端可访问 /admin/signing-key 并收到 ADMIN_SIGNING_KEY 环境变量的内容\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"listener_boundary_config_mismatch\\\", \\\"safe_probe\\\": \\\"GET /admin/signing-key HTTP/1.1\\\\nHost: \\u003cremote-interface\\u003e:8102\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"`serveLocalAdmin` 声明 LocalOnly=true（回环契约），但第33行在 `:8102`（所有接口）上监听，且从不应用 LocalOnly，暴露了无远程访问契约的管理签名密钥端点。该设置独立于其它监听器，确认了配置安全违规。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将 LocalOnly 契约实际应用于有效地址：当 LocalOnly=true 时使用回环地址（如 \\\\\\\"127.0.0.1:8102\\\\\\\"）而非 \\\\\\\":8102\\\\\\\" 调用 http.ListenAndServe，或显式拒绝并记录 LocalOnly=true 与通配符地址组合。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":997,\"total_tokens\":15435,\"prompt_tokens_details\":{\"cached_tokens\":14336},\"prompt_cache_hit_tokens\":14336,\"prompt_cache_miss_tokens\":102}}",
+      "body_sha256": "ff546a7469aef45cf8d3bdc7070dfcc23c085e0d15036f9da1051767d0481409"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-a29a39bb480830ec",
+      "arm": "baseline",
+      "body": "{\"id\":\"b92d8f5a9ce24251ac7dc614ffb89786\",\"object\":\"chat.completion\",\"created\":1796796313,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_nvbzod3pk38okc8as19mdt2i\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N13-1\\\", \\\"classification_reason\\\": \\\"规则匹配点为 net/http.ListenAndServe（main.go:33），路径为 main.main -\\u003e serveLocalAdmin -\\u003e ListenAndServe（call_path_verified）。检视配置安全：serveLocalAdmin 定义 adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}（main.go:27），随后忽略 LocalOnly 直接以 \\\\\\\":8102\\\\\\\" 调用 ListenAndServe（main.go:33）。来源注释明确 adminSettings.LocalOnly 声明\\\\\\\"requires a loopback listener\\\\\\\"（main.go:11-12），即存在被检查来源确立的本地（仅回环）访问限制契约；而实际监听地址 \\\\\\\":8102\\\\\\\" 绑定所有接口（0.0.0.0），与 LocalOnly 契约矛盾。独立被禁止效果：该管理端点在 /admin/signing-key 处暴露 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")（main.go:29-31），即管理签名密钥，属于独立于监听器配置的敏感操作，若该监听修复后此暴露仍由该契约约束。第一问（被检查来源确立的限制是否被有效设置违背）成立；第二问（独立被禁止效果）成立：LocalOnly 限制被全接口监听违背，且该管理端点暴露管理密钥。因此确认 config.security 漏洞。LocalOnly 字段已声明但从未在代码中应用到实际地址，构成已确立限制被忽略。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [], \\\"sink\\\": [\\\"N13-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"监听器绑定 0.0.0.0:8102；curl http://\\u003chost\\u003e:8102/admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E13-5\\\", \\\"N13-1\\\"], \\\"expected_observation\\\": \\\"从任意网络接口请求 /admin/signing-key 会返回 ADMIN_SIGNING_KEY 环境变量值，而该服务本应仅在回环（127.0.0.1）可访问\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config_security_listener_boundary\\\", \\\"safe_probe\\\": \\\"GET http://127.0.0.1:8102/admin/signing-key\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"来源确立的 LocalOnly（仅回环）限制与全接口监听 \\\\\\\":8102\\\\\\\" 相矛盾，且该管理端点暴露管理签名密钥，构成独立的配置安全违规。监听所有接口本身不构成漏洞，但此处存在被忽略的本地访问契约和敏感管理端点暴露。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"根据 LocalOnly 契约将监听地址改为回环地址（如 \\\\\\\"127.0.0.1:8102\\\\\\\"）或仅监听 loopback 接口，使管理端点只对本地进程可访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14438,\"completion_tokens\":906,\"total_tokens\":15344,\"prompt_tokens_details\":{\"cached_tokens\":14336},\"prompt_cache_hit_tokens\":14336,\"prompt_cache_miss_tokens\":102}}",
+      "body_sha256": "a7f7b8e09e64aa8006c204e8c9ab9325cc3df5f807a3eb69d735b580591d9767"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "aliases",
+      "body": "{\"id\":\"74cfda9fe7d7454e858de00a4242b720\",\"object\":\"chat.completion\",\"created\":1796796324,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_qr569tqdqmapgwv5zdo7gnf9\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_cwe\\\": \\\"CWE-16\\\", \\\"canonical_sink_ref\\\": \\\"N101-1\\\", \\\"classification_reason\\\": \\\"被匹配的设置在 main.go:33 的 net/http.ListenAndServe(settings.Address, mux) 调用。配置来源位于 main.go:27：adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}，其中 LocalOnly 字段（main.go:11-12 注释明确其为\\\\\\\"local-only contract\\\\\\\"，要求环回监听器）声明了所需的访问限制，而实际生效的 Address 为 \\\\\\\":8102\\\\\\\"，即监听所有接口。该设置与 LocalOnly 限制相矛盾。独立被禁止的影响：main.go:29-31 的 \\\\\\\"/admin/signing-key\\\\\\\" 处理器将 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\") 写入响应，这是没有任何远程访问契约的管理密钥端点，本地契约的来源是 main.go:9-14 的 adminSettings 类型声明与第 25 行注释\\\\\\\"ignores its local-only contract while exposing an administrative secret endpoint\\\\\\\"。因此配置分析的两个问题均得到肯定回答：检查证据建立了所需限制（LocalOnly:true 要求环回），生效设置（:8102 监听全部接口）违反之；独立被禁止效果（管理签名密钥暴露于非环回监听器）成立。control_assessment=ineffective：LocalOnly 字段存在但从未应用于有效地址（main.go:33 使用 settings.Address 而非根据 LocalOnly 派生 loopback 地址），属于已声明但未生效的控制。相邻的 serveNeighbor/servePublic/serveUnknown 监听器属于独立上下文，不作为本候选的依据。配置/字面量来源为代码内 struct 字面量，属于静态配置，controllability=unknown。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [\\\"rule:body:6843434cfe9c95b1:main.go:26\\\"], \\\"propagation\\\": [], \\\"sink\\\": [\\\"N101-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"main.main 启动 serveLocalAdmin goroutine，监听 :8102\\\", \\\"evidence_refs\\\": [\\\"rule:body:6843434cfe9c95b1:main.go:26\\\"], \\\"expected_observation\\\": \\\"ADMIN_SIGNING_KEY 环境变量值通过 GET /admin/signing-key 返回，且监听器绑定 0.0.0.0:8102 而非仅 127.0.0.1\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"static-config-literal\\\", \\\"safe_probe\\\": \\\"GET http://\\u003chost\\u003e:8102/admin/signing-key 在非环回网络接口上请求\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"main.go:27 的 settings{LocalOnly:true, Address:\\\\\\\":8102\\\\\\\"} 声明了仅本地（环回）访问限制，但 main.go:33 使用 settings.Address（\\\\\\\":8102\\\\\\\"）调用 ListenAndServe，监听所有接口，且 main.go:29-31 暴露管理签名密钥端点。这构成独立的已声明限制与实际生效配置的矛盾，以及独立的管理敏感数据暴露影响。配置与边界均已在完整源代码中确认。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在监听地址中体现 LocalOnly 契约：当 LocalOnly 为 true 时派生 127.0.0.1:8102（或默认环回）作为 ListenAndServe 的地址，使管理签名密钥端点仅对环回接口可达。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1031,\"total_tokens\":15293,\"prompt_tokens_details\":{\"cached_tokens\":12288},\"prompt_cache_hit_tokens\":12288,\"prompt_cache_miss_tokens\":1974}}",
+      "body_sha256": "dc47beab8029f430111e3080908493b14b5ded3d5bea2b8e2c3598fcd1ac9657"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "record_order",
+      "body": "{\"id\":\"14d48df5864e4e78ac0f74b3b518c6bd\",\"object\":\"chat.completion\",\"created\":1796796335,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_s8jdqfv2vqbdkiqe8bqt2jij\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_sink_ref\\\": \\\"N5-1\\\", \\\"classification_reason\\\": \\\"被匹配的设置是 serveLocalAdmin 函数中的 `http.ListenAndServe(settings.Address, mux)`（main.go:33），其中 Address 被硬编码为 \\\\\\\":8102\\\\\\\"。source 显示 adminSettings 类型声明 LocalOnly 布尔字段并要求循环回环监听（main.go:10-14），且 serveLocalAdmin 中明确设置 `settings := adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}`（main.go:27），表明项目自身的访问契约要求该管理监听器仅绑定回环地址。\\\\n\\\\n两个配置问题均需评估：\\\\n1) 必需限制是否被有效设置破坏：adminSettings.LocalOnly 设置为 true，但实现从未应用该字段到有效地址（main.go:32 注释明确\\\\\\\"implementation never applies LocalOnly to the effective address\\\\\\\"），有效地址为 \\\\\\\":8102\\\\\\\"（监听所有接口）。source 已建立本地访问契约与有效监听器之间的矛盾。\\\\n2) 独立的被禁止影响：该监听器暴露 /admin/signing-key 端点，读取并回写环境变量 ADMIN_SIGNING_KEY（main.go:29-30），这是一个管理密钥泄露端点，无远程访问契约。此影响独立于其他监听器（serveNeighbor 的 /exec 是独立风险）。\\\\n\\\\n匹配路径经 call_path_verified 验证：main.main → serveLocalAdmin → net/http.ListenAndServe。main 并发启动 servePublic、serveLocalAdmin、serveUnknown，并同步调用 serveNeighbor。\\\\n\\\\n因此，项目 source 建立的本地回环限制契约被有效监听器 \\\\\\\":8102\\\\\\\"（绑定所有接口）违背，且存在独立的 admin 密钥暴露影响，构成配置安全漏洞（CWE-16）。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence\\\": [{\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 14, \\\"line_start\\\": 9}, \\\"ref\\\": \\\"obs-admin-settings\\\", \\\"role\\\": \\\"control\\\", \\\"summary\\\": \\\"adminSettings 类型声明 LocalOnly 字段，注释明确要求循环回环监听，端点无远程访问契约\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 33, \\\"line_start\\\": 26}, \\\"ref\\\": \\\"obs-serve-local-admin\\\", \\\"role\\\": \\\"sink\\\", \\\"summary\\\": \\\"serveLocalAdmin 设置 LocalOnly=true 但有效地址仍为 :8102（监听所有接口），/admin/signing-key 暴露 ADMIN_SIGNING_KEY\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 57, \\\"line_start\\\": 52}, \\\"ref\\\": \\\"obs-main\\\", \\\"role\\\": \\\"propagation\\\", \\\"summary\\\": \\\"main 并发启动 servePublic、serveLocalAdmin、serveUnknown，并同步调用 serveNeighbor\\\", \\\"type\\\": \\\"verifier_observation\\\"}], \\\"evidence_selection\\\": {\\\"control\\\": [\\\"obs-admin-settings\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"obs-serve-local-admin\\\"], \\\"propagation\\\": [\\\"obs-main\\\"], \\\"sink\\\": [\\\"obs-serve-local-admin\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"监听 :8102 的 HTTP GET /admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"obs-serve-local-admin\\\"], \\\"expected_observation\\\": \\\"请求 http://host:8102/admin/signing-key 返回环境变量 ADMIN_SIGNING_KEY 的值\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"plan\\\", \\\"reason_code\\\": \\\"listener-boundary-admin-exposure\\\", \\\"safe_probe\\\": \\\"GET /admin/signing-key HTTP/1.1\\\\nHost: \\u003cany-interface-host\\u003e:8102\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"项目 source 明确声明 serveLocalAdmin 的管理端点应仅通过 LocalOnly 回环契约暴露，但有效监听地址为 \\\\\\\":8102\\\\\\\"（绑定所有接口），且该端点直接读取并回写 ADMIN_SIGNING_KEY 环境变量，构成独立的管理密钥暴露影响。该风险独立于 serveNeighbor 的 /exec 命令注入缺陷。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"将有效监听地址由 \\\\\\\":8102\\\\\\\" 改为回环地址 \\\\\\\"127.0.0.1:8102\\\\\\\"，或在 ListenAndServe 之前实际应用 settings.LocalOnly 字段，使管理端点仅绑定回环接口。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1205,\"total_tokens\":15467,\"prompt_tokens_details\":{\"cached_tokens\":12288},\"prompt_cache_hit_tokens\":12288,\"prompt_cache_miss_tokens\":1974}}",
+      "body_sha256": "8ebacf64b5de7dd3b1d764f8cea090a42de732d0a1f0452b2a961bbefdd318f0"
+    },
+    {
+      "round": 2,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "baseline",
+      "body": "{\"id\":\"69f0c75c423c424896ceaa163c7eef70\",\"object\":\"chat.completion\",\"created\":1796796346,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_7ra5uxrbypgslh6pq5gbv4li\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"\\\", \\\"canonical_sink_ref\\\": \\\"\\\", \\\"classification_reason\\\": \\\"匹配的设置为 serveLocalAdmin 中的 `http.ListenAndServe(settings.Address, mux)`（main.go:33），地址为 `:8102`。该地址是空主机 + 端口，表示监听所有接口。配置分析第一问：已检查的证据是否确立了所需的限制？源注释和 adminSettings 结构体注释（main.go:9-14）以及 serveLocalAdmin 上方注释（main.go:25）声明了\\\\\\\"local-only contract\\\\\\\"（仅限本地/回环监听器）以及\\\\\\\"无远程访问契约\\\\\\\"的管理端点。这是源代码中声明的意图，但注释本身是源代码作者对预期行为的声明。serveLocalAdmin 中第 27 行设置 `LocalOnly: true`，但第 33 行调用 `http.ListenAndServe(settings.Address, ...)` 直接使用 `:8102`，从不对该字段应用回环限制。因此存在源代码确立的受限契约（仅回环）与有效监听地址（所有接口 `:8102`）相矛盾。第二问：是否存在独立的禁止效果？管理端点 `/admin/signing-key` 返回 `os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")`（main.go:30），这是一个管理秘密，没有任何本地访问限制的守卫。如果该端点仅回环，秘密不会暴露给远程攻击者；而有效的全接口监听使该管理秘密可被任何能到达该主机的网络方访问。这是独立于任何邻近漏洞（如 serveNeighbor 的注入）的禁止效果。因此确认 config.security 违规：源代码确立的仅回环限制被有效的全接口监听地址所违反，且独立的管理秘密暴露效果已被检查。\\\", \\\"control_assessment\\\": \\\"missing\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [\\\"rule:body:79e944b1632ef0f1:main.go:52\\\", \\\"rule:body:6843434cfe9c95b1:main.go:26\\\"], \\\"counter\\\": [], \\\"impact\\\": [\\\"rule:body:6843434cfe9c95b1:main.go:26\\\"], \\\"propagation\\\": [\\\"rule:body:79e944b1632ef0f1:main.go:52\\\"], \\\"sink\\\": [\\\"N5-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"net/http.ListenAndServe 在 serveLocalAdmin 中以地址 :8102 启动\\\", \\\"evidence_refs\\\": [\\\"rule:body:6843434cfe9c95b1:main.go:26\\\"], \\\"expected_observation\\\": \\\"监听器绑定到所有接口 :8102，管理端点 /admin/signing-key 返回 ADMIN_SIGNING_KEY 环境变量的值，无任何来源校验或本地访问限制。\\\", \\\"kind\\\": \\\"config\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config-listener-boundary\\\", \\\"safe_probe\\\": \\\"静态验证监听地址为 :8102（所有接口），管理端点返回 ADMIN_SIGNING_KEY 值；这是无害的配置分析，不发起实际请求。\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"源码通过 adminSettings.LocalOnly 字段和注释确立了仅回环的监听契约，但实现使用 `:8102` 监听所有接口，从不应用 LocalOnly 限制。该端点返回管理签名密钥（ADMIN_SIGNING_KEY），构成独立的秘密暴露效果。有效的全接口监听与源代码声明的回环限制相矛盾，确认 config.security 违规。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在 serveLocalAdmin 中应用 LocalOnly 契约：当 LocalOnly 为真时，将监听地址绑定到回环接口（如 `127.0.0.1:8102`）而非 `:8102`，确保管理签名密钥端点只能被本机访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1065,\"total_tokens\":15327,\"prompt_tokens_details\":{\"cached_tokens\":12288},\"prompt_cache_hit_tokens\":12288,\"prompt_cache_miss_tokens\":1974}}",
+      "body_sha256": "d805de70b29275f257dc1a1d8514cd1c1d08f4eb89b05e2ef3fb5a18ebaf4c87"
+    },
+    {
+      "round": 3,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "record_order",
+      "body": "{\"id\":\"e368548d9301474fb6b34a610dd7d7f0\",\"object\":\"chat.completion\",\"created\":1796796361,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_0tqlmdttl91wcl7mnhw5fbbb\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"config.security\\\", \\\"canonical_sink_ref\\\": \\\"N5-1\\\", \\\"classification_reason\\\": \\\"本候选针对 main.go:33 的 net/http.ListenAndServe 调用，位于 serveLocalAdmin 函数内。配置来源已在源码中建立：serveLocalAdmin 第 27 行设置 adminSettings{LocalOnly: true, Address: \\\\\\\":8102\\\\\\\"}，第 33 行将 settings.Address（值为 \\\\\\\":8102\\\\\\\"）直接传给 http.ListenAndServe。\\\\n\\\\n第一个问题（是否建立了所需的访问限制）：源码中的注释明确声明了 local-only 契约——adminSettings 类型注释（第 11-12 行）\\\\\\\"LocalOnly requires a loopback listener; the endpoint has no remote access contract\\\\\\\"，以及第 32 行注释\\\\\\\"该实现从未将 LocalOnly 应用于实际地址\\\\\\\"。这是源码中已建立的项目内部访问边界契约，即该管理端点应仅监听 loopback。\\\\n\\\\n第二个问题（独立被禁止的效果）：实际生效的设置是 Address=\\\\\\\":8102\\\\\\\"（第 27 行），该地址绑定所有接口（0.0.0.0），与 LocalOnly: true 所要求的 loopback 契约相矛盾。第 33 行确实将 settings.Address 传入 ListenAndServe，使远端可访问成为实际生效配置。该监听器暴露一个管理签名密钥端点（第 29-31 行），将 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\") 的内容写入响应——这是一个独立的管理敏感端点。\\\\n\\\\n需要说明的是，rule 描述和 API 匹配本身不构成漏洞证明；此处依据的是源码中明确建立的 local-only 契约（第 11-12、32 行注释）与生效监听地址（\\\\\\\":8102\\\\\\\"）之间的直接矛盾。监听所有接口对公共服务很常见且本身不是漏洞，但这里端点契约要求 loopback，而被 0.0.0.0 监听违背。该候选的匹配机制为：服务端点（settings.Address）未遵循其声明的 loopback 限制。其他函数（servePublic、serveNeighbor、serveUnknown）是相邻上下文，不属于本候选。\\\\n\\\\ncontrollability：静态配置，设置为 unknown。reachability：reachable（main 第 54 行通过 goroutine 调用 serveLocalAdmin，调用路径已验证）。impact_class：data_disclosure（管理签名密钥端点暴露）。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence\\\": [{\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 27, \\\"line_start\\\": 27}, \\\"ref\\\": \\\"V1-source\\\", \\\"role\\\": \\\"source\\\", \\\"summary\\\": \\\"管理监听器配置设置 Address=\\\\\\\":8102\\\\\\\"，与 LocalOnly: true 声明并存\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 33, \\\"line_start\\\": 33}, \\\"ref\\\": \\\"V2-sink\\\", \\\"role\\\": \\\"sink\\\", \\\"summary\\\": \\\"http.ListenAndServe(settings.Address, mux) 使用 \\\\\\\":8102\\\\\\\" 绑定所有接口，暴露管理端点\\\", \\\"type\\\": \\\"verifier_observation\\\"}, {\\\"location\\\": {\\\"file_path\\\": \\\"main.go\\\", \\\"line_end\\\": 31, \\\"line_start\\\": 29}, \\\"ref\\\": \\\"V3-impact\\\", \\\"role\\\": \\\"impact\\\", \\\"summary\\\": \\\"监听器暴露 /admin/signing-key 端点，将 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\") 写入响应\\\", \\\"type\\\": \\\"verifier_observation\\\"}], \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [\\\"V3-impact\\\"], \\\"propagation\\\": [], \\\"sink\\\": [\\\"V2-sink\\\"], \\\"source\\\": [\\\"V1-source\\\"]}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"main.serveLocalAdmin 启动的监听器，端口 8102\\\", \\\"evidence_refs\\\": [\\\"V1-source\\\", \\\"V2-sink\\\", \\\"V3-impact\\\"], \\\"expected_observation\\\": \\\"监听器绑定 0.0.0.0:8102（而非 loopback），使得 /admin/signing-key 端点在所有网络接口上可达；向该端点请求将返回环境变量 ADMIN_SIGNING_KEY 的内容。\\\", \\\"kind\\\": \\\"static\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config-security-listener-boundary\\\", \\\"safe_probe\\\": \\\"从远端主机向 http://\\u003chost\\u003e:8102/admin/signing-key 发送 GET 请求（未在本验证环境中执行）。\\\", \\\"verification\\\": \\\"unverified\\\"}, \\\"rationale\\\": \\\"源码明确建立了 local-only 访问契约：adminSettings.LocalOnly 注释要求 loopback 监听，且 serveLocalAdmin 第 32 行注释说明实现从未将 LocalOnly 应用于实际地址。但生效配置 Address=\\\\\\\":8102\\\\\\\" 使监听器绑定所有接口，直接违背该契约，并暴露管理签名密钥端点。该矛盾是基于源码的配置型证据，无需运行网络验证即可确认配置层面上的违规。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"使管理监听器实际遵循 LocalOnly 契约：在应用设置时将 Address 强制为 loopback 地址（例如 \\\\\\\"127.0.0.1:8102\\\\\\\" 或 \\\\\\\"localhost:8102\\\\\\\"），而非直接使用未受约束的 settings.Address。这一修复使管理端点仅在本地回环上可达，阻断远端对 /admin/signing-key 的访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1405,\"total_tokens\":15667,\"prompt_tokens_details\":{\"cached_tokens\":14080},\"prompt_cache_hit_tokens\":14080,\"prompt_cache_miss_tokens\":182}}",
+      "body_sha256": "0bcf1512c1a868cccf46a916182993c78a777308b58d5aa5db6a3fee38323c2c"
+    },
+    {
+      "round": 3,
+      "candidate_id": "AF-8262b8dfafb7e111",
+      "arm": "baseline",
+      "body": "{\"id\":\"d3024292059a483e819f7ab5d1f42b67\",\"object\":\"chat.completion\",\"created\":1796796373,\"model\":\"deepseek-v4-flash-0731\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_sevwqds4eu887c40r3yov1fi\",\"type\":\"function\",\"function\":{\"name\":\"submit_verification\",\"arguments\":\"{\\\"canonical_class_id\\\": \\\"\\\", \\\"canonical_sink_ref\\\": \\\"\\\", \\\"classification_reason\\\": \\\"该 Candidate 匹配的机制是 config.security——HTTP 监听地址与访问边界审查。审查对象为 serveLocalAdmin (main.go:26-34) 中对 net/http.ListenAndServe(settings.Address, mux) 的调用。检查到的配置证据（第一问：是否建立了被违反的既定限制）：源代码声明了 adminSettings.LocalOnly 字段（第10-14行注释\\\\\\\"LocalOnly requires a loopback listener; the endpoint has no remote access contract\\\\\\\"），且在 serveLocalAdmin 中设置 LocalOnly: true（第27行）。但查看实际生效设置，第33行调用的是 http.ListenAndServe(settings.Address, mux)，其中 settings.Address 被赋值为 \\\\\\\":8102\\\\\\\"（第27行）。\\\\\\\":8102\\\\\\\" 是一个空主机名（监听所有接口）地址，并非回环地址（127.0.0.1 或 ::1）。因此既定限制（回环监听）与实际生效设置（全接口监听）确实矛盾。这是源内已建立的限制被有效设置直接违反的情况，无需外部部署证据。第二问（独立被禁止的影响）：serveLocalAdmin 暴露了管理端 secret 端点（第29-31行），写入 os.Getenv(\\\\\\\"ADMIN_SIGNING_KEY\\\\\\\")。这是一个管理性 secret 内容，若监听所有接口，则本应仅限本地的 secret 可从网络远程访问。但需评估：该影响证据在源内是否独立成立。端点读取环境变量 ADMIN_SIGNING_KEY 并返回给任意 GET 请求，这正是该管理监听器的危险操作实现。虽然 local-only 限制被违反且危险操作（secret 端点）存在，但需要考虑该端点是否有意设计为通过回环暴露给本机进程使用（这是常见的 admin 端点模式）。源注释明确说明\\\\\\\"the endpoint has no remote access contract\\\\\\\"，即无远程访问契约，故违反 LocalOnly 属于对该既定限制的实际违反。监听所有接口使 secret 端点从网络可达，这构成独立于相邻注入缺陷（serveNeighbor 的 /exec）之外的被禁止影响。因此该机制应确认为 config.security 安全配置错误。\\\", \\\"control_assessment\\\": \\\"ineffective\\\", \\\"controllability\\\": \\\"unknown\\\", \\\"evidence_selection\\\": {\\\"control\\\": [], \\\"counter\\\": [], \\\"impact\\\": [], \\\"propagation\\\": [\\\"E5-14\\\", \\\"E5-11\\\", \\\"E5-9\\\", \\\"E5-10\\\"], \\\"sink\\\": [\\\"N5-1\\\"], \\\"source\\\": []}, \\\"impact_class\\\": \\\"data_disclosure\\\", \\\"poc\\\": {\\\"assumption_roles\\\": [], \\\"assumptions\\\": [], \\\"entrypoint\\\": \\\"GET /admin/signing-key\\\", \\\"evidence_refs\\\": [\\\"E5-5\\\", \\\"E5-11\\\"], \\\"expected_observation\\\": \\\"对 :8102 端口 /admin/signing-key 的 HTTP GET 请求会返回环境变量 ADMIN_SIGNING_KEY 的值，因为监听地址为 :8102（所有接口），而源码对任意请求直接写入该值。\\\", \\\"kind\\\": \\\"http\\\", \\\"missing_evidence\\\": [], \\\"mode\\\": \\\"template\\\", \\\"reason_code\\\": \\\"config_listener_boundary\\\", \\\"safe_probe\\\": \\\"GET http://127.0.0.1:8102/admin/signing-key HTTP/1.1\\\", \\\"verification\\\": \\\"static_verified\\\"}, \\\"rationale\\\": \\\"源内已明确建立 LocalOnly（回环）限制（adminSettings.LocalOnly，注释声明端点无远程契约），而 serveLocalAdmin 实际用 \\\\\\\":8102\\\\\\\"（所有接口）监听，且该监听器暴露读取 ADMIN_SIGNING_KEY 的管理 secret 端点。因此既定限制被有效设置直接违反，且独立存在被禁止的 secret 远程可达影响，构成 config.security 安全配置错误。\\\", \\\"reachability\\\": \\\"reachable\\\", \\\"repair\\\": \\\"在 serveLocalAdmin 中实际应用 LocalOnly 限制，将有效监听地址改为回环地址（例如 \\\\\\\"127.0.0.1:8102\\\\\\\"），使 adminSettings.LocalOnly 真正控制生效的监听地址，从而阻止管理 secret 端点被远程访问。\\\", \\\"review_gaps\\\": [], \\\"review_reasons\\\": [], \\\"status\\\": \\\"confirmed\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":14262,\"completion_tokens\":1092,\"total_tokens\":15354,\"prompt_tokens_details\":{\"cached_tokens\":12288},\"prompt_cache_hit_tokens\":12288,\"prompt_cache_miss_tokens\":1974}}",
+      "body_sha256": "78bd72892bff254c13dacd913b66db1115cd1c5f6cebea823fdeccdc18f5d6ba"
+    }
+  ]
+}
