@@ -1,5 +1,7 @@
 package unrelated
 
+var callback = func(value string) string { return value }
+
 func Path(value string) string       { return value }
 func systemText(value string) string { return value }
 func sideEffect(value string)        {}

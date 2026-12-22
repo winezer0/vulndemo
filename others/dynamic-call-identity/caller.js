@@ -1,4 +1,6 @@
-function systemText(value) { return String(value); }
+// Match the line of an unrelated Go closure to exercise deferred callable identity.
+// The binding remains JavaScript even when cross-function lexical state is unknown.
+const systemText = (value) => String(value);
 function sideEffect(value) { console.log(value); }
 class First { perform() { console.log("first"); } }
 class Second { perform() { console.log("second"); } }
