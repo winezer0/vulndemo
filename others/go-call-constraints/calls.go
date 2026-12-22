@@ -17,6 +17,24 @@ import (
 
 type Tracker struct{ stopOnce sync.Once }
 
+var helpers struct{ once sync.Once }
+
+// HelperTokens exercises a field on an anonymous package-level struct.
+func HelperTokens() { helpers.once.Do(func() {}) }
+
+type fileTokens struct{ once sync.Once }
+type fileComparer struct{ lines map[string]*fileTokens }
+
+// LinesOf exercises a field on a value obtained from a map lookup.
+func (fc *fileComparer) LinesOf(name string) {
+	ft := fc.lines[name]
+	if ft == nil {
+		ft = &fileTokens{}
+		fc.lines[name] = ft
+	}
+	ft.once.Do(func() {})
+}
+
 type HTTPWrapper struct{ http.Client }
 
 // WrapperDo preserves a promoted standard-library method.
