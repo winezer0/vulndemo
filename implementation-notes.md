@@ -1,5 +1,10 @@
 # Implementation notes
 
+## 2026-12-23 Recursive flow query fixture
+
+- Added `others/recursive-flow`: terminating direct recursion, mutual recursion with two real sink exits, an ordinary call control, and a disconnected target. Each callable has a stable value parameter for true taint endpoint selection. Sink only consumes a value; no external command or network access is performed.
+- CodeIndex acceptance indexes this source into Memory and SQLite and reopens SQLite before querying. MGSAST acceptance uses the production persisted Session and evidence adapter. Source is shared rather than duplicated in consumer test modules. See those modules' implementation notes for exact path counts, benchmarks and evidence boundaries.
+
 ## 2026-12-01 JavaScript LSP project context
 
 - easy/js/jsconfig.json declares the existing CommonJS fixture as one JavaScript project for cross-file LSP checks. It includes source JavaScript and excludes node_modules without adding runtime dependencies.
